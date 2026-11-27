@@ -36,10 +36,14 @@ namespace Gorge.Combat
                 return;
             }
 
-            bool hitTarget = cam != null &&
+            bool hitTarget = false;
+            if (cam != null &&
                 Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, range) &&
-                hit.collider.TryGetComponent<IDamageable>(out var target);
-            if (hitTarget) target.Damage(Weapon.Damage);
+                hit.collider.TryGetComponent<IDamageable>(out var target))
+            {
+                target.Damage(Weapon.Damage);
+                hitTarget = true;
+            }
             Fired?.Invoke(hitTarget);
         }
     }

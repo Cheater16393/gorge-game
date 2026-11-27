@@ -26,7 +26,10 @@ namespace Gorge.Core
             Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
             Events.PhaseChanged += p =>
             {
-                if (p == GamePhase.GameOver) Time.timeScale = 0f;
+                if (p != GamePhase.GameOver) return;
+                Time.timeScale = 0f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true; // иначе кнопку рестарта не нажать
             };
         }
 
