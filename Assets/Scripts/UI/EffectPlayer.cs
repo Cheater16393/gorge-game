@@ -26,9 +26,11 @@ namespace Gorge.UI
         float _flashUntil;
         Unity.Netcode.NetworkObject _netObj;
 
-        // На реплике чужого рига вспышки не играем — иначе чужой урон
-        // покрасит ваш экран.
-        bool Mine => _netObj == null || !_netObj.IsSpawned || _netObj.IsOwner;
+        // Гейт только для ИГРОКОВ: на реплике чужого рига вспышки не
+        // играем — иначе чужой урон покрасит ваш экран. Объекты мира
+        // (пост и пр.) — не-игроковые NetworkObject — слышны всем.
+        bool Mine => _netObj == null || !_netObj.IsSpawned
+                     || !_netObj.IsPlayerObject || _netObj.IsOwner;
 
         void Awake()
         {

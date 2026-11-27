@@ -100,7 +100,12 @@ namespace Gorge.Core
                 Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
             }
             Loop.Tick();
-            if (Loop.Day != _dayNet.Value && NetworkManager.Singleton != null)
+            // Проверка сторон ПОСЛЕ Tick: подписки WaveRunner на PhaseChanged
+            // срабатывают внутри Tick — к этой строке все стороны уже
+            // зарегистрированы, гонки порядка подписки нет.
+            if (Loop.Phase == GamePhase.Night && _expectedSides.Count == 0)
+                Loop.NotifyWaveCleared();
+            if (Loop.Day != _dayNet.Value && IsSpawned)
                 _dayNet.Value = Loop.Day;
             if (dayEndSeconds > 0f && Loop.Phase == GamePhase.DayEnd
                 && Loop.SecondsInPhase >= dayEndSeconds)
@@ -118,14 +123,13 @@ namespace Gorge.Core
         {
             if (active) _expectedSides.Add(side);
             else _expectedSides.Remove(side);
-            if (Phase == GamePhase.Night && _expectedSides.Count == 0)
-                Loop.NotifyWaveCleared();
         }
 
         public void NotifyWaveCleared(int side)
         {
             _expectedSides.Remove(side);
-            if (_expectedSides.Count == 0) Loop.NotifyWaveCleared();
+            if (Loop.Phase == GamePhase.Night && _expectedSides.Count == 0)
+                Loop.NotifyWaveCleared();
         }
     }
 }

@@ -58,7 +58,8 @@ namespace Gorge.UI
         // не ссылаются. Ищем ЛОКАЛЬНОГО игрока (IsOwner) и вынимаем ссылки.
         void ResolveLocalRig()
         {
-            if (playerHealth != null && weapon != null && player != null) return;
+            if (playerHealth != null && weapon != null && player != null
+                && postHealth != null) return;
             foreach (var no in Object.FindObjectsByType<Unity.Netcode.NetworkObject>(
                          FindObjectsSortMode.None))
                 if (no.IsPlayerObject && no.IsOwner)
@@ -69,8 +70,21 @@ namespace Gorge.UI
                         weapon = no.GetComponentInChildren<WeaponShooter>();
                     if (player == null)
                         player = no.GetComponentInChildren<Player.PlayerInteractor>();
+                    if (postHealth == null)
+                        postHealth = FindPost((int)no.OwnerClientId);
                     return;
                 }
+        }
+
+        // Пост своей стороны: SideMarker(Role=Post, Side=clientId).
+        // В соло сцена связывает postHealth вручную — сюда не доходим.
+        static HealthBehaviour FindPost(int side)
+        {
+            foreach (var m in Object.FindObjectsByType<SideMarker>(
+                         FindObjectsSortMode.None))
+                if (m.Role == SideRole.Post && m.Side == side)
+                    return m.GetComponentInParent<HealthBehaviour>();
+            return null;
         }
 
         static string PhaseName(GamePhase p) => p switch
@@ -84,11 +98,21 @@ namespace Gorge.UI
 
         // Кнопка «заново» на панели GameOver. В сетевой сессии —
         // гасим NetworkManager, чтобы рестарт был чистым (реконнект).
-        public void Restart()
+        public void Restart() => StartCoroutine(RestartRoutine());
+
+        System.Collections.IEnumerator RestartRoutine()
         {
             Time.timeScale = 1f;
-            if (Unity.Netcode.NetworkManager.Singleton != null)
-                Unity.Netcode.NetworkManager.Singleton.Shutdown();
+            // Старый NM живёт в DontDestroyOnLoad — Shutdown его не
+            // уничтожает; без Destroy новая сцена получит второй NM
+            // (новый самоуничтожится при дублирующемся Singleton).
+            var nm = Unity.Netcode.NetworkManager.Singleton;
+            if (nm != null)
+            {
+                nm.Shutdown();
+                Destroy(nm.gameObject);
+                yield return null; // даём Destroy отработать до загрузки
+            }
 #if UNITY_EDITOR
             EditorSceneManager.LoadSceneInPlayMode(SceneManager.GetActiveScene().path,
                 new LoadSceneParameters(LoadSceneMode.Single));

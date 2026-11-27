@@ -21,7 +21,18 @@ namespace Gorge.Tests
         const string ScenePath = "Assets/Scenes/Slice.unity";
 
         [TearDown]
-        public void TearDown() => Time.timeScale = 1f;
+        public void TearDown()
+        {
+            Time.timeScale = 1f;
+            // NM уходит в DontDestroyOnLoad и переживает тест — гасим,
+            // иначе следующая загрузка сцены получит второй менеджер.
+            var nm = Unity.Netcode.NetworkManager.Singleton;
+            if (nm != null)
+            {
+                nm.Shutdown();
+                Object.Destroy(nm.gameObject);
+            }
+        }
 
         [UnityTest]
         public IEnumerator Slice_Loads_And_PlayerDied_Ends_Run()
@@ -109,6 +120,22 @@ namespace Gorge.Tests
 
             var runner = Object.FindAnyObjectByType<GameLoopRunner>();
             Assert.NotNull(runner, "GameLoopRunner не найден в сцене");
+
+            // В сцене есть меню: цикл ждёт старта сессии. Solo() =
+            // StartHost без Relay — тест ходит как локальный хост.
+            var boot = Object.FindAnyObjectByType<Gorge.Net.NetworkBootstrap>();
+            if (boot != null)
+            {
+                boot.Solo();
+                // Риг спавнится после StartHost — даём кадры.
+                float deadline = Time.realtimeSinceStartup + 10f;
+                while (Object.FindAnyObjectByType<FirstPersonController>() == null)
+                {
+                    Assert.Less(Time.realtimeSinceStartup, deadline,
+                        "Игрок не заспавнился после Solo()");
+                    yield return null;
+                }
+            }
             loaded(runner);
         }
     }

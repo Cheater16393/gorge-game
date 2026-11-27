@@ -10,6 +10,10 @@ namespace Gorge.Net
     {
         [SerializeField] GameObject[] coopOnly = null;
         [SerializeField] GameObject[] soloOnly = null;
+        // Туман: в соло сторона B прячется плотным туманом, в коопе её
+        // видно — плотность меньше. 0/0 = не трогаем RenderSettings.
+        [SerializeField] float fogDensitySolo = 0f;
+        [SerializeField] float fogDensityCoop = 0f;
 
         void Start() => Apply(NetworkBootstrap.IsCoopSession);
         void OnEnable() => NetworkBootstrap.SessionTypeKnown += Apply;
@@ -23,6 +27,8 @@ namespace Gorge.Net
             if (soloOnly != null)
                 foreach (var go in soloOnly)
                     if (go != null) go.SetActive(!coop);
+            float density = coop ? fogDensityCoop : fogDensitySolo;
+            if (density > 0f) RenderSettings.fogDensity = density;
         }
     }
 }
