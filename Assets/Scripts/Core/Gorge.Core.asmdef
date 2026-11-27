@@ -1,6 +1,8 @@
 {
     "name": "Gorge.Core",
     "rootNamespace": "Gorge.Core",
-    "references": [],
+    "references": [
+        "Unity.Netcode.Runtime"
+    ],
     "autoReferenced": true
 }

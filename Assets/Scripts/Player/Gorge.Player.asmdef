@@ -4,6 +4,7 @@
     "references": [
         "Gorge.Core",
         "Gorge.Combat",
+        "Unity.Netcode.Runtime",
         "Gorge.Traps",
         "Unity.InputSystem"
     ],

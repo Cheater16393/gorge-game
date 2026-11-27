@@ -14,7 +14,10 @@ namespace Gorge.Player
         void Awake()
         {
             if (runner == null) runner = FindAnyObjectByType<GameLoopRunner>();
-            GetComponent<HealthBehaviour>().Died += () => runner.Loop.NotifyPlayerDied();
+            GetComponent<HealthBehaviour>().Died += () =>
+            {
+                if (NetGuard.HostLike) runner.NotifyPlayerDied();
+            };
         }
     }
 }

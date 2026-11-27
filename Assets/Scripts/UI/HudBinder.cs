@@ -35,23 +35,22 @@ namespace Gorge.UI
 
         void Update()
         {
-            var loop = runner.Loop;
-            if (phaseText != null) phaseText.text = PhaseName(loop.Phase);
-            if (dayText != null) dayText.text = $"День {loop.Day}";
+            if (phaseText != null) phaseText.text = PhaseName(runner.Phase);
+            if (dayText != null) dayText.text = $"День {runner.Day}";
             if (timerText != null)
-                timerText.text = loop.Phase == GamePhase.Prep
-                    ? $"Ночь через {loop.PrepTimeLeft:0}с"
-                    : $"{loop.SecondsInPhase:0}с";
+                timerText.text = runner.Phase == GamePhase.Prep
+                    ? $"Ночь через {runner.PrepTimeLeft:0}с"
+                    : $"{runner.SecondsInPhase:0}с";
             if (postHpText != null && postHealth != null)
-                postHpText.text = $"Пост {postHealth.Inner.Current:0}/{postHealth.Inner.Max:0}";
+                postHpText.text = $"Пост {postHealth.Current:0}/{postHealth.Max:0}";
             if (playerHpText != null && playerHealth != null)
-                playerHpText.text = $"HP {playerHealth.Inner.Current:0}/{playerHealth.Inner.Max:0}";
+                playerHpText.text = $"HP {playerHealth.Current:0}/{playerHealth.Max:0}";
             if (ammoText != null && weapon != null)
-                ammoText.text = $"Патроны {weapon.Weapon.Ammo}";
+                ammoText.text = $"Патроны {weapon.Ammo}";
             if (minesText != null && player != null)
                 minesText.text = $"Мины {player.MinesLeft}";
             if (gameOverPanel != null)
-                gameOverPanel.SetActive(loop.Phase == GamePhase.GameOver);
+                gameOverPanel.SetActive(runner.Phase == GamePhase.GameOver);
         }
 
         static string PhaseName(GamePhase p) => p switch
@@ -63,10 +62,13 @@ namespace Gorge.UI
             _ => p.ToString()
         };
 
-        // Кнопка «заново» на панели GameOver.
+        // Кнопка «заново» на панели GameOver. В сетевой сессии —
+        // гасим NetworkManager, чтобы рестарт был чистым (реконнект).
         public void Restart()
         {
             Time.timeScale = 1f;
+            if (Unity.Netcode.NetworkManager.Singleton != null)
+                Unity.Netcode.NetworkManager.Singleton.Shutdown();
 #if UNITY_EDITOR
             EditorSceneManager.LoadSceneInPlayMode(SceneManager.GetActiveScene().path,
                 new LoadSceneParameters(LoadSceneMode.Single));

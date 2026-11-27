@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 using Gorge.Combat;
 using Gorge.Core;
 using Gorge.Traps;
@@ -9,7 +10,9 @@ namespace Gorge.Player
     // E — подобрать припасы; Q — поставить мину.
     // Правила установки — чистый TrapPlacer (тесты покрывают);
     // здесь только raycast земли и расстояние до поста.
-    public class PlayerInteractor : MonoBehaviour
+    // Сеть: установка мины и подбор ящика — ServerRpc к хосту;
+    // остаток мин — NetworkVariable.
+    public class PlayerInteractor : NetworkBehaviour
     {
         [SerializeField] Camera cam = null;
         [SerializeField] WeaponShooter weapon = null;
@@ -22,7 +25,11 @@ namespace Gorge.Player
         [SerializeField] int minesPerDay = 2;
         [SerializeField] GameLoopRunner runner = null;
 
+        readonly NetworkVariable<int> _minesNet = new();
         int _mines;
+
+        public int MinesLeft => NetGuard.HostLike ? _mines : _minesNet.Value;
+        bool InputAllowed => NetworkManager.Singleton == null || IsOwner;
 
         void Awake()
         {
@@ -35,12 +42,17 @@ namespace Gorge.Player
         {
             runner.Events.PhaseChanged += p =>
             {
-                if (p == GamePhase.Prep) _mines = minesPerDay;
+                if (p == GamePhase.Prep && NetGuard.HostLike)
+                {
+                    _mines = minesPerDay;
+                    if (NetworkManager.Singleton != null) _minesNet.Value = _mines;
+                }
             };
         }
 
         void Update()
         {
+            if (!InputAllowed) return;
             var kb = Keyboard.current;
             if (kb == null) return;
 
@@ -48,37 +60,85 @@ namespace Gorge.Player
             if (kb.qKey.wasPressedThisFrame) TryPlaceTrap();
         }
 
-        public int MinesLeft => _mines;
-
         void TryPickup()
         {
             if (cam == null) return;
-            int want = weapon.Weapon.FreeSpace;
+            int want = weapon.FreeSpace;
             if (want <= 0) return; // магазин полон — ящик не трогаем
             if (Physics.Raycast(cam.transform.position, cam.transform.forward,
                     out RaycastHit hit, interactRange) &&
                 hit.collider.TryGetComponent<SupplyPickup>(out var supply))
             {
-                weapon.Weapon.Reload(supply.TakeAmmo(want));
-                if (supply.AmmoLeft == 0) Destroy(supply.gameObject);
+                if (NetGuard.HostLike) DoPickup(supply);
+                else if (hit.collider.TryGetComponent<NetworkObject>(out var netObj))
+                    PickupServerRpc(netObj.NetworkObjectId);
+            }
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        void PickupServerRpc(ulong crateNetId)
+        {
+            if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(crateNetId, out var obj) ||
+                !obj.TryGetComponent<SupplyPickup>(out var supply)) return;
+            DoPickup(supply);
+        }
+
+        void DoPickup(SupplyPickup supply)
+        {
+            int want = weapon.Weapon.FreeSpace;
+            weapon.Reload(supply.TakeAmmo(want));
+            if (supply.AmmoLeft == 0)
+            {
+                var netObj = supply.GetComponent<NetworkObject>();
+                if (netObj != null && netObj.IsSpawned) netObj.Despawn();
+                else Destroy(supply.gameObject);
             }
         }
 
         void TryPlaceTrap()
         {
-            if (cam == null || trapPrefab == null || post == null || _mines <= 0) return;
+            if (cam == null || trapPrefab == null || MinesLeft <= 0) return;
+            ResolvePost(); // префаб общий — пост своей стороны ищем по SideMarker
+            if (post == null) return;
             if (!Physics.Raycast(cam.transform.position, cam.transform.forward,
                     out RaycastHit hit, placeRange)) return;
 
-            bool hasGround = Physics.Raycast(hit.point + Vector3.up, Vector3.down,
-                3f, groundMask);
-            float distToPost = Vector3.Distance(hit.point, post.position);
+            if (NetGuard.HostLike) TryPlaceAt(hit.point);
+            else PlaceTrapServerRpc(hit.point);
+        }
 
-            if (TrapPlacer.TryPlace(distToPost, hasGround, minPostDist))
-            {
-                Instantiate(trapPrefab, hit.point, Quaternion.identity);
-                _mines--;
-            }
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        void PlaceTrapServerRpc(Vector3 point)
+        {
+            ResolvePost();
+            if (post != null) TryPlaceAt(point);
+        }
+
+        // Пост своей стороны: оффлайн — сериализованная ссылка; в сети —
+        // SideMarker с role=Post и side=OwnerClientId.
+        void ResolvePost()
+        {
+            if (post != null) return;
+            var no = GetComponentInParent<NetworkObject>();
+            int side = no != null ? (int)no.OwnerClientId : 0;
+            foreach (var m in FindObjectsByType<SideMarker>(FindObjectsSortMode.None))
+                if (m.Side == side && m.Role == SideRole.Post) { post = m.transform; return; }
+        }
+
+        void TryPlaceAt(Vector3 point)
+        {
+            if (MinesLeft <= 0) return;
+            bool hasGround = Physics.Raycast(point + Vector3.up, Vector3.down,
+                3f, groundMask);
+            float distToPost = Vector3.Distance(point, post.position);
+
+            if (!TrapPlacer.TryPlace(distToPost, hasGround, minPostDist)) return;
+
+            var trap = Instantiate(trapPrefab, point, Quaternion.identity);
+            var netObj = trap.GetComponent<NetworkObject>();
+            if (netObj != null && NetworkManager.Singleton != null) netObj.Spawn();
+            _mines--;
+            if (NetworkManager.Singleton != null) _minesNet.Value = _mines;
         }
     }
 }

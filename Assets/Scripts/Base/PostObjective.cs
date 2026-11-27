@@ -18,7 +18,10 @@ namespace Gorge.Base
         void Awake()
         {
             _hp = GetComponent<HealthBehaviour>();
-            _hp.Died += () => runner.Loop.NotifyPostDestroyed();
+            _hp.Died += () =>
+            {
+                if (NetGuard.HostLike) runner.NotifyPostDestroyed();
+            };
         }
     }
 }

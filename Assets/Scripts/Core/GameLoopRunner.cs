@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode;
 
 namespace Gorge.Core
 {
@@ -7,23 +8,48 @@ namespace Gorge.Core
         public float Now => Time.time;
     }
 
-    // Вешается на сцену один раз. Создаёт GameLoop и GameEvents,
-    // гоняет Tick из Update. Ссылку дают через инспектор или FindAnyObjectByType.
-    public class GameLoopRunner : MonoBehaviour
+    // HostLike: истинна на хосте И в офлайне (без NetworkManager) —
+    // тогда всё ведёт себя как старое соло, симуляция локальная.
+    public static class NetGuard
+    {
+        public static bool HostLike =>
+            NetworkManager.Singleton == null || NetworkManager.Singleton.IsServer;
+    }
+
+    // Вешается на сцену один раз (GameSystems + NetworkObject).
+    // Хост: создаёт GameLoop и гоняет Tick; фаза/день — NetworkVariable.
+    // Клиент: Loop не тикает; фаза/день приходят из netvar'ов, локальные
+    // GameEvents поднимаются из OnValueChanged — HUD/эффекты работают
+    // без изменений.
+    public class GameLoopRunner : NetworkBehaviour
     {
         [SerializeField] float prepSeconds = 60f;
         // Пауза на экране «утро» перед авто-стартом следующего дня;
         // 0 = цикл не крутится сам, BeginNextDay зовут извне.
         [SerializeField] float dayEndSeconds = 5f;
 
+        readonly NetworkVariable<int> _phaseNet = new();
+        readonly NetworkVariable<int> _dayNet = new();
+        float _clientPhaseStart;
+
         public GameEvents Events { get; private set; } = null;
         public GameLoop Loop { get; private set; } = null;
+
+        // Единые точки чтения для HUD — работают на хосте и клиенте.
+        public GamePhase Phase => NetGuard.HostLike ? Loop.Phase : (GamePhase)_phaseNet.Value;
+        public int Day => NetGuard.HostLike ? Loop.Day : _dayNet.Value;
+        public float SecondsInPhase => NetGuard.HostLike
+            ? Loop.SecondsInPhase : Time.time - _clientPhaseStart;
+        public float PrepTimeLeft => NetGuard.HostLike
+            ? Loop.PrepTimeLeft
+            : (Phase == GamePhase.Prep ? Mathf.Max(0f, prepSeconds - SecondsInPhase) : 0f);
 
         void Awake()
         {
             Time.timeScale = 1f; // после GameOver+перезагрузки сцены время заморожено
             Events = new GameEvents();
             Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
+            _clientPhaseStart = Time.time;
             Events.PhaseChanged += p =>
             {
                 if (p != GamePhase.GameOver) return;
@@ -33,12 +59,39 @@ namespace Gorge.Core
             };
         }
 
+        public override void OnNetworkSpawn()
+        {
+            if (IsServer)
+            {
+                _phaseNet.Value = (int)Loop.Phase;
+                _dayNet.Value = Loop.Day;
+                Events.PhaseChanged += p => _phaseNet.Value = (int)p;
+            }
+            else
+            {
+                _phaseNet.OnValueChanged += (_, p) =>
+                {
+                    _clientPhaseStart = Time.time;
+                    Events.RaisePhaseChanged((GamePhase)p);
+                };
+            }
+        }
+
         void Update()
         {
+            if (!NetGuard.HostLike) return;
             Loop.Tick();
+            if (Loop.Day != _dayNet.Value && NetworkManager.Singleton != null)
+                _dayNet.Value = Loop.Day;
             if (dayEndSeconds > 0f && Loop.Phase == GamePhase.DayEnd
                 && Loop.SecondsInPhase >= dayEndSeconds)
                 Loop.BeginNextDay();
         }
+
+        // Уведомления вызывают только HostLike-стороны (смерти и волны
+        // всегда случаются на хосте) — но метод публичный для всех.
+        public void NotifyPlayerDied() => Loop.NotifyPlayerDied();
+        public void NotifyPostDestroyed() => Loop.NotifyPostDestroyed();
+        public void NotifyWaveCleared() => Loop.NotifyWaveCleared();
     }
 }

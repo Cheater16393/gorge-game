@@ -3,6 +3,7 @@
     "rootNamespace": "Gorge.Combat",
     "references": [
         "Gorge.Core",
+        "Unity.Netcode.Runtime",
         "Unity.InputSystem"
     ],
     "autoReferenced": true

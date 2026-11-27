@@ -439,6 +439,9 @@ MonoBehaviour:
   damage: 25
   magazine: 30
   range: 500
+  damageMask:
+    serializedVersion: 2
+    m_Bits: 128
   cam: {fileID: 6984761152818045794}
 --- !u!114 &3901906336372478190
 MonoBehaviour:

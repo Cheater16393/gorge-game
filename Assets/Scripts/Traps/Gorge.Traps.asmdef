@@ -3,6 +3,7 @@
     "rootNamespace": "Gorge.Traps",
     "references": [
         "Gorge.Core",
+        "Unity.Netcode.Runtime",
         "Gorge.Combat"
     ],
     "autoReferenced": true

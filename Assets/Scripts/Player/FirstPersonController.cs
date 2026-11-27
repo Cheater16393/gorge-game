@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
 namespace Gorge.Player
 {
     // Минимальный FPS-контроллер на Input System (без .inputactions —
     // Claude заменит опрос устройств на свой ассет при желании).
+    // Сеть: ввод только у владельца рига (IsOwner); без NetworkObject
+    // работает как раньше (соло/оффлайн).
     [RequireComponent(typeof(CharacterController))]
     public class FirstPersonController : MonoBehaviour
     {
@@ -13,16 +16,22 @@ namespace Gorge.Player
         [SerializeField] Transform camHolder = null;
 
         CharacterController _cc = null;
+        NetworkObject _netObj = null;
         float _pitch;
+        bool _locked;
+
+        bool InputAllowed => _netObj == null || _netObj.IsOwner;
 
         void Awake()
         {
             _cc = GetComponent<CharacterController>();
-            Cursor.lockState = CursorLockMode.Locked;
+            _netObj = GetComponentInParent<NetworkObject>();
         }
 
         void Update()
         {
+            if (!InputAllowed) return;
+            if (!_locked) { Cursor.lockState = CursorLockMode.Locked; _locked = true; }
             var mouse = Mouse.current;
             if (mouse != null)
             {

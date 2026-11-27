@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Unity.Netcode;
+using Gorge.Core;
 using Gorge.Combat;
 
 namespace Gorge.Creatures
@@ -41,10 +43,15 @@ namespace Gorge.Creatures
 
         void Update()
         {
+            // Симуляция твари — только на хосте; клиент видит NetworkTransform.
+            if (!NetGuard.HostLike) return;
             if (_health.Dead || _director == null) return;
 
             float dp = Vector3.Distance(transform.position, _postT.position);
-            float dl = Vector3.Distance(transform.position, _playerT.position);
+            // Игрока может не быть (его сторона пуста/отключился) — идём к посту.
+            float dl = _playerT != null
+                ? Vector3.Distance(transform.position, _playerT.position)
+                : float.MaxValue;
             bool atPlayer = Targeting.Nearest(dp, dl) == CreatureTarget.Player;
             var targetT = atPlayer ? _playerT : _postT;
             var targetD = atPlayer ? _playerD : _postD;
@@ -70,7 +77,13 @@ namespace Gorge.Creatures
         {
             _director?.NotifyCreatureDied();
             _agent.isStopped = true;
-            Destroy(gameObject, 5f);
+            // Спавненный NetworkObject нельзя Destroy — клиент получит сироту.
+            // Despawn убирает объект у всех (визуальный труп — TODO фазы 5).
+            var netObj = GetComponent<NetworkObject>();
+            if (netObj != null && netObj.IsSpawned && NetGuard.HostLike)
+                netObj.Despawn();
+            else if (NetworkManager.Singleton == null)
+                Destroy(gameObject, 5f);
         }
     }
 }

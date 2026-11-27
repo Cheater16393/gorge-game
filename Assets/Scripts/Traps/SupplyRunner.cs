@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Netcode;
 using Gorge.Core;
 
 namespace Gorge.Traps
@@ -24,7 +25,20 @@ namespace Gorge.Traps
         void Start()
         {
             runner.Events.PhaseChanged += OnPhase;
-            if (runner.Loop.Phase == GamePhase.Prep) Restock();
+            // Первый ресток: оффлайн — сразу; в сети — только когда
+            // сессия поднялась, иначе ящики не станут сетевыми.
+            var nm = NetworkManager.Singleton;
+            if (nm == null)
+            {
+                if (runner.Loop.Phase == GamePhase.Prep) Restock();
+            }
+            else
+            {
+                nm.OnServerStarted += () =>
+                {
+                    if (NetGuard.HostLike && runner.Phase == GamePhase.Prep) Restock();
+                };
+            }
         }
 
         void OnDisable()
@@ -34,16 +48,26 @@ namespace Gorge.Traps
 
         void OnPhase(GamePhase phase)
         {
-            if (phase == GamePhase.Prep) Restock();
+            if (phase == GamePhase.Prep && NetGuard.HostLike) Restock();
         }
 
         void Restock()
         {
             foreach (var c in _crates)
-                if (c != null) Destroy(c);
+            {
+                if (c == null) continue;
+                var old = c.GetComponent<NetworkObject>();
+                if (old != null && old.IsSpawned) old.Despawn();
+                else Destroy(c);
+            }
             _crates.Clear();
             foreach (var pt in supplyPoints)
-                _crates.Add(Instantiate(cratePrefab.gameObject, pt.position, pt.rotation));
+            {
+                var crate = Instantiate(cratePrefab.gameObject, pt.position, pt.rotation);
+                var netObj = crate.GetComponent<NetworkObject>();
+                if (netObj != null && NetworkManager.Singleton != null) netObj.Spawn();
+                _crates.Add(crate);
+            }
         }
     }
 }

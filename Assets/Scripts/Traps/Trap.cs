@@ -1,5 +1,7 @@
 using UnityEngine;
+using Unity.Netcode;
 using Gorge.Combat;
+using Gorge.Core;
 
 namespace Gorge.Traps
 {
@@ -25,6 +27,7 @@ namespace Gorge.Traps
 
         public void Arm()
         {
+            if (!NetGuard.HostLike) return;
             _core.Arm();
             // Тварь могла уже стоять в триггере до взвода — OnTriggerEnter не повторится.
             // Радиус проверки — из триггер-коллайдера (0.8 м), не из радиуса взрыва.
@@ -35,6 +38,7 @@ namespace Gorge.Traps
 
         void OnTriggerEnter(Collider other)
         {
+            if (!NetGuard.HostLike) return;
             if (((1 << other.gameObject.layer) & hitMask.value) == 0) return;
             if (!other.TryGetComponent<IDamageable>(out _)) return;
             Detonate();
@@ -48,7 +52,10 @@ namespace Gorge.Traps
                 if (col.TryGetComponent<IDamageable>(out var d))
                     d.Damage(damage);
 
-            Destroy(gameObject);
+            // Спавненная мина — Despawn, чтобы не оставить сироту у клиента.
+            var netObj = GetComponent<NetworkObject>();
+            if (netObj != null && netObj.IsSpawned) netObj.Despawn();
+            else Destroy(gameObject);
         }
     }
 }
