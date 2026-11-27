@@ -38,6 +38,9 @@ namespace Gorge.Core
         // когда отбились все активные стороны (не первая попавшаяся).
         readonly HashSet<int> _expectedSides = new();
         float _clientPhaseStart;
+        // В сцене с NetworkManager цикл ждёт Solo()/Host()/Join() — иначе
+        // день отсчитывался бы в меню. Без NM — стартуем сразу (старый оффлайн).
+        bool _sessionStarted;
 
         public GameEvents Events { get; private set; } = null;
         public GameLoop Loop { get; private set; } = null;
@@ -87,6 +90,15 @@ namespace Gorge.Core
         void Update()
         {
             if (!NetGuard.HostLike) return;
+            if (!_sessionStarted)
+            {
+                var nm = NetworkManager.Singleton;
+                if (nm != null && !nm.IsListening) return; // меню: время ещё не пошло
+                _sessionStarted = true;
+                // Часовой старт Loop — Awake; пересоздаём, чтобы Prep
+                // отсчитывал 60с от выбора режима, а не от загрузки сцены.
+                Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
+            }
             Loop.Tick();
             if (Loop.Day != _dayNet.Value && NetworkManager.Singleton != null)
                 _dayNet.Value = Loop.Day;

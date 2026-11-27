@@ -18,6 +18,10 @@ namespace Gorge.UI
         [SerializeField] AudioClip damagedClip = null;
         [SerializeField] GameObject flashObject = null;
         [SerializeField] float flashSeconds = 0.12f;
+        // Риг — network-префаб, спавнится в рантайме: сериализованные
+        // ссылки на него не живут. Включаем — и компонент сам найдёт
+        // локального игрока (IsOwner) и подпишется на его weapon/health.
+        [SerializeField] bool bindLocalPlayer = false;
 
         float _flashUntil;
         Unity.Netcode.NetworkObject _netObj;
@@ -32,6 +36,11 @@ namespace Gorge.UI
         }
 
         void Start()
+        {
+            Bind();
+        }
+
+        void Bind()
         {
             if (weapon != null)
             {
@@ -53,9 +62,25 @@ namespace Gorge.UI
 
         void Update()
         {
+            ResolveLocalPlayer();
             // unscaledTime: на GameOver timeScale=0, вспышка должна гаснуть.
             if (flashObject != null && flashObject.activeSelf && Time.unscaledTime >= _flashUntil)
                 flashObject.SetActive(false);
+        }
+
+        void ResolveLocalPlayer()
+        {
+            if (!bindLocalPlayer || (weapon != null && damagedSource != null)) return;
+            foreach (var no in FindObjectsByType<Unity.Netcode.NetworkObject>(
+                         FindObjectsSortMode.None))
+                if (no.IsPlayerObject && no.IsOwner)
+                {
+                    if (weapon == null) weapon = no.GetComponentInChildren<WeaponShooter>();
+                    if (damagedSource == null)
+                        damagedSource = no.GetComponentInChildren<HealthBehaviour>();
+                    Bind();
+                    return;
+                }
         }
 
         void OnFired(bool hit)
