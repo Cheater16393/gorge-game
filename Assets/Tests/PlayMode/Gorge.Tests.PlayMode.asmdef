@@ -1,0 +1,25 @@
+{
+    "name": "Gorge.Tests.PlayMode",
+    "rootNamespace": "Gorge.Tests",
+    "references": [
+        "Gorge.Core",
+        "Gorge.Combat",
+        "Gorge.Creatures",
+        "Gorge.Traps",
+        "Gorge.Base",
+        "Gorge.Player",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

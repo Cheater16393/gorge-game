@@ -16,13 +16,18 @@ namespace Gorge.Core
         // 0 = цикл не крутится сам, BeginNextDay зовут извне.
         [SerializeField] float dayEndSeconds = 5f;
 
-        public GameEvents Events { get; private set; } = null!;
-        public GameLoop Loop { get; private set; } = null!;
+        public GameEvents Events { get; private set; } = null;
+        public GameLoop Loop { get; private set; } = null;
 
         void Awake()
         {
+            Time.timeScale = 1f; // после GameOver+перезагрузки сцены время заморожено
             Events = new GameEvents();
             Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
+            Events.PhaseChanged += p =>
+            {
+                if (p == GamePhase.GameOver) Time.timeScale = 0f;
+            };
         }
 
         void Update()

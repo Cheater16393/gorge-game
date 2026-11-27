@@ -9,7 +9,7 @@ namespace Gorge.Player
     [RequireComponent(typeof(HealthBehaviour))]
     public class PlayerDeathNotifier : MonoBehaviour
     {
-        [SerializeField] GameLoopRunner runner = null!;
+        [SerializeField] GameLoopRunner runner = null;
 
         void Awake()
         {

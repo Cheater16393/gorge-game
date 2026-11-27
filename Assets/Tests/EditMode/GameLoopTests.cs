@@ -6,10 +6,10 @@ namespace Gorge.Tests {
 
     public class GameLoopTests
     {
-        GameEvents _events = null!;
-        ManualClock _clock = null!;
-        GameLoop _loop = null!;
-        List<GamePhase> _phases = null!;
+        GameEvents _events = null;
+        ManualClock _clock = null;
+        GameLoop _loop = null;
+        List<GamePhase> _phases = null;
 
         [SetUp]
         public void SetUp()

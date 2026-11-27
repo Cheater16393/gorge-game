@@ -17,12 +17,23 @@ namespace Gorge.Traps
 
         void Start() => Invoke(nameof(Arm), armDelay);
 
-        public void Arm() => _core.Arm();
+        public void Arm()
+        {
+            _core.Arm();
+            // Тварь могла уже стоять в триггере до взвода — OnTriggerEnter не повторится.
+            foreach (var col in Physics.OverlapSphere(transform.position, radius, hitMask))
+                if (col.TryGetComponent<IDamageable>(out _)) { Detonate(); return; }
+        }
 
         void OnTriggerEnter(Collider other)
         {
             if (((1 << other.gameObject.layer) & hitMask.value) == 0) return;
             if (!other.TryGetComponent<IDamageable>(out _)) return;
+            Detonate();
+        }
+
+        void Detonate()
+        {
             if (!_core.TryTrigger()) return;
 
             foreach (var col in Physics.OverlapSphere(transform.position, radius, hitMask))

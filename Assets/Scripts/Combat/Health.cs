@@ -11,9 +11,10 @@ namespace Gorge.Combat {
             Current = max;
         }
 
+        public float Max => _max;
         public float Current { get; private set; }
         public bool Dead { get; private set; }
-        public event Action? Died;
+        public event Action Died;
 
         public void Damage(float amount)
         {

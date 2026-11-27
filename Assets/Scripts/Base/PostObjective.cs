@@ -9,9 +9,9 @@ namespace Gorge.Base
     [RequireComponent(typeof(HealthBehaviour))]
     public class PostObjective : MonoBehaviour
     {
-        [SerializeField] GameLoopRunner runner = null!;
+        [SerializeField] GameLoopRunner runner = null;
 
-        HealthBehaviour _hp = null!;
+        HealthBehaviour _hp = null;
 
         public float Integrity => _hp.Inner.Current;
 
