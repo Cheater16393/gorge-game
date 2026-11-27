@@ -33,3 +33,4 @@ mono_crash.*
 # ОС
 .DS_Store
 Thumbs.db
+test-results.xml

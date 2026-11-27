@@ -42,28 +42,29 @@
 ## Файловая карта
 
 ```
-Assets/_Project/          (конвенция Claude — корень проектных ассетов)
+Assets/                  (реальная структура, утверждена 2026-11-27)
   Scripts/
-    Core/GameLoop.cs, GameEvents.cs, IClock.cs        [DEVIN]
+    Core/GameLoop.cs, GameEvents.cs, IClock.cs, GamePhase.cs,
+        GameLoopRunner.cs (UnityClock + runner)        [DEVIN ✓]
     Combat/IDamageable.cs, Health.cs, HitscanWeapon.cs,
-         HealthBehaviour.cs, WeaponShooter.cs          [DEVIN]
+         HealthBehaviour.cs, WeaponShooter.cs          [DEVIN ✓]
     Creatures/Creature.cs, WaveDirector.cs, WaveDef.cs,
-              WaveEntry.cs, Targeting.cs, WaveRunner.cs [DEVIN]
+              WaveEntry.cs, Targeting.cs, WaveRunner.cs [DEVIN ✓]
     Traps/Trap.cs, TrapCore.cs, TrapPlacer.cs,
-        SupplyPickup.cs, SupplyPile.cs                 [DEVIN]
-    Base/PostObjective.cs                              [DEVIN]
-    Player/FirstPersonController.cs, PlayerInteractor.cs [DEVIN]
-    Core/GameLoopRunner.cs (UnityClock + runner)       [DEVIN]
-  Tests/EditMode/ (asmdef Gorge.Tests.EditMode)        [DEVIN]
+        SupplyPickup.cs, SupplyPile.cs                 [DEVIN ✓]
+    Base/PostObjective.cs                              [DEVIN ✓]
+    Player/FirstPersonController.cs, PlayerInteractor.cs [DEVIN ✓]
+  Tests/EditMode/ (asmdef Gorge.Tests.EditMode)        [DEVIN ✓]
   Scenes/Slice.unity                                   [CLAUDE]
   Prefabs/Creature.prefab, TrapMine.prefab,
           SupplyCrate.prefab, Post.prefab, PlayerRig.prefab [CLAUDE]
   Settings/InputActions.inputactions, URP volumes      [CLAUDE]
 ```
 
-> Ядро (логика без UnityEngine) уже написано и протестировано вне проекта:
-> `C:\Users\arsen\devin\_gorge_logic` — 28/28 зелёных. Unity-обёртки там же
-> (`Unity/`). Перенос — копирование в `Assets/_Project/` + `unity test`.
+> Tasks 1–6 перенесены и зелёные: `unity test --mode EditMode` = 30/30
+> (коммит 07e87ce). Урок переноса: Unity собирает под C# 9 — нельзя
+> file-scoped namespace и ImplicitUsings, весь код — `namespace X { }`
+> и явные `using`.
 
 ### Task 0: Сетап проекта [CLAUDE — готово 2026-11-27]
 

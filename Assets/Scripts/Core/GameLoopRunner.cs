@@ -12,6 +12,9 @@ namespace Gorge.Core
     public class GameLoopRunner : MonoBehaviour
     {
         [SerializeField] float prepSeconds = 60f;
+        // Пауза на экране «утро» перед авто-стартом следующего дня;
+        // 0 = цикл не крутится сам, BeginNextDay зовут извне.
+        [SerializeField] float dayEndSeconds = 5f;
 
         public GameEvents Events { get; private set; } = null!;
         public GameLoop Loop { get; private set; } = null!;
@@ -22,6 +25,12 @@ namespace Gorge.Core
             Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
         }
 
-        void Update() => Loop.Tick();
+        void Update()
+        {
+            Loop.Tick();
+            if (dayEndSeconds > 0f && Loop.Phase == GamePhase.DayEnd
+                && Loop.SecondsInPhase >= dayEndSeconds)
+                Loop.BeginNextDay();
+        }
     }
 }

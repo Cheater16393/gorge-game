@@ -17,7 +17,6 @@ namespace Gorge.Creatures
         [SerializeField] GameLoopRunner runner = null!;
 
         WaveDirector _director = null!;
-        float _nightStart;
         float _time = float.MaxValue;
         HealthBehaviour _postHp = null!;
         HealthBehaviour _playerHp = null!;
@@ -26,17 +25,23 @@ namespace Gorge.Creatures
         {
             _postHp = postTarget.GetComponent<HealthBehaviour>();
             _playerHp = playerTarget.GetComponent<HealthBehaviour>();
-            _director = new WaveDirector(wave.Entries, failsafeSeconds);
+            if (runner == null) runner = FindAnyObjectByType<GameLoopRunner>();
         }
 
-        void OnEnable() => runner.Events.PhaseChanged += OnPhase;
-        void OnDisable() => runner.Events.PhaseChanged -= OnPhase;
+        // Start, не OnEnable: runner.Events создаётся в GameLoopRunner.Awake,
+        // а порядок Awake между объектами не гарантирован — к Start все Awake
+        // уже отработали.
+        void Start() => runner.Events.PhaseChanged += OnPhase;
+        void OnDisable()
+        {
+            if (runner != null) runner.Events.PhaseChanged -= OnPhase;
+        }
 
         void OnPhase(GamePhase phase)
         {
             if (phase == GamePhase.Night)
             {
-                _nightStart = Time.time;
+                _director = new WaveDirector(wave.Entries, failsafeSeconds);
                 _time = 0f;
             }
         }

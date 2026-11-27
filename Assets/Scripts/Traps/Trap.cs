@@ -10,6 +10,8 @@ namespace Gorge.Traps
         [SerializeField] float damage = 80f;
         [SerializeField] float radius = 3f;
         [SerializeField] float armDelay = 1f;
+        // Кого мина бьёт: слой тварей в префабе (по умолчанию — всё).
+        [SerializeField] LayerMask hitMask = ~0;
 
         readonly TrapCore _core = new();
 
@@ -19,10 +21,11 @@ namespace Gorge.Traps
 
         void OnTriggerEnter(Collider other)
         {
+            if (((1 << other.gameObject.layer) & hitMask.value) == 0) return;
             if (!other.TryGetComponent<IDamageable>(out _)) return;
             if (!_core.TryTrigger()) return;
 
-            foreach (var col in Physics.OverlapSphere(transform.position, radius))
+            foreach (var col in Physics.OverlapSphere(transform.position, radius, hitMask))
                 if (col.TryGetComponent<IDamageable>(out var d))
                     d.Damage(damage);
 
