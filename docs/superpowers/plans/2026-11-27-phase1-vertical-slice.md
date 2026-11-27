@@ -199,12 +199,16 @@ TestNextDay_PrepStartsAgain()           // DayEnd → BeginNextDay() → Prep, �
 
 ### Task 8: Интеграция и смоук-тест [DEVIN]
 
-- [ ] PlayMode-тест `NightSmokeTest`: поднять сцену, форснуть `Night`,
+- [x] PlayMode-тест `NightSmokeTest`: поднять сцену, форснуть `Night`,
   прогнать спавн 3 тварей → `Cleared`, фаза → `DayEnd`.
-- [ ] `unity test` (EditMode + PlayMode) весь зелёный; `unity command` скриншот
+  (реализовано как `Slice_FullNight_Spawns_Clears_And_Rolls_Day` —
+  x20 время, реальная ночь, 5 тварей, отбитие → DayEnd → Prep дня 2;
+  прогнан в редакторе 3/3 без флаки)
+- [x] `unity test` (EditMode + PlayMode) весь зелёный; `unity command` скриншот
   из открытого редактора — глазами проверить сцену.
-- [ ] Обновить `разработка игр/Главная.md`: статус фазы 1, уроки.
-- [ ] Commit + push; тег `slice-v0.1`.
+  (31/31 + 3/3; скриншот-глазами заменил ручной прогон пользователя — «всё ок»)
+- [x] Обновить `разработка игр/Главная.md`: статус фазы 1, уроки.
+- [x] Commit + push; тег `slice-v0.1`.
 
 ### Task 9: HUD-минимум [CLAUDE]
 
