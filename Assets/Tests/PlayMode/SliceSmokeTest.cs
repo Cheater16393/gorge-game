@@ -2,7 +2,9 @@ using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+#if UNITY_EDITOR
 using UnityEditor.SceneManagement;
+#endif
 using UnityEngine.TestTools;
 using Gorge.Base;
 using Gorge.Core;
@@ -23,7 +25,8 @@ namespace Gorge.Tests
         [UnityTest]
         public IEnumerator Slice_Loads_And_PlayerDied_Ends_Run()
         {
-            var runner = yield return LoadSlice();
+            GameLoopRunner runner = null;
+            yield return LoadSlice(r => runner = r);
 
             Assert.NotNull(Object.FindAnyObjectByType<WaveRunner>(), "WaveRunner не найден");
             Assert.NotNull(Object.FindAnyObjectByType<PostObjective>(), "PostObjective не найден");
@@ -38,23 +41,28 @@ namespace Gorge.Tests
         [UnityTest]
         public IEnumerator Slice_Loads_And_PostDestroyed_Ends_Run()
         {
-            var runner = yield return LoadSlice();
+            GameLoopRunner runner = null;
+            yield return LoadSlice(r => runner = r);
 
             runner.Loop.NotifyPostDestroyed();
             Assert.AreEqual(GamePhase.GameOver, runner.Loop.Phase);
             Assert.AreEqual(0f, Time.timeScale);
         }
 
-        IEnumerator LoadSlice()
+        static IEnumerator LoadSlice(System.Action<GameLoopRunner> loaded)
         {
+#if UNITY_EDITOR
             EditorSceneManager.LoadSceneInPlayMode(ScenePath,
                 new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            SceneManager.LoadScene(ScenePath);
+#endif
             yield return null;
             yield return null;
 
             var runner = Object.FindAnyObjectByType<GameLoopRunner>();
             Assert.NotNull(runner, "GameLoopRunner не найден в сцене");
-            yield return runner;
+            loaded(runner);
         }
     }
 }

@@ -12,8 +12,14 @@ namespace Gorge.Traps
         [SerializeField] float armDelay = 1f;
         // Кого мина бьёт: слой тварей в префабе (по умолчанию — всё).
         [SerializeField] LayerMask hitMask = ~0;
+        [SerializeField] SphereCollider triggerZone = null;
 
         readonly TrapCore _core = new();
+
+        void Awake()
+        {
+            if (triggerZone == null) triggerZone = GetComponent<SphereCollider>();
+        }
 
         void Start() => Invoke(nameof(Arm), armDelay);
 
@@ -21,7 +27,9 @@ namespace Gorge.Traps
         {
             _core.Arm();
             // Тварь могла уже стоять в триггере до взвода — OnTriggerEnter не повторится.
-            foreach (var col in Physics.OverlapSphere(transform.position, radius, hitMask))
+            // Радиус проверки — из триггер-коллайдера (0.8 м), не из радиуса взрыва.
+            float r = triggerZone != null ? triggerZone.radius : radius;
+            foreach (var col in Physics.OverlapSphere(transform.position, r, hitMask))
                 if (col.TryGetComponent<IDamageable>(out _)) { Detonate(); return; }
         }
 
