@@ -185,10 +185,10 @@ TestNextDay_PrepStartsAgain()           // DayEnd → BeginNextDay() → Prep, �
 
 ### Task 7: Сцена и префабы [CLAUDE]
 
-- [ ] `Slice.unity`: одна сторона — вышка+пост, край пропасти, спавн-зоны тварей,
+- [x] `Slice.unity`: одна сторона — вышка+пост, край пропасти, спавн-зоны тварей,
   NavMesh запечён по игровой зоне, туман/свет (URP volume: туман к пропасти).
-- [ ] `InputActions.inputactions`: Move/Look/Fire/Interact/PlaceTrap.
-- [ ] Префабы по файловой карте: Creature (NavMeshAgent + Creature + Health),
+- [x] `InputActions.inputactions`: Move/Look/Fire/Interact/PlaceTrap.
+- [x] Префабы по файловой карте: Creature (NavMeshAgent + Creature + Health),
   TrapMine (Trap + trigger), SupplyCrate (SupplyPickup), Post (PostObjective),
   PlayerRig (CharacterController + FirstPersonController + PlayerInteractor +
   WeaponShooter + Health→GameEvents).
