@@ -44,8 +44,8 @@ Camera:
   m_GameObject: {fileID: 648891148836295383}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.4, g: 0.45, b: 0.5, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -333,8 +333,9 @@ GameObject:
   - component: {fileID: 5154454409488695297}
   - component: {fileID: 7055766386337658407}
   - component: {fileID: 3901906336372478190}
-  - component: {fileID: 4652688711263875248}
-  - component: {fileID: 7789964147658789493}
+  - component: {fileID: 6776330923316841283}
+  - component: {fileID: 5184596765182454986}
+  - component: {fileID: 6933536401900818504}
   m_Layer: 0
   m_Name: PlayerRig
   m_TagString: Player
@@ -395,6 +396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 654777f7237f8b944af97c90e6955786, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gorge.Combat::Gorge.Combat.HealthBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
   maxHealth: 100
 --- !u!114 &4521863506093285742
 MonoBehaviour:
@@ -436,6 +438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6364d29afcb1824e836e79ffdb2323a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gorge.Combat::Gorge.Combat.WeaponShooter
+  ShowTopMostFoldoutHeaderGroup: 1
   damage: 25
   magazine: 30
   range: 500
@@ -455,6 +458,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29aa17922740e934fa43e57404a33b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gorge.Player::Gorge.Player.PlayerInteractor
+  ShowTopMostFoldoutHeaderGroup: 1
   cam: {fileID: 6984761152818045794}
   weapon: {fileID: 7055766386337658407}
   trapPrefab: {fileID: 8721145582184162004, guid: 84e6fdb657a431e49bb88bcdae21d948, type: 3}
@@ -467,104 +471,7 @@ MonoBehaviour:
     m_Bits: 64
   minesPerDay: 2
   runner: {fileID: 0}
---- !u!82 &4652688711263875248
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4079324394077209794}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!114 &7789964147658789493
+--- !u!114 &6776330923316841283
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -573,18 +480,85 @@ MonoBehaviour:
   m_GameObject: {fileID: 4079324394077209794}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05a464fe43c264b4f885d86ad71f450c, type: 3}
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gorge.UI.EffectPlayer
-  weapon: {fileID: 7055766386337658407}
-  damagedSource: {fileID: 1409331549301911263}
-  audioSource: {fileID: 4652688711263875248}
-  shotClip: {fileID: 8300000, guid: 2e81e5eb96eae974081281b602f5db6c, type: 3}
-  hitClip: {fileID: 8300000, guid: a434725aeaf2e8b44a5d634e9f5dce96, type: 3}
-  emptyClip: {fileID: 8300000, guid: db093bc6c1124ea43b17b94d99f6d303, type: 3}
-  damagedClip: {fileID: 8300000, guid: eece579a8adede84d98d2559ebf3d54f, type: 3}
-  flashObject: {fileID: 0}
-  flashSeconds: 0.12
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2196977779
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &5184596765182454986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4079324394077209794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9932824fbadd09488a55800472ce072, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gorge.Net.ClientNetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &6933536401900818504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4079324394077209794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c34485f197b0274999607c5d7828ca1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gorge.Net.RigOwnership
+  ShowTopMostFoldoutHeaderGroup: 1
+  cameraObject: {fileID: 648891148836295383}
+  audioListener: {fileID: 4762421187807245625}
 --- !u!1 &4806039288282268081
 GameObject:
   m_ObjectHideFlags: 0
