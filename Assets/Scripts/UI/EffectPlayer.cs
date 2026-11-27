@@ -43,7 +43,8 @@ namespace Gorge.UI
 
         void Update()
         {
-            if (flashObject != null && flashObject.activeSelf && Time.time >= _flashUntil)
+            // unscaledTime: на GameOver timeScale=0, вспышка должна гаснуть.
+            if (flashObject != null && flashObject.activeSelf && Time.unscaledTime >= _flashUntil)
                 flashObject.SetActive(false);
         }
 
@@ -61,7 +62,7 @@ namespace Gorge.UI
             if (flashObject != null)
             {
                 flashObject.SetActive(true);
-                _flashUntil = Time.time + flashSeconds;
+                _flashUntil = Time.unscaledTime + flashSeconds;
             }
         }
 
