@@ -1,0 +1,9 @@
+{
+    "name": "Gorge.Combat",
+    "rootNamespace": "Gorge.Combat",
+    "references": [
+        "Gorge.Core",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true
+}

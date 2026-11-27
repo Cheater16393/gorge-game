@@ -1,0 +1,6 @@
+{
+    "name": "Gorge.Core",
+    "rootNamespace": "Gorge.Core",
+    "references": [],
+    "autoReferenced": true
+}
