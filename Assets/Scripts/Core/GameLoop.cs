@@ -20,6 +20,7 @@ namespace Gorge.Core {
 
         public GamePhase Phase { get; private set; }
         public int Day { get; private set; }
+        public float SecondsInPhase => _clock.Now - _phaseStart;
 
         public void Tick()
         {

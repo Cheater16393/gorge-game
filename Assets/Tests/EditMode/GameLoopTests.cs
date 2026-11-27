@@ -93,5 +93,15 @@ namespace Gorge.Tests {
             Assert.That(_loop.Phase, Is.EqualTo(GamePhase.Prep));
             Assert.That(_loop.Day, Is.EqualTo(1));
         }
+
+        [Test]
+        public void TestSecondsInPhase_ResetsOnPhaseChange()
+        {
+            _clock.Now = 30f;
+            Assert.That(_loop.SecondsInPhase, Is.EqualTo(30f));
+            _clock.Now = 60f;
+            _loop.Tick(); // Night
+            Assert.That(_loop.SecondsInPhase, Is.EqualTo(0f));
+        }
     }
 }

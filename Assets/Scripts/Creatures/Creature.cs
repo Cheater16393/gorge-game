@@ -70,6 +70,7 @@ namespace Gorge.Creatures
         {
             _director?.NotifyCreatureDied();
             _agent.isStopped = true;
+            Destroy(gameObject, 5f);
         }
     }
 }
