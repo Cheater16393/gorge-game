@@ -13,13 +13,13 @@ namespace Gorge.Creatures
         [SerializeField] float attackDamage = 10f;
         [SerializeField] float attackInterval = 1f;
 
-        NavMeshAgent _agent = null!;
-        HealthBehaviour _health = null!;
-        Transform _postT = null!;
-        Transform _playerT = null!;
-        IDamageable _postD = null!;
-        IDamageable _playerD = null!;
-        WaveDirector _director = null!;
+        NavMeshAgent _agent = null;
+        HealthBehaviour _health = null;
+        Transform _postT = null;
+        Transform _playerT = null;
+        IDamageable _postD = null;
+        IDamageable _playerD = null;
+        WaveDirector _director = null;
         float _nextAttack;
 
         public void Init(WaveDirector director, Transform post, Transform player,

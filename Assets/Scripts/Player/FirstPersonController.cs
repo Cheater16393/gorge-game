@@ -10,9 +10,9 @@ namespace Gorge.Player
     {
         [SerializeField] float moveSpeed = 5f;
         [SerializeField] float lookSensitivity = 0.1f;
-        [SerializeField] Transform camHolder = null!;
+        [SerializeField] Transform camHolder = null;
 
-        CharacterController _cc = null!;
+        CharacterController _cc = null;
         float _pitch;
 
         void Awake()

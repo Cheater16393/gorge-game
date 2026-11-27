@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Gorge.Combat;
+using Gorge.Core;
 using Gorge.Traps;
 
 namespace Gorge.Player
@@ -10,18 +11,32 @@ namespace Gorge.Player
     // здесь только raycast земли и расстояние до поста.
     public class PlayerInteractor : MonoBehaviour
     {
-        [SerializeField] Camera cam = null!;
-        [SerializeField] WeaponShooter weapon = null!;
-        [SerializeField] Trap trapPrefab = null!;
-        [SerializeField] Transform post = null!;
+        [SerializeField] Camera cam = null;
+        [SerializeField] WeaponShooter weapon = null;
+        [SerializeField] Trap trapPrefab = null;
+        [SerializeField] Transform post = null;
         [SerializeField] float interactRange = 3f;
         [SerializeField] float placeRange = 5f;
         [SerializeField] float minPostDist = 5f;
         [SerializeField] LayerMask groundMask = ~0;
+        [SerializeField] int minesPerDay = 2;
+        [SerializeField] GameLoopRunner runner = null;
+
+        int _mines;
 
         void Awake()
         {
             if (cam == null) cam = Camera.main;
+            if (runner == null) runner = FindAnyObjectByType<GameLoopRunner>();
+            _mines = minesPerDay;
+        }
+
+        void Start()
+        {
+            runner.Events.PhaseChanged += p =>
+            {
+                if (p == GamePhase.Prep) _mines = minesPerDay;
+            };
         }
 
         void Update()
@@ -47,7 +62,7 @@ namespace Gorge.Player
 
         void TryPlaceTrap()
         {
-            if (cam == null || trapPrefab == null || post == null) return;
+            if (cam == null || trapPrefab == null || post == null || _mines <= 0) return;
             if (!Physics.Raycast(cam.transform.position, cam.transform.forward,
                     out RaycastHit hit, placeRange)) return;
 
@@ -56,7 +71,10 @@ namespace Gorge.Player
             float distToPost = Vector3.Distance(hit.point, post.position);
 
             if (TrapPlacer.TryPlace(distToPost, hasGround, minPostDist))
+            {
                 Instantiate(trapPrefab, hit.point, Quaternion.identity);
+                _mines--;
+            }
         }
     }
 }

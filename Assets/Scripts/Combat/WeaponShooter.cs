@@ -11,27 +11,36 @@ namespace Gorge.Combat
         [SerializeField] float damage = 25f;
         [SerializeField] int magazine = 5;
         [SerializeField] float range = 500f;
-        [SerializeField] Camera cam = null!;
+        [SerializeField] Camera cam = null;
 
-        public HitscanWeapon Weapon { get; private set; } = null!;
+        public HitscanWeapon Weapon { get; private set; } = null;
+
+        // Для эффектов: Fired — выстрел (true = попал в IDamageable),
+        // EmptyFire — клик при пустом магазине.
+        public event System.Action<bool> Fired;
+        public event System.Action EmptyFire;
 
         void Awake()
         {
             Weapon = new HitscanWeapon(damage, magazine);
+            Weapon.Reload(magazine); // старт с полным магазином
             if (cam == null) cam = Camera.main;
         }
 
         void Update()
         {
             if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;
-            if (!Weapon.TryFire()) return;
-
-            if (cam != null &&
-                Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, range) &&
-                hit.collider.TryGetComponent<IDamageable>(out var target))
+            if (!Weapon.TryFire())
             {
-                target.Damage(Weapon.Damage);
+                EmptyFire?.Invoke();
+                return;
             }
+
+            bool hitTarget = cam != null &&
+                Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, range) &&
+                hit.collider.TryGetComponent<IDamageable>(out var target);
+            if (hitTarget) target.Damage(Weapon.Damage);
+            Fired?.Invoke(hitTarget);
         }
     }
 }

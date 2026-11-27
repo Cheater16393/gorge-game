@@ -8,18 +8,18 @@ namespace Gorge.Creatures
     // сообщает GameLoop о cleared. Спавн-точки и префаб — в инспекторе.
     public class WaveRunner : MonoBehaviour
     {
-        [SerializeField] WaveDef wave = null!;
-        [SerializeField] Creature creaturePrefab = null!;
+        [SerializeField] WaveDef wave = null;
+        [SerializeField] Creature creaturePrefab = null;
         [SerializeField] Transform[] spawnPoints = new Transform[0];
         [SerializeField] float failsafeSeconds = 300f;
-        [SerializeField] Transform postTarget = null!;
-        [SerializeField] Transform playerTarget = null!;
-        [SerializeField] GameLoopRunner runner = null!;
+        [SerializeField] Transform postTarget = null;
+        [SerializeField] Transform playerTarget = null;
+        [SerializeField] GameLoopRunner runner = null;
 
-        WaveDirector _director = null!;
+        WaveDirector _director = null;
         float _time = float.MaxValue;
-        HealthBehaviour _postHp = null!;
-        HealthBehaviour _playerHp = null!;
+        HealthBehaviour _postHp = null;
+        HealthBehaviour _playerHp = null;
 
         void Awake()
         {

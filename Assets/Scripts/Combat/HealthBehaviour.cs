@@ -7,9 +7,11 @@ namespace Gorge.Combat
     {
         [SerializeField] float maxHealth = 100f;
 
-        public Health Inner { get; private set; } = null!;
+        public Health Inner { get; private set; } = null;
         public bool Dead => Inner.Dead;
-        public event System.Action? Died;
+        public event System.Action Died;
+        // Для эффектов: аргумент — величина урона (0 не вызывает).
+        public event System.Action<float> Damaged;
 
         void Awake()
         {
@@ -17,6 +19,11 @@ namespace Gorge.Combat
             Inner.Died += () => Died?.Invoke();
         }
 
-        public void Damage(float amount) => Inner.Damage(amount);
+        public void Damage(float amount)
+        {
+            if (Dead || amount <= 0f) return;
+            Inner.Damage(amount);
+            Damaged?.Invoke(amount);
+        }
     }
 }
