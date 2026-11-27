@@ -20,11 +20,13 @@ namespace Gorge.UI
         [SerializeField] TMP_Text postHpText = null;
         [SerializeField] TMP_Text playerHpText = null;
         [SerializeField] TMP_Text ammoText = null;
+        [SerializeField] TMP_Text minesText = null;
         [SerializeField] GameObject gameOverPanel = null;
         [SerializeField] GameLoopRunner runner = null;
         [SerializeField] HealthBehaviour postHealth = null;
         [SerializeField] HealthBehaviour playerHealth = null;
         [SerializeField] WeaponShooter weapon = null;
+        [SerializeField] Player.PlayerInteractor player = null;
 
         void Awake()
         {
@@ -34,7 +36,7 @@ namespace Gorge.UI
         void Update()
         {
             var loop = runner.Loop;
-            if (phaseText != null) phaseText.text = loop.Phase.ToString();
+            if (phaseText != null) phaseText.text = PhaseName(loop.Phase);
             if (dayText != null) dayText.text = $"День {loop.Day}";
             if (timerText != null)
                 timerText.text = loop.Phase == GamePhase.Prep
@@ -46,9 +48,20 @@ namespace Gorge.UI
                 playerHpText.text = $"HP {playerHealth.Inner.Current:0}/{playerHealth.Inner.Max:0}";
             if (ammoText != null && weapon != null)
                 ammoText.text = $"Патроны {weapon.Weapon.Ammo}";
+            if (minesText != null && player != null)
+                minesText.text = $"Мины {player.MinesLeft}";
             if (gameOverPanel != null)
                 gameOverPanel.SetActive(loop.Phase == GamePhase.GameOver);
         }
+
+        static string PhaseName(GamePhase p) => p switch
+        {
+            GamePhase.Prep => "Подготовка",
+            GamePhase.Night => "Ночь",
+            GamePhase.DayEnd => "Рассвет",
+            GamePhase.GameOver => "Игра окончена",
+            _ => p.ToString()
+        };
 
         // Кнопка «заново» на панели GameOver.
         public void Restart()

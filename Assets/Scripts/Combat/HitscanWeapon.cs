@@ -13,6 +13,7 @@ namespace Gorge.Combat {
 
         public float Damage { get; }
         public int Ammo { get; private set; }
+        public int FreeSpace => _magazine - Ammo;
 
         // Рейкаст и нанесение Damage — на стороне Unity (WeaponShooter).
         // Здесь только расход: true = выстрел состоялся, патрон списан.
