@@ -20,7 +20,7 @@ namespace Gorge.Player
         float _pitch;
         bool _locked;
 
-        bool InputAllowed => _netObj == null || _netObj.IsOwner;
+        bool InputAllowed => _netObj == null || !_netObj.IsSpawned || _netObj.IsOwner;
 
         void Awake()
         {

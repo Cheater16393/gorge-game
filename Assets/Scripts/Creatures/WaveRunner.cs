@@ -51,6 +51,9 @@ namespace Gorge.Creatures
             {
                 _director = new WaveDirector(wave.Entries, failsafeSeconds);
                 _time = 0f;
+                ResolvePlayer();
+                // Сторона без игрока не участвует в ночи и не блокирует её конец.
+                runner.ExpectWaveSide(playerSide, playerTarget != null);
             }
         }
 
@@ -75,7 +78,7 @@ namespace Gorge.Creatures
 
             _director.Tick(_time);
             if (_director.Cleared)
-                runner.NotifyWaveCleared();
+                runner.NotifyWaveCleared(playerSide);
         }
 
         void ResolvePlayer()

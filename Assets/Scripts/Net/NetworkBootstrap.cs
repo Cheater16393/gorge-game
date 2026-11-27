@@ -21,6 +21,10 @@ namespace Gorge.Net
     {
         [SerializeField] GameLoopRunner runner = null;
 
+        // Туман/меню могут реагировать на тип сессии: false = соло, true = кооп.
+        public static bool IsCoopSession { get; private set; }
+        public static event System.Action<bool> SessionTypeKnown;
+
         void Awake()
         {
             if (runner == null) runner = FindAnyObjectByType<GameLoopRunner>();
@@ -30,6 +34,8 @@ namespace Gorge.Net
         {
             NetworkManager.Singleton.StartHost();
             HookDisconnect();
+            IsCoopSession = false;
+            SessionTypeKnown?.Invoke(false);
         }
 
         public async Task<string> HostRelay()
@@ -40,6 +46,8 @@ namespace Gorge.Net
             Transport().SetRelayServerData(new RelayServerData(alloc, "dtls"));
             NetworkManager.Singleton.StartHost();
             HookDisconnect();
+            IsCoopSession = true;
+            SessionTypeKnown?.Invoke(true);
             return code;
         }
 
@@ -49,6 +57,8 @@ namespace Gorge.Net
             var join = await RelayService.Instance.JoinAllocationAsync(joinCode.Trim());
             Transport().SetRelayServerData(new RelayServerData(join, "dtls"));
             NetworkManager.Singleton.StartClient();
+            IsCoopSession = true;
+            SessionTypeKnown?.Invoke(true);
         }
 
         // Анонимный sign-in нужен для Relay API.

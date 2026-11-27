@@ -29,13 +29,19 @@ namespace Gorge.Player
         int _mines;
 
         public int MinesLeft => NetGuard.HostLike ? _mines : _minesNet.Value;
-        bool InputAllowed => NetworkManager.Singleton == null || IsOwner;
+        bool InputAllowed => NetworkManager.Singleton == null || !IsSpawned || IsOwner;
 
         void Awake()
         {
             if (cam == null) cam = Camera.main;
             if (runner == null) runner = FindAnyObjectByType<GameLoopRunner>();
             _mines = minesPerDay;
+        }
+
+        public override void OnNetworkSpawn()
+        {
+            // Клиент видит minesNet — без инициализации у него 0 мин.
+            if (IsServer) _minesNet.Value = _mines;
         }
 
         void Start()

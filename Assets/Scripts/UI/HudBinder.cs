@@ -35,6 +35,7 @@ namespace Gorge.UI
 
         void Update()
         {
+            ResolveLocalRig(); // риг спавнится в рантайме — ссылки сцены не держатся
             if (phaseText != null) phaseText.text = PhaseName(runner.Phase);
             if (dayText != null) dayText.text = $"День {runner.Day}";
             if (timerText != null)
@@ -51,6 +52,25 @@ namespace Gorge.UI
                 minesText.text = $"Мины {player.MinesLeft}";
             if (gameOverPanel != null)
                 gameOverPanel.SetActive(runner.Phase == GamePhase.GameOver);
+        }
+
+        // Риг — network-префаб, спавнится в рантайме: поля сцены на него
+        // не ссылаются. Ищем ЛОКАЛЬНОГО игрока (IsOwner) и вынимаем ссылки.
+        void ResolveLocalRig()
+        {
+            if (playerHealth != null && weapon != null && player != null) return;
+            foreach (var no in Object.FindObjectsByType<Unity.Netcode.NetworkObject>(
+                         FindObjectsSortMode.None))
+                if (no.IsPlayerObject && no.IsOwner)
+                {
+                    if (playerHealth == null)
+                        playerHealth = no.GetComponentInChildren<HealthBehaviour>();
+                    if (weapon == null)
+                        weapon = no.GetComponentInChildren<WeaponShooter>();
+                    if (player == null)
+                        player = no.GetComponentInChildren<Player.PlayerInteractor>();
+                    return;
+                }
         }
 
         static string PhaseName(GamePhase p) => p switch

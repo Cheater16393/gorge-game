@@ -31,14 +31,20 @@ namespace Gorge.Combat
         public event System.Action<bool> Fired;
         public event System.Action EmptyFire;
 
-        // Ввод разрешён оффлайне и у владельца рига.
-        bool InputAllowed => NetworkManager.Singleton == null || IsOwner;
+        // Ввод разрешён оффлайне/незаспавненному и у владельца рига.
+        bool InputAllowed => NetworkManager.Singleton == null || !IsSpawned || IsOwner;
 
         void Awake()
         {
             Weapon = new HitscanWeapon(damage, magazine);
             Weapon.Reload(magazine); // старт с полным магазином
             if (cam == null) cam = Camera.main;
+        }
+
+        public override void OnNetworkSpawn()
+        {
+            // Клиент видит ammoNet — без инициализации у него 0 патронов.
+            if (IsServer) _ammoNet.Value = Weapon.Ammo;
         }
 
         void Update()
@@ -49,10 +55,16 @@ namespace Gorge.Combat
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
                 return; // клик по UI (кнопка «Заново») — не выстрел
 
+            // Патрон списывается ПЕРЕД выяснением попадания — промахи тоже стоят.
             if (Ammo <= 0)
             {
                 EmptyFire?.Invoke();
                 return;
+            }
+            if (NetGuard.HostLike)
+            {
+                Weapon.TryFire();
+                if (NetworkManager.Singleton != null) _ammoNet.Value = Weapon.Ammo;
             }
 
             bool hitTarget = false;
@@ -62,23 +74,12 @@ namespace Gorge.Combat
                 hit.collider.TryGetComponent<IDamageable>(out var target))
             {
                 hitTarget = true;
-                if (NetGuard.HostLike)
-                {
-                    if (Weapon.TryFire())
-                    {
-                        target.Damage(Weapon.Damage);
-                        if (NetworkManager.Singleton != null) _ammoNet.Value = Weapon.Ammo;
-                    }
-                }
+                if (NetGuard.HostLike) target.Damage(Weapon.Damage);
                 else if (hit.collider.TryGetComponent<NetworkObject>(out var netObj))
-                {
                     FireHitServerRpc(netObj.NetworkObjectId);
-                }
                 else
-                {
                     // damageable без NetworkObject — сети не виден, считаем промахом
                     FireMissServerRpc();
-                }
             }
             else if (!NetGuard.HostLike)
             {

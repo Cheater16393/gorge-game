@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Unity.Netcode;
 
@@ -8,12 +9,15 @@ namespace Gorge.Core
         public float Now => Time.time;
     }
 
-    // HostLike: истинна на хосте И в офлайне (без NetworkManager) —
-    // тогда всё ведёт себя как старое соло, симуляция локальная.
+    // HostLike: истинна на хосте, в офлайне (без NetworkManager) и пока
+    // сессия не поднята (NM есть, но IsListening=false — Play до коннекта).
+    // Тогда всё ведёт себя как старое соло, симуляция локальная.
     public static class NetGuard
     {
         public static bool HostLike =>
-            NetworkManager.Singleton == null || NetworkManager.Singleton.IsServer;
+            NetworkManager.Singleton == null
+            || !NetworkManager.Singleton.IsListening
+            || NetworkManager.Singleton.IsServer;
     }
 
     // Вешается на сцену один раз (GameSystems + NetworkObject).
@@ -30,6 +34,9 @@ namespace Gorge.Core
 
         readonly NetworkVariable<int> _phaseNet = new();
         readonly NetworkVariable<int> _dayNet = new();
+        // Стороны, у которых ночь ещё идёт: волна отбита глобально,
+        // когда отбились все активные стороны (не первая попавшаяся).
+        readonly HashSet<int> _expectedSides = new();
         float _clientPhaseStart;
 
         public GameEvents Events { get; private set; } = null;
@@ -92,6 +99,21 @@ namespace Gorge.Core
         // всегда случаются на хосте) — но метод публичный для всех.
         public void NotifyPlayerDied() => Loop.NotifyPlayerDied();
         public void NotifyPostDestroyed() => Loop.NotifyPostDestroyed();
-        public void NotifyWaveCleared() => Loop.NotifyWaveCleared();
+
+        // WaveRunner сообщает о своей стороне в начале ночи:
+        // active=false — сторона без игрока не блокирует конец ночи.
+        public void ExpectWaveSide(int side, bool active)
+        {
+            if (active) _expectedSides.Add(side);
+            else _expectedSides.Remove(side);
+            if (Phase == GamePhase.Night && _expectedSides.Count == 0)
+                Loop.NotifyWaveCleared();
+        }
+
+        public void NotifyWaveCleared(int side)
+        {
+            _expectedSides.Remove(side);
+            if (_expectedSides.Count == 0) Loop.NotifyWaveCleared();
+        }
     }
 }

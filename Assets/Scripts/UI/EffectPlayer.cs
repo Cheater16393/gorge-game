@@ -20,6 +20,16 @@ namespace Gorge.UI
         [SerializeField] float flashSeconds = 0.12f;
 
         float _flashUntil;
+        Unity.Netcode.NetworkObject _netObj;
+
+        // На реплике чужого рига вспышки не играем — иначе чужой урон
+        // покрасит ваш экран.
+        bool Mine => _netObj == null || !_netObj.IsSpawned || _netObj.IsOwner;
+
+        void Awake()
+        {
+            _netObj = GetComponentInParent<Unity.Netcode.NetworkObject>();
+        }
 
         void Start()
         {
@@ -50,14 +60,16 @@ namespace Gorge.UI
 
         void OnFired(bool hit)
         {
+            if (!Mine) return;
             Play(shotClip);
             if (hit) Play(hitClip);
         }
 
-        void OnEmpty() => Play(emptyClip);
+        void OnEmpty() { if (Mine) Play(emptyClip); }
 
         void OnDamaged(float dmg)
         {
+            if (!Mine) return;
             Play(damagedClip);
             if (flashObject != null)
             {

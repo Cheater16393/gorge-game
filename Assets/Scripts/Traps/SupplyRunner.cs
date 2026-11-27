@@ -16,6 +16,7 @@ namespace Gorge.Traps
         [SerializeField] GameLoopRunner runner = null;
 
         readonly List<GameObject> _crates = new();
+        System.Action _onServerStarted;
 
         void Awake()
         {
@@ -34,11 +35,21 @@ namespace Gorge.Traps
             }
             else
             {
-                nm.OnServerStarted += () =>
+                _onServerStarted = () =>
                 {
                     if (NetGuard.HostLike && runner.Phase == GamePhase.Prep) Restock();
                 };
+                nm.OnServerStarted += _onServerStarted;
             }
+        }
+
+        // NetworkManager переживает перезагрузку сцены — отписываемся,
+        // иначе рестарт накопит дубли подписок.
+        void OnDestroy()
+        {
+            var nm = NetworkManager.Singleton;
+            if (nm != null && _onServerStarted != null)
+                nm.OnServerStarted -= _onServerStarted;
         }
 
         void OnDisable()
