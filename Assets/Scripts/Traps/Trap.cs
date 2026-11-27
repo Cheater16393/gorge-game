@@ -1,0 +1,32 @@
+using UnityEngine;
+using Gorge.Combat;
+
+namespace Gorge.Traps
+{
+    // Мина: взводится после установки, срабатывает один раз по триггеру,
+    // бьёт всех IDamageable в радиусе. Одноразовость — в чистом TrapCore.
+    public class Trap : MonoBehaviour
+    {
+        [SerializeField] float damage = 80f;
+        [SerializeField] float radius = 3f;
+        [SerializeField] float armDelay = 1f;
+
+        readonly TrapCore _core = new();
+
+        void Start() => Invoke(nameof(Arm), armDelay);
+
+        public void Arm() => _core.Arm();
+
+        void OnTriggerEnter(Collider other)
+        {
+            if (!other.TryGetComponent<IDamageable>(out _)) return;
+            if (!_core.TryTrigger()) return;
+
+            foreach (var col in Physics.OverlapSphere(transform.position, radius))
+                if (col.TryGetComponent<IDamageable>(out var d))
+                    d.Damage(damage);
+
+            Destroy(gameObject);
+        }
+    }
+}

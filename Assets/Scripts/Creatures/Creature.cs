@@ -1,0 +1,75 @@
+using UnityEngine;
+using UnityEngine.AI;
+using Gorge.Combat;
+
+namespace Gorge.Creatures
+{
+    // Тварь: идёт по NavMesh к ближайшей цели (пост или игрок), бьёт в радиусе.
+    // Логика выбора цели — чистый Targeting, покрыт тестами.
+    [RequireComponent(typeof(NavMeshAgent))]
+    public class Creature : MonoBehaviour
+    {
+        [SerializeField] float attackRange = 2f;
+        [SerializeField] float attackDamage = 10f;
+        [SerializeField] float attackInterval = 1f;
+
+        NavMeshAgent _agent = null!;
+        HealthBehaviour _health = null!;
+        Transform _postT = null!;
+        Transform _playerT = null!;
+        IDamageable _postD = null!;
+        IDamageable _playerD = null!;
+        WaveDirector _director = null!;
+        float _nextAttack;
+
+        public void Init(WaveDirector director, Transform post, Transform player,
+                         IDamageable postD, IDamageable playerD)
+        {
+            _director = director;
+            _postT = post;
+            _playerT = player;
+            _postD = postD;
+            _playerD = playerD;
+        }
+
+        void Awake()
+        {
+            _agent = GetComponent<NavMeshAgent>();
+            _health = GetComponent<HealthBehaviour>();
+            _health.Died += OnDied;
+        }
+
+        void Update()
+        {
+            if (_health.Dead || _director == null) return;
+
+            float dp = Vector3.Distance(transform.position, _postT.position);
+            float dl = Vector3.Distance(transform.position, _playerT.position);
+            bool atPlayer = Targeting.Nearest(dp, dl) == CreatureTarget.Player;
+            var targetT = atPlayer ? _playerT : _postT;
+            var targetD = atPlayer ? _playerD : _postD;
+
+            float dist = Mathf.Min(dp, dl);
+            if (dist <= attackRange)
+            {
+                _agent.isStopped = true;
+                if (Time.time >= _nextAttack)
+                {
+                    _nextAttack = Time.time + attackInterval;
+                    targetD.Damage(attackDamage);
+                }
+            }
+            else
+            {
+                _agent.isStopped = false;
+                _agent.SetDestination(targetT.position);
+            }
+        }
+
+        void OnDied()
+        {
+            _director?.NotifyCreatureDied();
+            _agent.isStopped = true;
+        }
+    }
+}
