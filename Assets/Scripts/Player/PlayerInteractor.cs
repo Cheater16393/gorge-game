@@ -48,15 +48,19 @@ namespace Gorge.Player
             if (kb.qKey.wasPressedThisFrame) TryPlaceTrap();
         }
 
+        public int MinesLeft => _mines;
+
         void TryPickup()
         {
-            if (cam != null &&
-                Physics.Raycast(cam.transform.position, cam.transform.forward,
+            if (cam == null) return;
+            int want = weapon.Weapon.FreeSpace;
+            if (want <= 0) return; // магазин полон — ящик не трогаем
+            if (Physics.Raycast(cam.transform.position, cam.transform.forward,
                     out RaycastHit hit, interactRange) &&
                 hit.collider.TryGetComponent<SupplyPickup>(out var supply))
             {
-                weapon.Weapon.Reload(supply.TakeAmmo());
-                Destroy(supply.gameObject);
+                weapon.Weapon.Reload(supply.TakeAmmo(want));
+                if (supply.AmmoLeft == 0) Destroy(supply.gameObject);
             }
         }
 
