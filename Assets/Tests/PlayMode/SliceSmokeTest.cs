@@ -123,10 +123,12 @@ namespace Gorge.Tests
 
             // В сцене есть меню: цикл ждёт старта сессии. Solo() =
             // StartHost без Relay — тест ходит как локальный хост.
-            var boot = Object.FindAnyObjectByType<Gorge.Net.NetworkBootstrap>();
+            // NetworkBootstrap лежит в Assembly-CSharp: сборка тестов не может
+            // на неё ссылаться, поэтому берём компонент по имени.
+            var boot = runner.GetComponent("NetworkBootstrap");
             if (boot != null)
             {
-                boot.Solo();
+                boot.SendMessage("Solo");
                 // Риг спавнится после StartHost — даём кадры.
                 float deadline = Time.realtimeSinceStartup + 10f;
                 while (Object.FindAnyObjectByType<FirstPersonController>() == null)
