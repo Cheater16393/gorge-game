@@ -1,0 +1,9 @@
+{
+    "name": "Gorge.Creatures",
+    "rootNamespace": "Gorge.Creatures",
+    "references": [
+        "Gorge.Core",
+        "Gorge.Combat"
+    ],
+    "autoReferenced": true
+}
