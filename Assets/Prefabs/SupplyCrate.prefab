@@ -191,6 +191,7 @@ GameObject:
   - component: {fileID: 3802846251718701517}
   - component: {fileID: 1506808687526635088}
   - component: {fileID: 1394596459838968232}
+  - component: {fileID: 7457102547836807160}
   m_Layer: 0
   m_Name: SupplyCrate
   m_TagString: Untagged
@@ -249,3 +250,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gorge.Traps::Gorge.Traps.SupplyPickup
   ammoAmount: 10
+--- !u!114 &7457102547836807160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5596594635214813305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 44269378
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0

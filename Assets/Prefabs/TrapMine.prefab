@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6841679319491844526}
   - component: {fileID: 5766410602709207275}
   - component: {fileID: 8721145582184162004}
+  - component: {fileID: 3310463218555189052}
   m_Layer: 2
   m_Name: TrapMine
   m_TagString: Untagged
@@ -75,6 +76,33 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   triggerZone: {fileID: 5766410602709207275}
+--- !u!114 &3310463218555189052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746612753153165256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1046640180
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &3213621212475388009
 GameObject:
   m_ObjectHideFlags: 0

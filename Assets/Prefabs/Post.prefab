@@ -374,6 +374,7 @@ GameObject:
   - component: {fileID: 5278405591472084885}
   - component: {fileID: 101371371462617081}
   - component: {fileID: 2818993114099792402}
+  - component: {fileID: 8412241225183202256}
   m_Layer: 0
   m_Name: Post
   m_TagString: Untagged
@@ -435,6 +436,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 654777f7237f8b944af97c90e6955786, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gorge.Combat::Gorge.Combat.HealthBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
   maxHealth: 300
 --- !u!114 &5278405591472084885
 MonoBehaviour:
@@ -567,6 +569,33 @@ MonoBehaviour:
   damagedClip: {fileID: 8300000, guid: 055ad73d0fbe711439dfec4aa67a1df8, type: 3}
   flashObject: {fileID: 8519998513158287120}
   flashSeconds: 0.18
+--- !u!114 &8412241225183202256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6202679269921044137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1657992145
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &8519998513158287120
 GameObject:
   m_ObjectHideFlags: 0
