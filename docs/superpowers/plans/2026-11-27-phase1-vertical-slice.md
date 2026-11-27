@@ -192,8 +192,10 @@ TestNextDay_PrepStartsAgain()           // DayEnd → BeginNextDay() → Prep, �
   TrapMine (Trap + trigger), SupplyCrate (SupplyPickup), Post (PostObjective),
   PlayerRig (CharacterController + FirstPersonController + PlayerInteractor +
   WeaponShooter + Health→GameEvents).
-- [ ] Проверка руками: Play → день, минута подготовки → ночь, волна идёт,
+- [x] Проверка руками: Play → день, минута подготовки → ночь, волна идёт,
   пост теряет HP, смерть игрока → GameOver. Запись в журнал Obsidian.
+  (2026-11-27: пользователь поиграл на 1x и ответил «всё ок»; отдельные пункты
+  не перечислял. Смерть игрока → GameOver проверена и PlayMode-тестом.)
 
 ### Task 8: Интеграция и смоук-тест [DEVIN]
 
@@ -206,10 +208,10 @@ TestNextDay_PrepStartsAgain()           // DayEnd → BeginNextDay() → Prep, �
 
 ### Task 9: HUD-минимум [CLAUDE]
 
-- [ ] Текст-элементы: фаза дня, HP поста, патроны, HP игрока; привязка к
+- [x] Текст-элементы: фаза дня, HP поста, патроны, HP игрока; привязка к
   `GameEvents`/`Health`/`HitscanWeapon` через маленький `HudBinder` (скрипт
   от [DEVIN] по запросу, если нужен — 20 строк).
-- [ ] Экран GameOver: «Забег окончен» + рестарт сцены.
+- [x] Экран GameOver: «Забег окончен» + рестарт сцены.
 
 ## Self-review notes
 
