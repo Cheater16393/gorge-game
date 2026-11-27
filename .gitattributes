@@ -18,6 +18,7 @@
 # Бинарные .asset: перекрывают правило *.asset выше
 LightingData.asset  filter=lfs diff=lfs merge=lfs -text
 *TerrainData*.asset filter=lfs diff=lfs merge=lfs -text
+NavMesh-*.asset     filter=lfs diff=lfs merge=lfs -text
 
 # Бинарные ассеты: Git LFS
 *.png   filter=lfs diff=lfs merge=lfs -text
