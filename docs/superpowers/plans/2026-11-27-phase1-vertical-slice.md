@@ -65,16 +65,17 @@ Assets/_Project/          (конвенция Claude — корень проек
 > `C:\Users\arsen\devin\_gorge_logic` — 28/28 зелёных. Unity-обёртки там же
 > (`Unity/`). Перенос — копирование в `Assets/_Project/` + `unity test`.
 
-### Task 0: Сетап проекта [CLAUDE — уже в работе]
+### Task 0: Сетап проекта [CLAUDE — готово 2026-11-27]
 
-- [ ] Проект на 6000.3.10f1, URP, пакеты: Input System, AI Navigation
+- [x] Проект на 6000.3.10f1, URP, пакеты: Input System, AI Navigation
       (NavMesh), Test Framework.
-- [ ] git init + Unity .gitignore + LFS (`*.fbx,*.png,*.wav,*.asset` бинарные)
-      + UnityYAMLMerge в .gitconfig; GitHub private remote.
-- [ ] Папки по файловой карте; asmdef `Gorge.Core/Combat/Creatures/Traps/
+- [x] git init + Unity .gitignore + LFS (бинарные ассеты; из `*.asset` только
+      `LightingData` и `TerrainData`, остальные — текст + UnityYAMLMerge);
+      GitHub private remote.
+- [x] Папки по файловой карте; asmdef `Gorge.Core/Combat/Creatures/Traps/
       Base/Player` и `Gorge.Tests.EditMode` (refs на нужные asmdef + nunit).
-- [ ] Проверка: `unity test -testPlatform EditMode` зелёный на пустых тестах;
-      пуш в main.
+- [x] Проверка: `unity test <проект> --mode EditMode` зелёный (2/2 проверочных
+      теста настроек); пуш в main.
 
 ### Task 1: GameLoop + события [DEVIN]
 
