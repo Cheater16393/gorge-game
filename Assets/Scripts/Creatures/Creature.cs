@@ -73,6 +73,12 @@ namespace Gorge.Creatures
             }
         }
 
+        void DespawnNow()
+        {
+            var netObj = GetComponent<NetworkObject>();
+            if (netObj != null && netObj.IsSpawned) netObj.Despawn();
+        }
+
         void OnDied()
         {
             _director?.NotifyCreatureDied();
@@ -80,8 +86,9 @@ namespace Gorge.Creatures
             // Спавненный NetworkObject нельзя Destroy — клиент получит сироту.
             // Despawn убирает объект у всех (визуальный труп — TODO фазы 5).
             var netObj = GetComponent<NetworkObject>();
+            // Задержка — чтобы анимация смерти успела проиграться до исчезновения.
             if (netObj != null && netObj.IsSpawned && NetGuard.HostLike)
-                netObj.Despawn();
+                Invoke(nameof(DespawnNow), 2.5f);
             else if (NetworkManager.Singleton == null)
                 Destroy(gameObject, 5f);
         }

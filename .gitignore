@@ -34,3 +34,4 @@ mono_crash.*
 .DS_Store
 Thumbs.db
 test-results.xml
+_*_preview.png
