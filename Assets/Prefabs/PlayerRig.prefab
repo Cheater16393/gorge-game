@@ -465,7 +465,7 @@ MonoBehaviour:
   post: {fileID: 0}
   interactRange: 3
   placeRange: 5
-  minPostDist: 5
+  minPostDist: 2
   groundMask:
     serializedVersion: 2
     m_Bits: 64
