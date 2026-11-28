@@ -145,7 +145,12 @@ namespace Gorge.Creatures
                     goalDist = toDoor; dest = doorOut;
                     break;
                 case CreatureGoal.Heart:
-                    targetD = _postD; goalDist = toHeart; dest = heartAim;
+                    // Сердце бьют только изнутри: снаружи продолжаем идти,
+                    // даже если зона близко за стеной. Цель — точка подхода,
+                    // без неё — прежняя точка прицела на высоте сердца.
+                    if (inside) targetD = _postD;
+                    goalDist = toHeart;
+                    dest = fort.HeartApproach != null ? fort.HeartApproach.position : heartAim;
                     mult = heartDamageMultiplier;
                     break;
                 default: // Player

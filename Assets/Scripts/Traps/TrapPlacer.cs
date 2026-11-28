@@ -4,7 +4,7 @@ namespace Gorge.Traps {
     {
         // Правила установки мины. distToPost и hasGround считает Unity-сторона
         // (расстояние и raycast вниз из PlayerInteractor).
-        public static bool TryPlace(float distToPost, bool hasGround, float minPostDist)
-            => hasGround && distToPost >= minPostDist;
+        public static bool TryPlace(float distToPost, bool hasGround, float minPostDist, bool insideFortress = false)
+            => hasGround && distToPost >= minPostDist && !insideFortress;
     }
 }

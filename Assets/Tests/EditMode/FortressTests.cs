@@ -6,12 +6,17 @@ namespace Gorge.Tests {
 
     public class FortressTests
     {
-        [TestCase(0, 0, 8f, true)]      // у стены внутри
-        [TestCase(0, 0, 9.3f, false)]   // снаружи вплотную
-        [TestCase(0, 20.9f, 9.8f, true)]  // балкон
-        [TestCase(0, 20.9f, 11f, false)]
+        [TestCase(3.7f, 0f, 3.7f, true)]      // угол комнаты
+        [TestCase(-3.7f, 0f, -3.7f, true)]
+        [TestCase(4.3f, 0f, 0f, false)]       // снаружи у середины стены
+        [TestCase(4.1f, 0f, 4.1f, false)]     // снаружи у угла
+        [TestCase(-3f, 6f, 0f, true)]         // на лестнице
+        [TestCase(6.5f, 12f, 6.5f, true)]     // угол балкона
+        [TestCase(0f, 12f, -5.5f, false)]     // за задней стеной зала
+        [TestCase(6f, 0f, 6f, false)]         // на земле под балконом
         public void InsideByOffset(float x, float y, float z, bool inside)
-            => Assert.AreEqual(inside, Fortress.IsInsideOffset(new Vector3(x, y, z), 8.85f, 5.2f, 10.5f));
+            => Assert.AreEqual(inside, Fortress.IsInsideOffset(new Vector3(x, y, z),
+                new Vector2(3.85f, 3.85f), 3.5f, new Rect(-6.8f, -5f, 13.6f, 11.8f)));
 
         [TestCase(true, false, false, true)]
         [TestCase(false, true, false, true)]

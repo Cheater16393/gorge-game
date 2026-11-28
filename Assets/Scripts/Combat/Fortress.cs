@@ -3,30 +3,32 @@ using UnityEngine;
 namespace Gorge.Combat
 {
     // Крепость на посту: задаёт «внутри/снаружи» и держит ссылки на дверь и сердце.
-    // Без этого компонента вся логика ведёт себя как раньше.
+    // Низ — прямоугольник groundHalf, верх (зал и балкон) — прямоугольник upper
+    // выше upperHeight. Без этого компонента вся логика ведёт себя как раньше.
     public sealed class Fortress : MonoBehaviour
     {
         [SerializeField] FortDoor door = null;
         [SerializeField] Transform heart = null;
-        [SerializeField] float wallRadius = 8.85f;
-        [SerializeField] float upperHeight = 5.2f;
-        [SerializeField] float upperRadius = 10.5f;
+        [SerializeField] Transform heartApproach = null;
+        [SerializeField] Vector2 groundHalf = new Vector2(3.85f, 3.85f);
+        [SerializeField] float upperHeight = 3.5f;
+        [SerializeField] Rect upper = new Rect(-6.8f, -5f, 13.6f, 11.8f);
 
         public FortDoor Door => door;
         public Transform Heart => heart;
+        public Transform HeartApproach => heartApproach;
         public bool Passable => door == null || door.Passable;
 
-        // Внутри: горизонтальный радиус меньше стены, либо выше верхнего
-        // этажа и в радиусе балкона.
-        public static bool IsInsideOffset(Vector3 offset, float wallRadius, float upperHeight, float upperRadius)
+        // Внутри: в прямоугольнике нижнего этажа, либо выше upperHeight
+        // и в прямоугольнике верха (зал с балконом).
+        public static bool IsInsideOffset(Vector3 offset, Vector2 groundHalf, float upperHeight, Rect upper)
         {
-            float r = Mathf.Sqrt(offset.x * offset.x + offset.z * offset.z);
-            if (r < wallRadius) return true;
-            return offset.y > upperHeight && r < upperRadius;
+            if (Mathf.Abs(offset.x) < groundHalf.x && Mathf.Abs(offset.z) < groundHalf.y) return true;
+            return offset.y > upperHeight && upper.Contains(new Vector2(offset.x, offset.z));
         }
 
         public bool IsInside(Vector3 world)
-            => IsInsideOffset(transform.InverseTransformPoint(world), wallRadius, upperHeight, upperRadius);
+            => IsInsideOffset(transform.InverseTransformPoint(world), groundHalf, upperHeight, upper);
 
         // Разделены стеной: по разные стороны при закрытом проходе.
         public static bool Separated(bool aInside, bool bInside, bool passable)

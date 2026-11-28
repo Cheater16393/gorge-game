@@ -63,7 +63,7 @@ namespace Gorge.Tests
         Fortress FortressAt(Vector3 at, float wallRadius, FortDoor door)
         {
             var fort = Make("fortress", at).AddComponent<Fortress>();
-            Set(fort, "wallRadius", wallRadius);
+            Set(fort, "groundHalf", new Vector2(wallRadius, wallRadius));
             Set(fort, "door", door);
             return fort;
         }
@@ -282,6 +282,60 @@ namespace Gorge.Tests
             yield return null;
             Assert.IsTrue(fort.Passable);
             Assert.IsFalse((bool)scan.Invoke(animator, null), "замах по игроку сквозь стену");
+        }
+        // Сердце у самой стены: снаружи бить нельзя, даже вплотную. Полоса
+        // непроходима для навмеша (но не физически), проход — за z = 3.
+        [UnityTest]
+        public IEnumerator HeartByTheWall_IsHitOnlyFromInside()
+        {
+            var floor = new NavMeshBuildSource
+            {
+                shape = NavMeshBuildSourceShape.Box,
+                size = new Vector3(20f, 0.1f, 20f),
+                transform = Matrix4x4.TRS(Origin + Vector3.down * 0.05f, Quaternion.identity, Vector3.one)
+            };
+            var strip = new NavMeshBuildSource
+            {
+                shape = NavMeshBuildSourceShape.ModifierBox,
+                size = new Vector3(0.3f, 4f, 13f),
+                transform = Matrix4x4.TRS(Origin + new Vector3(3.85f, 2f, -3.5f), Quaternion.identity, Vector3.one),
+                area = 1 // непроходимо
+            };
+            var data = NavMeshBuilder.BuildNavMeshData(NavMesh.GetSettingsByID(0),
+                new List<NavMeshBuildSource> { floor, strip },
+                new Bounds(Origin, new Vector3(30f, 10f, 30f)), Vector3.zero, Quaternion.identity);
+            _navmesh = NavMesh.AddNavMeshData(data);
+
+            var fort = FortressAt(Origin, 3.85f, null); // без двери проход открыт
+            var core = Make("heart", Origin + new Vector3(3.4f, 0f, 0f));
+            core.AddComponent<HitZones>();
+            var zone = new GameObject("zone");
+            zone.transform.SetParent(core.transform, false);
+            var box = zone.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.size = new Vector3(0.6f, 3f, 2f);
+            box.center = new Vector3(0f, 1.5f, 0f);
+            Set(fort, "heart", core.transform);
+            Set(fort, "heartApproach", Make("approach", Origin + new Vector3(2.2f, 0f, 0f)).transform);
+
+            var body = Make("creature", Origin + new Vector3(4.5f, 0f, 0f));
+            var agent = body.AddComponent<NavMeshAgent>();
+            agent.speed = 10f;
+            agent.acceleration = 60f;
+            agent.angularSpeed = 720f;
+            body.AddComponent<HealthBehaviour>();
+            var creature = body.AddComponent<Creature>();
+            var victim = new Victim { AttackerOutside = () => !fort.IsInside(body.transform.position) };
+            Physics.SyncTransforms();
+            yield return null;
+            creature.Init(new WaveDirector(new WaveEntry[0], 999f), fort.transform,
+                null, victim, null, CreatureRole.Heart);
+
+            float until = Time.time + 10f;
+            while (Time.time < until && victim.fromInside == 0) yield return null;
+
+            Assert.AreEqual(0, victim.fromOutside, "тварь ударила сердце снаружи, сквозь стену");
+            Assert.Greater(victim.fromInside, 0, "тварь не зашла внутрь и не ударила сердце");
         }
     }
 }

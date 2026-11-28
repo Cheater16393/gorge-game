@@ -147,8 +147,10 @@ namespace Gorge.Player
             bool hasGround = Physics.Raycast(point + Vector3.up, Vector3.down,
                 3f, groundMask);
             float distToPost = HitZones.DistanceTo(post, point, out _);
+            var fort = post.GetComponent<Fortress>();
+            bool inside = fort != null && fort.IsInside(point);
 
-            if (!TrapPlacer.TryPlace(distToPost, hasGround, minPostDist)) return;
+            if (!TrapPlacer.TryPlace(distToPost, hasGround, minPostDist, inside)) return;
 
             var trap = Instantiate(trapPrefab, point, Quaternion.identity);
             var netObj = trap.GetComponent<NetworkObject>();

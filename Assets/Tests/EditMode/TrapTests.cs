@@ -19,6 +19,11 @@ namespace Gorge.Tests {
         }
 
         [Test]
+        public void InsideFortress_NoMine()
+            => Assert.That(TrapPlacer.TryPlace(distToPost: 20f, hasGround: true,
+                minPostDist: 2f, insideFortress: true), Is.False);
+
+        [Test]
         public void TryPlace_OnGround_Succeeds()
         {
             Assert.That(TrapPlacer.TryPlace(distToPost: 20f, hasGround: true, minPostDist: 5f), Is.True);
