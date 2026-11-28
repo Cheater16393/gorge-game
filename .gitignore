@@ -35,3 +35,4 @@ mono_crash.*
 Thumbs.db
 test-results.xml
 _*_preview.png
+_ref_scene.glb

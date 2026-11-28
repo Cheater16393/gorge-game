@@ -25,3 +25,4 @@
 - RockFieldScan.fbx — "Cliff Rock Boulder Field" by perz_scans, https://sketchfab.com/3d-models/d1f2ce6f71aa4c19adbdc541cc888194
 
 Дата скачивания: 2026-12-25.
+- TreeSpruceReal.fbx — "Low Poly Pine Tree" by epicwolfstudio, https://sketchfab.com/3d-models/99fb6a37547840e3a295689df032ba28 (CC-BY)
