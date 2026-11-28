@@ -47,7 +47,7 @@ namespace Gorge.UI
                     ? $"Ночь через {runner.PrepTimeLeft:0}с"
                     : $"{runner.SecondsInPhase:0}с";
             if (postHpText != null && postHealth != null)
-                postHpText.text = $"Пост {postHealth.Current:0}/{postHealth.Max:0}";
+                postHpText.text = $"Крепость {postHealth.Current:0}/{postHealth.Max:0}";
             if (playerHpText != null && playerHealth != null)
                 playerHpText.text = $"HP {playerHealth.Current:0}/{playerHealth.Max:0}";
             if (ammoText != null && weapon != null)

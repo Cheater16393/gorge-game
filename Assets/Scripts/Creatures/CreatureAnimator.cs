@@ -81,7 +81,7 @@ namespace Gorge.Creatures
             {
                 if (h.gameObject == gameObject || h.Dead) continue;
                 if (h.GetComponent<Creature>() != null) continue;
-                if (Vector3.Distance(transform.position, h.transform.position) <= attackRange + 0.5f)
+                if (HitZones.DistanceTo(h.transform, transform.position, out _) <= attackRange + 0.5f)
                     return true;
             }
             return false;

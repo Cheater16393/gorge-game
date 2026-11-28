@@ -47,7 +47,7 @@ namespace Gorge.Creatures
             if (!NetGuard.HostLike) return;
             if (_health.Dead || _director == null) return;
 
-            float dp = Vector3.Distance(transform.position, _postT.position);
+            float dp = HitZones.DistanceTo(_postT, transform.position, out var postAim);
             // Игрока может не быть (его сторона пуста/отключился) — идём к посту.
             float dl = _playerT != null
                 ? Vector3.Distance(transform.position, _playerT.position)
@@ -69,7 +69,8 @@ namespace Gorge.Creatures
             else
             {
                 _agent.isStopped = false;
-                _agent.SetDestination(targetT.position);
+                // Пост: цель — ближайшая точка контура крепости (центр в дыре навмеша).
+                _agent.SetDestination(atPlayer ? targetT.position : postAim);
             }
         }
 

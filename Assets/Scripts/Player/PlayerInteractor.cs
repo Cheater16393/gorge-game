@@ -20,7 +20,7 @@ namespace Gorge.Player
         [SerializeField] Transform post = null;
         [SerializeField] float interactRange = 3f;
         [SerializeField] float placeRange = 5f;
-        [SerializeField] float minPostDist = 5f;
+        [SerializeField] float minPostDist = 2f;
         [SerializeField] LayerMask groundMask = ~0;
         [SerializeField] int minesPerDay = 2;
         [SerializeField] GameLoopRunner runner = null;
@@ -136,7 +136,7 @@ namespace Gorge.Player
             if (MinesLeft <= 0) return;
             bool hasGround = Physics.Raycast(point + Vector3.up, Vector3.down,
                 3f, groundMask);
-            float distToPost = Vector3.Distance(point, post.position);
+            float distToPost = HitZones.DistanceTo(post, point, out _);
 
             if (!TrapPlacer.TryPlace(distToPost, hasGround, minPostDist)) return;
 
