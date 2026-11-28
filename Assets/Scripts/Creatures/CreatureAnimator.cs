@@ -60,16 +60,18 @@ namespace Gorge.Creatures
             }
         }
 
-        // Цели — только игроки и посты (не другие твари, иначе толпа у барьера
-        // будет беспричинно махать лапами).
+        // Цели — игроки и посты: у обоих HealthBehaviour. Тварей исключаем
+        // (у них он тоже есть) — иначе толпа махала бы лапами беспричинно.
+        // Типы игрока/поста из других сборок недоступны — HealthBehaviour в Combat, общий для всех.
         bool AnyTargetInRange()
         {
-            foreach (var r in FindObjectsByType<Net.RigOwnership>(FindObjectsSortMode.None))
-                if (Vector3.Distance(transform.position, r.transform.position) <= attackRange + 0.5f)
+            foreach (var h in FindObjectsByType<HealthBehaviour>(FindObjectsSortMode.None))
+            {
+                if (h.gameObject == gameObject || h.Dead) continue;
+                if (h.GetComponent<Creature>() != null) continue;
+                if (Vector3.Distance(transform.position, h.transform.position) <= attackRange + 0.5f)
                     return true;
-            foreach (var post in FindObjectsByType<Base.PostObjective>(FindObjectsSortMode.None))
-                if (Vector3.Distance(transform.position, post.transform.position) <= attackRange + 0.5f)
-                    return true;
+            }
             return false;
         }
 
