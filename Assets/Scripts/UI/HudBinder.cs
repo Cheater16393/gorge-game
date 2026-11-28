@@ -21,6 +21,10 @@ namespace Gorge.UI
         [SerializeField] TMP_Text playerHpText = null;
         [SerializeField] TMP_Text ammoText = null;
         [SerializeField] TMP_Text minesText = null;
+        // Кооп: HP напарника — его риг тот, где IsPlayerObject && !IsOwner.
+        // HP реплицируется нетваром, синк не нужен. В соло рига нет —
+        // панель прячется.
+        [SerializeField] TMP_Text partnerHpText = null;
         [SerializeField] GameObject gameOverPanel = null;
         [SerializeField] GameLoopRunner runner = null;
         [SerializeField] HealthBehaviour postHealth = null;
@@ -50,19 +54,24 @@ namespace Gorge.UI
                 ammoText.text = $"Патроны {weapon.Ammo}";
             if (minesText != null && player != null)
                 minesText.text = $"Мины {player.MinesLeft}";
+            if (partnerHpText != null)
+                partnerHpText.text = _partnerHealth != null
+                    ? $"Напарник HP {_partnerHealth.Current:0}" : "";
             if (gameOverPanel != null)
                 gameOverPanel.SetActive(runner.Phase == GamePhase.GameOver);
         }
 
         // Риг — network-префаб, спавнится в рантайме: поля сцены на него
         // не ссылаются. Ищем ЛОКАЛЬНОГО игрока (IsOwner) и вынимаем ссылки.
+        HealthBehaviour _partnerHealth = null;
+
         void ResolveLocalRig()
         {
-            if (playerHealth != null && weapon != null && player != null
-                && postHealth != null) return;
             foreach (var no in Object.FindObjectsByType<Unity.Netcode.NetworkObject>(
                          FindObjectsSortMode.None))
-                if (no.IsPlayerObject && no.IsOwner)
+            {
+                if (!no.IsPlayerObject) continue;
+                if (no.IsOwner)
                 {
                     if (playerHealth == null)
                         playerHealth = no.GetComponentInChildren<HealthBehaviour>();
@@ -72,8 +81,12 @@ namespace Gorge.UI
                         player = no.GetComponentInChildren<Player.PlayerInteractor>();
                     if (postHealth == null)
                         postHealth = FindPost((int)no.OwnerClientId);
-                    return;
                 }
+                else if (_partnerHealth == null)
+                {
+                    _partnerHealth = no.GetComponentInChildren<HealthBehaviour>();
+                }
+            }
         }
 
         // Пост своей стороны: SideMarker(Role=Post, Side=clientId).
