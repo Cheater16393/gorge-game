@@ -36,6 +36,9 @@ namespace Gorge.Combat
         void Awake()
         {
             _health = GetComponent<HealthBehaviour>();
+            // Взлом меняет вид и навмеш сразу, на хосте тоже: Update ниже
+            // обслуживает только клиента.
+            _health.Died += ApplyVisual;
             if (leaf != null)
             {
                 _closedLocalPos = leaf.localPosition;

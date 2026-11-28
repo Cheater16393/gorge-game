@@ -136,9 +136,10 @@ namespace Gorge.Creatures
                     mult = heartDamageMultiplier;
                     break;
                 default: // Player
-                    // Игрок за стеной — не бить сквозь, продолжать идти к своей цели.
-                    bool sameSide = inside == playerInside || passable;
-                    if (sameSide) { targetD = _playerD; }
+                    // Бить только по одну сторону стен. Открытый проём влияет
+                    // лишь на выбор цели: через него тварь сначала заходит,
+                    // а пока она по другую сторону — продолжает идти.
+                    if (inside == playerInside) { targetD = _playerD; }
                     goalDist = toPlayer; dest = hasPlayer ? _playerT.position : pos;
                     break;
             }

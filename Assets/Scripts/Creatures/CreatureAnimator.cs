@@ -92,8 +92,10 @@ namespace Gorge.Creatures
                 }
                 else
                 {
-                    // Игрок за закрытой стеной крепости — не считается.
-                    if (BlocksByAnyFortress(h.transform.position)) continue;
+                    // Игрок по другую сторону стен — не цель. Дверь (цель с
+                    // зонами) сама и есть стена: это правило её не касается.
+                    if (h.GetComponent<HitZones>() == null
+                        && AcrossWalls(h.transform.position)) continue;
                     d = HitZones.DistanceTo(h.transform, transform.position, out _);
                 }
                 if (d <= attackRange + 0.5f) return true;
@@ -101,12 +103,13 @@ namespace Gorge.Creatures
             return false;
         }
 
-        // Игрок и тварь по разные стороны хотя бы одной крепости с закрытым проходом.
-        bool BlocksByAnyFortress(Vector3 targetPos)
+        // По разные стороны стен какой-либо крепости. Открытый проём не в
+        // счёт — то же правило, что для урона в Creature.
+        bool AcrossWalls(Vector3 targetPos)
         {
             foreach (var f in FindObjectsByType<Combat.Fortress>(FindObjectsSortMode.None))
             {
-                if (!f.Passable && f.IsInside(transform.position) != f.IsInside(targetPos))
+                if (f.IsInside(transform.position) != f.IsInside(targetPos))
                     return true;
             }
             return false;
