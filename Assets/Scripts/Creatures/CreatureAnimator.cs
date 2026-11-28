@@ -63,7 +63,19 @@ namespace Gorge.Creatures
         // Цели — игроки и посты: у обоих HealthBehaviour. Тварей исключаем
         // (у них он тоже есть) — иначе толпа махала бы лапами беспричинно.
         // Типы игрока/поста из других сборок недоступны — HealthBehaviour в Combat, общий для всех.
+        float _scanAt;
+        bool _scanResult;
+
         bool AnyTargetInRange()
+        {
+            // Кэш: скан раз в 0.3 с, не каждый кадр у каждой твари.
+            if (Time.time < _scanAt) return _scanResult;
+            _scanAt = Time.time + 0.3f;
+            _scanResult = ScanTargets();
+            return _scanResult;
+        }
+
+        bool ScanTargets()
         {
             foreach (var h in FindObjectsByType<HealthBehaviour>(FindObjectsSortMode.None))
             {
