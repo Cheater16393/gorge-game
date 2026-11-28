@@ -4677,6 +4677,7 @@ GameObject:
   - component: {fileID: 735552417}
   - component: {fileID: 735552418}
   - component: {fileID: 735552419}
+  - component: {fileID: 735552420}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -4799,6 +4800,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gorge.Net.NetworkBootstrap
   runner: {fileID: 735552414}
+--- !u!114 &735552420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735552413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f3f4f64f6188c340b5dc7efbccd06e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gorge.Core::Gorge.Core.DayNightLighting
+  sun: {fileID: 614789621}
+  nightSunIntensity: 0.05
+  nightAmbientMultiplier: 0.35
+  nightFogMultiplier: 1.4
+  nightSkyMultiplier: 0.3
+  fadeSeconds: 6
 --- !u!1 &762629189
 GameObject:
   m_ObjectHideFlags: 0
