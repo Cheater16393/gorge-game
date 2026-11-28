@@ -40,3 +40,6 @@ NavMesh-*.asset     filter=lfs diff=lfs merge=lfs -text
 *.ttf   filter=lfs diff=lfs merge=lfs -text
 *.otf   filter=lfs diff=lfs merge=lfs -text
 *.dll   filter=lfs diff=lfs merge=lfs -text
+
+# Запечённые меши окружения (бинарные данные внутри .asset)
+Assets/Prefabs/Env/Meshes/*.asset filter=lfs diff=lfs merge=lfs -text
