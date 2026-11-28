@@ -16,6 +16,9 @@ namespace Gorge.Combat
             {
                 if (!c.isTrigger) continue;
                 if (c.transform == root) continue; // коллайдер на самом target — не зона
+                // чужая зона: ближайший HitZones вверх по иерархии — не этот объект
+                var owner = c.GetComponentInParent<HitZones>();
+                if (owner != null && owner.transform != root) continue;
                 list.Add(c);
             }
             _zones = list.ToArray();

@@ -66,14 +66,24 @@ namespace Gorge.Player
             if (kb.qKey.wasPressedThisFrame) TryPlaceTrap();
         }
 
+        // E: сначала дверь (она важнее ящика и работает при полном магазине),
+        // иначе подбор ящика.
         void TryPickup()
         {
             if (cam == null) return;
+            if (!Physics.Raycast(cam.transform.position, cam.transform.forward,
+                    out RaycastHit hit, interactRange)) return;
+
+            var door = hit.collider.GetComponentInParent<FortDoor>();
+            if (door != null)
+            {
+                door.Interact();
+                return;
+            }
+
             int want = weapon.FreeSpace;
             if (want <= 0) return; // магазин полон — ящик не трогаем
-            if (Physics.Raycast(cam.transform.position, cam.transform.forward,
-                    out RaycastHit hit, interactRange) &&
-                hit.collider.TryGetComponent<SupplyPickup>(out var supply))
+            if (hit.collider.TryGetComponent<SupplyPickup>(out var supply))
             {
                 if (NetGuard.HostLike) DoPickup(supply);
                 else if (hit.collider.TryGetComponent<NetworkObject>(out var netObj))

@@ -48,6 +48,19 @@ namespace Gorge.Combat
             };
         }
 
+        // Новый день: целиком и снова уязвимо. Только хост — клиенты
+        // получат через NetworkVariable.
+        public void Restore()
+        {
+            if (!NetGuard.HostLike) return;
+            Inner.Restore();
+            if (NetworkManager.Singleton != null)
+            {
+                _hpNet.Value = Inner.Current;
+                _deadNet.Value = Inner.Dead;
+            }
+        }
+
         public void Damage(float amount)
         {
             if (NetGuard.HostLike) ApplyDamage(amount);

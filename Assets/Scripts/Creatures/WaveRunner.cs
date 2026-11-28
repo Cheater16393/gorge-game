@@ -25,6 +25,7 @@ namespace Gorge.Creatures
 
         WaveDirector _director = null;
         float _time = float.MaxValue;
+        int _spawnCount;
         HealthBehaviour _postHp = null;
         HealthBehaviour _playerHp = null;
 
@@ -51,6 +52,7 @@ namespace Gorge.Creatures
             {
                 _director = new WaveDirector(wave.Entries, failsafeSeconds);
                 _time = 0f;
+                _spawnCount = 0;
                 ResolvePlayer();
                 // Сторона без игрока не участвует в ночи и не блокирует её конец.
                 runner.ExpectWaveSide(playerSide, playerTarget != null);
@@ -72,7 +74,8 @@ namespace Gorge.Creatures
                 var c = Instantiate(creaturePrefab, p.position, p.rotation);
                 var netObj = c.GetComponent<NetworkObject>();
                 if (netObj != null && NetworkManager.Singleton != null) netObj.Spawn();
-                c.Init(_director, postTarget, playerTarget, _postHp, _playerHp);
+                c.Init(_director, postTarget, playerTarget, _postHp, _playerHp,
+                       CreatureTactics.RoleFor(_spawnCount++));
                 _director.NotifySpawned();
             }
 

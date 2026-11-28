@@ -18,6 +18,7 @@ namespace Gorge.UI
         [SerializeField] TMP_Text dayText = null;
         [SerializeField] TMP_Text timerText = null;
         [SerializeField] TMP_Text postHpText = null;
+        [SerializeField] TMP_Text doorHpText = null;
         [SerializeField] TMP_Text playerHpText = null;
         [SerializeField] TMP_Text ammoText = null;
         [SerializeField] TMP_Text minesText = null;
@@ -48,6 +49,14 @@ namespace Gorge.UI
                     : $"{runner.SecondsInPhase:0}с";
             if (postHpText != null && postHealth != null)
                 postHpText.text = $"Крепость {postHealth.Current:0}/{postHealth.Max:0}";
+            if (doorHpText != null)
+            {
+                var fort = postHealth != null ? postHealth.GetComponent<Gorge.Combat.Fortress>() : null;
+                var door = fort != null ? fort.Door : null;
+                doorHpText.text = door != null
+                    ? Gorge.Combat.FortDoor.Label(door.IsBroken, door.IsOpen, door.Health.Current, door.Health.Max)
+                    : "";
+            }
             if (playerHpText != null && playerHealth != null)
                 playerHpText.text = $"HP {playerHealth.Current:0}/{playerHealth.Max:0}";
             if (ammoText != null && weapon != null)

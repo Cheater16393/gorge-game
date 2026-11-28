@@ -82,6 +82,21 @@ namespace Gorge.Tests {
         }
 
         [Test]
+        public void NestedOwnerZones_AreNotMine()
+        {
+            Fortress();
+            var door = new GameObject("door");
+            door.transform.SetParent(_post.transform, false);
+            door.transform.localPosition = new Vector3(0, 0, -30);
+            door.AddComponent<HitZones>();
+            var z = new GameObject("z");
+            z.transform.SetParent(door.transform, false);
+            z.AddComponent<BoxCollider>().isTrigger = true;
+            Assert.That(Distance(new Vector3(0, 0, -29), out _), Is.GreaterThan(14f));
+            Object.DestroyImmediate(door);
+        }
+
+        [Test]
         public void WallCloserThanPlayer_FortressIsChosen()
         {
             Fortress();

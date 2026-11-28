@@ -16,6 +16,12 @@ namespace Gorge.Combat {
         public bool Dead { get; private set; }
         public event Action Died;
 
+        public void Restore()
+        {
+            Current = _max;
+            Dead = false;
+        }
+
         public void Damage(float amount)
         {
             if (Dead || amount <= 0f) return;

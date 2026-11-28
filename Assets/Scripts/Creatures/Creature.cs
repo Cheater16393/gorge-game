@@ -23,15 +23,18 @@ namespace Gorge.Creatures
         IDamageable _playerD = null;
         WaveDirector _director = null;
         float _nextAttack;
+        CreatureRole _role = CreatureRole.Wall;
+        [SerializeField] float heartDamageMultiplier = 2f;
 
         public void Init(WaveDirector director, Transform post, Transform player,
-                         IDamageable postD, IDamageable playerD)
+                         IDamageable postD, IDamageable playerD, CreatureRole role = CreatureRole.Wall)
         {
             _director = director;
             _postT = post;
             _playerT = player;
             _postD = postD;
             _playerD = playerD;
+            _role = role;
         }
 
         void Awake()
@@ -46,6 +49,9 @@ namespace Gorge.Creatures
             // Симуляция твари — только на хосте; клиент видит NetworkTransform.
             if (!NetGuard.HostLike) return;
             if (_health.Dead || _director == null) return;
+
+            var fort = _postT.GetComponent<Gorge.Combat.Fortress>();
+            if (fort != null) { UpdateFortress(fort); return; }
 
             float dp = HitZones.DistanceTo(_postT, transform.position, out var postAim);
             // Игрока может не быть (его сторона пуста/отключился) — идём к посту.
@@ -71,6 +77,85 @@ namespace Gorge.Creatures
                 _agent.isStopped = false;
                 // Пост: цель — ближайшая точка контура крепости (центр в дыре навмеша).
                 _agent.SetDestination(atPlayer ? targetT.position : postAim);
+            }
+        }
+
+        // Крепостная ветка: роли решают — стены, дверь, сердце или охота.
+        void UpdateFortress(Gorge.Combat.Fortress fort)
+        {
+            Vector3 pos = transform.position;
+            bool inside = fort.IsInside(pos);
+            bool passable = fort.Passable;
+
+            float toWalls = HitZones.DistanceTo(_postT, pos, out var wallsAim);
+            var door = fort.Door;
+            float toDoor = float.MaxValue;
+            Vector3 doorOut = pos;
+            if (door != null)
+            {
+                toDoor = HitZones.DistanceTo(door.transform, pos, out _);
+                if (door.OutsidePoint != null) doorOut = door.OutsidePoint.position;
+            }
+            float toHeart = float.MaxValue;
+            Vector3 heartAim = pos;
+            if (fort.Heart != null)
+                toHeart = HitZones.DistanceTo(fort.Heart, pos, out heartAim);
+
+            bool hasPlayer = _playerT != null;
+            float toPlayer = hasPlayer ? Vector3.Distance(pos, _playerT.position) : float.MaxValue;
+            bool playerInside = hasPlayer && fort.IsInside(_playerT.position);
+
+            var sit = new Situation
+            {
+                creatureInside = inside, passable = passable,
+                hasPlayer = hasPlayer, playerInside = playerInside,
+                toWalls = toWalls, toDoor = toDoor, toHeart = toHeart, toPlayer = toPlayer
+            };
+            var goal = CreatureTactics.Choose(_role, sit);
+
+            IDamageable targetD = null;
+            float goalDist;
+            Vector3 dest;
+            float mult = 1f;
+            switch (goal)
+            {
+                case CreatureGoal.Walls:
+                    targetD = _postD; goalDist = toWalls;
+                    // Точка прицела, отодвинутая наружу от оси поста: ближайший
+                    // навмеш может лежать внутри стены.
+                    var outDir = (wallsAim - _postT.position);
+                    outDir.y = 0f;
+                    dest = wallsAim + (outDir.sqrMagnitude > 0.001f ? outDir.normalized * 0.6f : Vector3.zero);
+                    break;
+                case CreatureGoal.Door:
+                    targetD = door != null ? (IDamageable)door.Health : _postD;
+                    goalDist = toDoor; dest = doorOut;
+                    break;
+                case CreatureGoal.Heart:
+                    targetD = _postD; goalDist = toHeart; dest = heartAim;
+                    mult = heartDamageMultiplier;
+                    break;
+                default: // Player
+                    // Игрок за стеной — не бить сквозь, продолжать идти к своей цели.
+                    bool sameSide = inside == playerInside || passable;
+                    if (sameSide) { targetD = _playerD; }
+                    goalDist = toPlayer; dest = hasPlayer ? _playerT.position : pos;
+                    break;
+            }
+
+            if (goalDist <= attackRange && targetD != null)
+            {
+                _agent.isStopped = true;
+                if (Time.time >= _nextAttack)
+                {
+                    _nextAttack = Time.time + attackInterval;
+                    targetD.Damage(attackDamage * mult);
+                }
+            }
+            else
+            {
+                _agent.isStopped = false;
+                _agent.SetDestination(dest);
             }
         }
 

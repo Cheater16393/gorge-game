@@ -81,7 +81,32 @@ namespace Gorge.Creatures
             {
                 if (h.gameObject == gameObject || h.Dead) continue;
                 if (h.GetComponent<Creature>() != null) continue;
-                if (HitZones.DistanceTo(h.transform, transform.position, out _) <= attackRange + 0.5f)
+                var fort = h.GetComponent<Combat.Fortress>();
+                float d;
+                if (fort != null)
+                {
+                    // Крепость: тварь внутри мерит до сердца, снаружи — до стен.
+                    bool inside = fort.IsInside(transform.position);
+                    var m = inside && fort.Heart != null ? fort.Heart : h.transform;
+                    d = HitZones.DistanceTo(m, transform.position, out _);
+                }
+                else
+                {
+                    // Игрок за закрытой стеной крепости — не считается.
+                    if (BlocksByAnyFortress(h.transform.position)) continue;
+                    d = HitZones.DistanceTo(h.transform, transform.position, out _);
+                }
+                if (d <= attackRange + 0.5f) return true;
+            }
+            return false;
+        }
+
+        // Игрок и тварь по разные стороны хотя бы одной крепости с закрытым проходом.
+        bool BlocksByAnyFortress(Vector3 targetPos)
+        {
+            foreach (var f in FindObjectsByType<Combat.Fortress>(FindObjectsSortMode.None))
+            {
+                if (!f.Passable && f.IsInside(transform.position) != f.IsInside(targetPos))
                     return true;
             }
             return false;

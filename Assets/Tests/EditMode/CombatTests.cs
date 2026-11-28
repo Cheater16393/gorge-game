@@ -74,5 +74,16 @@ namespace Gorge.Tests {
             Assert.That(taken, Is.EqualTo(1));
             Assert.That(w.Ammo, Is.EqualTo(5));
         }
+
+        [Test]
+        public void Restore_AfterDeath_AliveFullAndCanDieAgain()
+        {
+            var h = new Health(200); var deaths = 0; h.Died += () => deaths++;
+            h.Damage(500);
+            h.Restore();
+            Assert.AreEqual(200f, h.Current); Assert.IsFalse(h.Dead);
+            h.Damage(500);
+            Assert.AreEqual(2, deaths);
+        }
     }
 }

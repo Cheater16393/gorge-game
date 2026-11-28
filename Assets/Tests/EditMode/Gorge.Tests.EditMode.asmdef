@@ -8,6 +8,7 @@
         "Gorge.Traps",
         "Gorge.Base",
         "Gorge.Player",
+        "Unity.Netcode.Runtime",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

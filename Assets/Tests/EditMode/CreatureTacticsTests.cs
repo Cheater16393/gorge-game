@@ -1,0 +1,52 @@
+using NUnit.Framework;
+using System.Linq;
+using Gorge.Creatures;
+
+namespace Gorge.Tests {
+
+    public class CreatureTacticsTests
+    {
+        static Situation S(bool inside, bool passable, bool playerInside,
+            float walls = 5, float door = 6, float heart = 12, float player = 30)
+            => new Situation { creatureInside = inside, passable = passable, hasPlayer = true,
+                playerInside = playerInside, toWalls = walls, toDoor = door, toHeart = heart, toPlayer = player };
+
+        [Test] public void Roles_SecondAndFourthOfFive()
+        {
+            var got = string.Join(",", Enumerable.Range(0, 7).Select(CreatureTactics.RoleFor));
+            Assert.AreEqual("Wall,Heart,Wall,Hunter,Wall,Wall,Heart", got);
+        }
+        [Test] public void ClosedDoor_PlayerInside_IsIgnoredFromOutside()
+        {
+            var s = S(false, false, true, player: 1);
+            Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, s));
+            Assert.AreEqual(CreatureGoal.Door, CreatureTactics.Choose(CreatureRole.Heart, s));
+            Assert.AreEqual(CreatureGoal.Door, CreatureTactics.Choose(CreatureRole.Hunter, s));
+        }
+        [Test] public void OpenPassage_DoorRolesGoForHeart_WallsKeepWalls()
+        {
+            var s = S(false, true, true);
+            Assert.AreEqual(CreatureGoal.Heart, CreatureTactics.Choose(CreatureRole.Hunter, s));
+            Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, s));
+        }
+        [Test] public void NearerPlayer_IsChased()
+        {
+            Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Wall, S(false, false, false, player: 3)));
+            Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Heart, S(false, false, false, player: 4)));
+        }
+        [Test] public void Hunter_Inside_ChasesFarPlayer()
+            => Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Hunter, S(true, false, true, heart: 3, player: 21)));
+        [Test] public void Hunter_Inside_PlayerBehindClosedDoor_HitsHeart()
+            => Assert.AreEqual(CreatureGoal.Heart, CreatureTactics.Choose(CreatureRole.Hunter, S(true, false, false, player: 2)));
+        [Test] public void Others_Inside_PickNearer()
+        {
+            Assert.AreEqual(CreatureGoal.Heart, CreatureTactics.Choose(CreatureRole.Wall, S(true, true, true, heart: 3, player: 21)));
+            Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Heart, S(true, true, true, heart: 8, player: 3)));
+        }
+        [Test] public void NoPlayer_KeepsOwnGoal()
+        {
+            var s = S(true, true, true, player: 0); s.hasPlayer = false;
+            Assert.AreEqual(CreatureGoal.Heart, CreatureTactics.Choose(CreatureRole.Hunter, s));
+        }
+    }
+}
