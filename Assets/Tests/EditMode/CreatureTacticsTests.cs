@@ -43,6 +43,23 @@ namespace Gorge.Tests {
             Assert.AreEqual(CreatureGoal.Heart, CreatureTactics.Choose(CreatureRole.Wall, S(true, true, true, heart: 3, player: 21)));
             Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Heart, S(true, true, true, heart: 8, player: 3)));
         }
+        static Situation BrokeIn(bool passable, bool playerInside, float player = 28)
+        {
+            var s = S(false, passable, playerInside, heart: 8, player: player);
+            s.brokeIn = true;
+            return s;
+        }
+        [Test] public void Hunter_WhoBrokeIn_ChasesThePlayerOutside_EvenIfFar()
+            => Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Hunter, BrokeIn(true, false)));
+        [Test] public void Hunter_WhoBrokeIn_PlayerShutInside_BreaksTheDoorAgain()
+            => Assert.AreEqual(CreatureGoal.Door, CreatureTactics.Choose(CreatureRole.Hunter, BrokeIn(false, true, player: 2)));
+        [Test] public void Hunter_WhoBrokeIn_PlayerOutside_DoorClosedBehind_StillChases()
+            => Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Hunter, BrokeIn(false, false)));
+        [Test] public void OnlyTheHunterRemembersBreakingIn()
+        {
+            Assert.AreEqual(CreatureGoal.Heart, CreatureTactics.Choose(CreatureRole.Heart, BrokeIn(true, false)));
+            Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, BrokeIn(true, false)));
+        }
         [Test] public void NoPlayer_KeepsOwnGoal()
         {
             var s = S(true, true, true, player: 0); s.hasPlayer = false;

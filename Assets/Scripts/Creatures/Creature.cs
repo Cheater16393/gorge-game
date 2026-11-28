@@ -24,7 +24,11 @@ namespace Gorge.Creatures
         WaveDirector _director = null;
         float _nextAttack;
         CreatureRole _role = CreatureRole.Wall;
+        bool _brokeIn;
         [SerializeField] float heartDamageMultiplier = 2f;
+        // До какой высоты над основанием сердца тварь ещё достаёт его:
+        // чуть выше верха зоны сердца, много ниже любого верхнего этажа.
+        const float HeartReachHeight = 2.5f;
 
         public void Init(WaveDirector director, Transform post, Transform player,
                          IDamageable postD, IDamageable playerD, CreatureRole role = CreatureRole.Wall)
@@ -85,6 +89,7 @@ namespace Gorge.Creatures
         {
             Vector3 pos = transform.position;
             bool inside = fort.IsInside(pos);
+            _brokeIn |= inside;
             bool passable = fort.Passable;
 
             float toWalls = HitZones.DistanceTo(_postT, pos, out var wallsAim);
@@ -99,7 +104,15 @@ namespace Gorge.Creatures
             float toHeart = float.MaxValue;
             Vector3 heartAim = pos;
             if (fort.Heart != null)
-                toHeart = HitZones.DistanceTo(fort.Heart, pos, out heartAim);
+            {
+                // Зоны меряются по горизонтали, поэтому высоту добавляем сами:
+                // с верхних этажей сердце не достать, и идти надо на его этаж,
+                // а не в точку над ним.
+                float flat = HitZones.DistanceTo(fort.Heart, pos, out heartAim);
+                float above = Mathf.Max(0f, pos.y - fort.Heart.position.y - HeartReachHeight);
+                toHeart = Mathf.Sqrt(flat * flat + above * above);
+                heartAim.y = fort.Heart.position.y;
+            }
 
             bool hasPlayer = _playerT != null;
             float toPlayer = hasPlayer ? Vector3.Distance(pos, _playerT.position) : float.MaxValue;
@@ -107,7 +120,7 @@ namespace Gorge.Creatures
 
             var sit = new Situation
             {
-                creatureInside = inside, passable = passable,
+                creatureInside = inside, passable = passable, brokeIn = _brokeIn,
                 hasPlayer = hasPlayer, playerInside = playerInside,
                 toWalls = toWalls, toDoor = toDoor, toHeart = toHeart, toPlayer = toPlayer
             };

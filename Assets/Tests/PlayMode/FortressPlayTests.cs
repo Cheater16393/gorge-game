@@ -135,6 +135,123 @@ namespace Gorge.Tests
             Assert.Greater(victim.fromInside, 0, "тварь не зашла внутрь и не ударила");
         }
 
+        class Heart : IDamageable
+        {
+            public System.Func<float> AttackerHeight;
+            public int fromAbove, fromFloor;
+            public bool Dead => false;
+            public void Damage(float amount)
+            {
+                if (AttackerHeight() > 2.5f) fromAbove++;
+                else fromFloor++;
+            }
+        }
+
+        static NavMeshBuildSource Slab(Vector3 centre, Vector3 size, float tilt = 0f)
+            => new NavMeshBuildSource
+            {
+                shape = NavMeshBuildSourceShape.Box,
+                size = size,
+                transform = Matrix4x4.TRS(Origin + centre, Quaternion.Euler(0f, 0f, tilt), Vector3.one)
+            };
+
+        // Сердце в начале координат. Над ним на высоте 8 м площадка, которая
+        // кончается за edge метров до оси; с другой её стороны спуск на пол.
+        // Тварь ставится на площадку с целью «сердце».
+        IEnumerator HeartFromUpstairs(float edge, Heart heart)
+        {
+            var sources = new List<NavMeshBuildSource>
+            {
+                Slab(new Vector3(0f, -0.05f, 0f), new Vector3(60f, 0.1f, 20f)),
+                Slab(new Vector3((edge + 8f) / 2f, 7.95f, 0f), new Vector3(8f - edge, 0.1f, 4f)),
+                Slab(new Vector3(16f, 3.95f, 0f), new Vector3(17.89f, 0.1f, 4f), -26.57f)
+            };
+            var data = NavMeshBuilder.BuildNavMeshData(NavMesh.GetSettingsByID(0), sources,
+                new Bounds(Origin, new Vector3(70f, 30f, 30f)), Vector3.zero, Quaternion.identity);
+            _navmesh = NavMesh.AddNavMeshData(data);
+
+            var fort = FortressAt(Origin, 40f, null);
+            var core = Make("heart", Origin);
+            core.AddComponent<HitZones>();
+            var zone = new GameObject("zone");
+            zone.transform.SetParent(core.transform, false);
+            var capsule = zone.AddComponent<CapsuleCollider>();
+            capsule.isTrigger = true;
+            capsule.radius = 0.9f;
+            capsule.height = 3f;
+            capsule.center = new Vector3(0f, 0.9f, 0f);
+            Set(fort, "heart", core.transform);
+
+            var body = Make("creature", Origin + new Vector3(6f, 8f, 0f));
+            var agent = body.AddComponent<NavMeshAgent>();
+            agent.speed = 10f;
+            agent.acceleration = 60f;
+            agent.angularSpeed = 720f;
+            body.AddComponent<HealthBehaviour>();
+            var creature = body.AddComponent<Creature>();
+            heart.AttackerHeight = () => body.transform.position.y - Origin.y;
+            Physics.SyncTransforms();
+            yield return null;
+            Assert.Greater(body.transform.position.y - Origin.y, 7f, "тварь должна стартовать наверху");
+            creature.Init(new WaveDirector(new WaveEntry[0], 999f), fort.transform,
+                null, heart, null, CreatureRole.Heart);
+
+            float until = Time.time + 15f;
+            while (Time.time < until && heart.fromFloor == 0) yield return null;
+        }
+
+        // Площадка не доходит до сердца на удар: тварь не должна замереть
+        // на краю, а спуститься и бить с пола.
+        [UnityTest]
+        public IEnumerator UpstairsCreature_GoesDownToTheHeart()
+        {
+            var heart = new Heart();
+            yield return HeartFromUpstairs(3f, heart);
+            Assert.Greater(heart.fromFloor, 0, "тварь осталась наверху и до сердца не дошла");
+        }
+
+        // Площадка нависает над сердцем: сквозь пол бить нельзя.
+        [UnityTest]
+        public IEnumerator UpstairsCreature_DoesNotHitTheHeartThroughTheFloor()
+        {
+            var heart = new Heart();
+            yield return HeartFromUpstairs(1.5f, heart);
+            Assert.AreEqual(0, heart.fromAbove, "тварь ударила сердце с верхнего этажа");
+            Assert.Greater(heart.fromFloor, 0, "тварь не спустилась к сердцу");
+        }
+
+        // Охотник внутри, игрок далеко снаружи, сердце ближе игрока. Выйдя
+        // из проёма, охотник не должен передумывать и возвращаться.
+        [UnityTest]
+        public IEnumerator Hunter_FollowsThePlayerOutOfTheDoorway()
+        {
+            var data = NavMeshBuilder.BuildNavMeshData(NavMesh.GetSettingsByID(0),
+                new List<NavMeshBuildSource> { Slab(new Vector3(0f, -0.05f, 0f), new Vector3(60f, 0.1f, 60f)) },
+                new Bounds(Origin, new Vector3(70f, 10f, 70f)), Vector3.zero, Quaternion.identity);
+            _navmesh = NavMesh.AddNavMeshData(data);
+
+            var fort = FortressAt(Origin, 5f, null); // без двери проход открыт
+            Set(fort, "heart", Make("heart", Origin).transform);
+            var player = Make("player", Origin + new Vector3(20f, 0f, 0f));
+
+            var body = Make("creature", Origin + new Vector3(3.5f, 0f, 0f));
+            var agent = body.AddComponent<NavMeshAgent>();
+            agent.speed = 10f;
+            agent.acceleration = 60f;
+            body.AddComponent<HealthBehaviour>();
+            var creature = body.AddComponent<Creature>();
+            var victim = new Victim { AttackerOutside = () => !fort.IsInside(body.transform.position) };
+            var heart = new Victim { AttackerOutside = () => false };
+            creature.Init(new WaveDirector(new WaveEntry[0], 999f), fort.transform,
+                player.transform, heart, victim, CreatureRole.Hunter);
+
+            float until = Time.time + 8f;
+            while (Time.time < until && victim.fromOutside == 0) yield return null;
+
+            Assert.Greater(victim.fromOutside, 0, "охотник не догнал игрока за стенами: "
+                + $"остался в {Vector3.Distance(body.transform.position, Origin):0.0} м от оси");
+        }
+
         // Замах: дверь — сама преграда и цель, а игрок за стеной не цель.
         [UnityTest]
         public IEnumerator Swing_SeesTheDoor_ButNotThePlayerBehindTheWall()

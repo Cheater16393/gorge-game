@@ -6,6 +6,7 @@ namespace Gorge.Creatures
     public struct Situation
     {
         public bool creatureInside, passable, hasPlayer, playerInside;
+        public bool brokeIn; // тварь уже побывала внутри
         public float toWalls, toDoor, toHeart, toPlayer;
     }
 
@@ -30,11 +31,15 @@ namespace Gorge.Creatures
         public static CreatureGoal Choose(CreatureRole role, Situation s)
         {
             bool reach = Reachable(s);
+            // Охотник, побывавший внутри, идёт за достижимым игроком, как бы
+            // далеко тот ни был, и за порогом тоже. Иначе он выходит за дверь,
+            // выбирает там ближнее сердце, возвращается — и мечется в проёме.
+            bool onTheHunt = role == CreatureRole.Hunter && (s.creatureInside || s.brokeIn);
+            if (onTheHunt && reach) return CreatureGoal.Player;
             if (s.creatureInside)
             {
-                if (role == CreatureRole.Hunter)
-                    return reach ? CreatureGoal.Player : CreatureGoal.Heart;
-                if (reach && s.toPlayer < s.toHeart) return CreatureGoal.Player;
+                if (role != CreatureRole.Hunter && reach && s.toPlayer < s.toHeart)
+                    return CreatureGoal.Player;
                 return CreatureGoal.Heart;
             }
             // Снаружи.
