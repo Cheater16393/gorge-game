@@ -43,6 +43,30 @@ namespace Gorge.Combat
             }
         }
 
+        // Новый день = целая закрытая дверь. Подписка в Start: Events
+        // создаётся в GameLoopRunner.Awake, порядок Awake не гарантирован.
+        void Start()
+        {
+            var runner = FindAnyObjectByType<GameLoopRunner>();
+            if (runner != null)
+            {
+                runner.Events.PhaseChanged += OnPhase;
+                _runner = runner;
+            }
+        }
+
+        void OnDisable()
+        {
+            if (_runner != null) _runner.Events.PhaseChanged -= OnPhase;
+        }
+
+        void OnPhase(GamePhase phase)
+        {
+            if (phase == GamePhase.Prep) ResetForNewDay();
+        }
+
+        GameLoopRunner _runner = null;
+
         public override void OnNetworkSpawn()
         {
             if (IsServer) _openNet.Value = _openHost;
