@@ -10,3 +10,18 @@
 - snow_02 — снег/земля
 
 Скачаны 2026-11-28, 2K JPG (diffuse / normal GL / roughness).
+- bark_brown_02 — кора (стволы деревьев)
+- forest_floor — лесная земля/хвоя
+
+# Модели — лицензии
+
+## CC0 (атрибуция не требуется)
+- Процедурные модели (CliffA/B/C, Watchtower, пропсы, ели TreeFir*, камни Rock*) — сгенерированы нами в Blender
+
+## CC-BY 4.0 (атрибуция ОБЯЗАТЕЛЬНА — включить в титры/кредиты игры)
+- CreatureZombie.fbx — "Zombie" by patromes, https://sketchfab.com/3d-models/zombie-d90abce6a5134cc4a853d4ae925d2c03
+- TreeSpruceScan.fbx — "Spruce Cloud Scan(LowRes)" by johngreenstone, https://sketchfab.com/3d-models/1f65ebda15bd49e09ba2eca111b9b8a1
+- FallenTrunkScan.fbx — "Pine Tree Fallen Trunk Scan 02" by perz_scans, https://sketchfab.com/3d-models/f5ad948275cd4d13ba3ce2040b72ed47
+- RockFieldScan.fbx — "Cliff Rock Boulder Field" by perz_scans, https://sketchfab.com/3d-models/d1f2ce6f71aa4c19adbdc541cc888194
+
+Дата скачивания: 2026-12-25.
