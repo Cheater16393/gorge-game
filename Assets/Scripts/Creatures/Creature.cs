@@ -29,6 +29,11 @@ namespace Gorge.Creatures
         // До какой высоты над основанием сердца тварь ещё достаёт его:
         // чуть выше верха зоны сердца, много ниже любого верхнего этажа.
         const float HeartReachHeight = 2.5f;
+        // Насколько далеко от цели искать навмеш: заметно меньше высоты этажа.
+        const float PathSnap = 1f;
+        NavMeshPath _path;
+        Vector3? _playerSpot;
+        readonly Vector3[] _corners = new Vector3[64];
 
         public void Init(WaveDirector director, Transform post, Transform player,
                          IDamageable postD, IDamageable playerD, CreatureRole role = CreatureRole.Wall)
@@ -124,6 +129,25 @@ namespace Gorge.Creatures
                 hasPlayer = hasPlayer, playerInside = playerInside,
                 toWalls = toWalls, toDoor = toDoor, toHeart = toHeart, toPlayer = toPlayer
             };
+            // Обе цели внутри — сравниваем, сколько до них идти. По прямой
+            // (сквозь пол и перегородки) пути могут вести в разные стороны:
+            // шаг к «ближней» делает ближней другую, и тварь мечется.
+            // sit — только для выбора; дистанции удара остаются прямыми.
+            if (inside && playerInside && _role != CreatureRole.Hunter && fort.Heart != null)
+            {
+                var heartPoint = fort.HeartApproach != null ? fort.HeartApproach.position : heartAim;
+                // Игрока может на миг оторвать от пола (вытолкнула толпа) —
+                // тогда меряем путь до места, где он стоял в последний раз.
+                if (TryOnNavMesh(_playerT.position, out var onFloor)) _playerSpot = onFloor;
+                if (_playerSpot.HasValue
+                    && TryWalkDistance(_playerSpot.Value, out float walkToPlayer)
+                    && TryOnNavMesh(heartPoint, out var heartSpot)
+                    && TryWalkDistance(heartSpot, out float walkToHeart))
+                {
+                    sit.toPlayer = walkToPlayer;
+                    sit.toHeart = walkToHeart;
+                }
+            }
             var goal = CreatureTactics.Choose(_role, sit);
 
             IDamageable targetD = null;
@@ -176,6 +200,29 @@ namespace Gorge.Creatures
                 _agent.isStopped = false;
                 _agent.SetDestination(dest);
             }
+        }
+
+        bool TryOnNavMesh(Vector3 point, out Vector3 spot)
+        {
+            bool found = NavMesh.SamplePosition(point, out var hit, PathSnap, _agent.areaMask);
+            spot = hit.position;
+            return found;
+        }
+
+        // Длина пути по навмешу до точки на нём. false — пути до конца нет
+        // (цель отрезана): тогда сравнивать надо обе цели по прямой.
+        bool TryWalkDistance(Vector3 spot, out float length)
+        {
+            length = 0f;
+            if (!_agent.isOnNavMesh) return false;
+            if (_path == null) _path = new NavMeshPath();
+            if (!_agent.CalculatePath(spot, _path)
+                || _path.status != NavMeshPathStatus.PathComplete)
+                return false;
+            int count = _path.GetCornersNonAlloc(_corners);
+            for (int i = 1; i < count; i++)
+                length += Vector3.Distance(_corners[i - 1], _corners[i]);
+            return true;
         }
 
         void DespawnNow()

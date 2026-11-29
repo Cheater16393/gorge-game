@@ -252,6 +252,91 @@ namespace Gorge.Tests
                 + $"остался в {Vector3.Distance(body.transform.position, Origin):0.0} м от оси");
         }
 
+        // Коридор и два тупиковых прохода над ним: в нижнем игрок, в верхнем
+        // сердце. По прямой оба близко, но вход к игроку в правом конце
+        // коридора (x = right), а к сердцу — в левом (x = -left).
+        // lift — на сколько игрока приподнимает над полом после того, как
+        // тварь его уже видела: так его выталкивает толпа.
+        IEnumerator TwoWaysInside(float right, float left, Victim player, Victim heart, float lift = 0f)
+        {
+            var sources = new List<NavMeshBuildSource>
+            {
+                Slab(new Vector3((right - left) / 2f, -0.05f, 0f), new Vector3(right + left + 2f, 0.1f, 2f)),
+                Slab(new Vector3(right, -0.05f, 1.25f), new Vector3(2f, 0.1f, 4.5f)),
+                Slab(new Vector3((right - 2f) / 2f, -0.05f, 2.5f), new Vector3(right + 4f, 0.1f, 2f)),
+                Slab(new Vector3(-left, -0.05f, 3f), new Vector3(2f, 0.1f, 8f)),
+                Slab(new Vector3((2f - left) / 2f, -0.05f, 6f), new Vector3(left + 4f, 0.1f, 2f))
+            };
+            var data = NavMeshBuilder.BuildNavMeshData(NavMesh.GetSettingsByID(0), sources,
+                new Bounds(Origin, new Vector3(60f, 10f, 30f)), Vector3.zero, Quaternion.identity);
+            _navmesh = NavMesh.AddNavMeshData(data);
+
+            var fort = FortressAt(Origin, 30f, null);
+            var core = Make("heart", Origin + new Vector3(2f, 0f, 6f));
+            Set(fort, "heart", core.transform);
+            var target = Make("player", Origin + new Vector3(-2f, 0f, 2.8f));
+
+            var body = Make("creature", Origin);
+            var agent = body.AddComponent<NavMeshAgent>();
+            agent.speed = 10f;
+            agent.acceleration = 60f;
+            agent.angularSpeed = 720f;
+            body.AddComponent<HealthBehaviour>();
+            var creature = body.AddComponent<Creature>();
+            player.AttackerOutside = heart.AttackerOutside = () => false;
+            yield return null;
+            creature.Init(new WaveDirector(new WaveEntry[0], 999f), fort.transform,
+                target.transform, heart, player, CreatureRole.Wall);
+            if (lift > 0f)
+            {
+                yield return null;
+                target.transform.position += Vector3.up * lift;
+            }
+
+            float until = Time.time + 10f;
+            while (Time.time < until && player.fromInside + heart.fromInside == 0) yield return null;
+
+            var at = body.transform.position - Origin;
+            TestContext.WriteLine($"тварь в x={at.x:0.0} z={at.z:0.0}");
+            Assert.Greater(player.fromInside + heart.fromInside, 0,
+                $"тварь мечется и никого не бьёт: застряла у x={at.x:0.0} z={at.z:0.0}");
+        }
+
+        // До игрока идти ближе, чем до сердца: тварь должна дойти до игрока,
+        // а не менять решение на каждом шаге.
+        [UnityTest]
+        public IEnumerator InsideCreature_WalksToThePlayer_WithoutDithering()
+        {
+            var player = new Victim();
+            var heart = new Victim();
+            yield return TwoWaysInside(8f, 8f, player, heart);
+            Assert.Greater(player.fromInside, 0, "тварь не дошла до игрока");
+            Assert.AreEqual(0, heart.fromInside);
+        }
+
+        // Игрока приподняло над полом, и он уже не на навмеше: тварь идёт
+        // туда, где видела его на полу, а не начинает снова метаться.
+        [UnityTest]
+        public IEnumerator InsideCreature_DoesNotDither_WhenThePlayerLeavesTheFloor()
+        {
+            var player = new Victim();
+            var heart = new Victim();
+            yield return TwoWaysInside(8f, 8f, player, heart, 1.5f);
+            Assert.Greater(player.fromInside, 0, "тварь не дошла до игрока");
+            Assert.AreEqual(0, heart.fromInside);
+        }
+
+        // По прямой игрок ближе, а идти до него вдвое дальше: цель — сердце.
+        [UnityTest]
+        public IEnumerator InsideCreature_TakesTheShorterWalk_NotTheShorterLine()
+        {
+            var player = new Victim();
+            var heart = new Victim();
+            yield return TwoWaysInside(14f, 5f, player, heart);
+            Assert.Greater(heart.fromInside, 0, "тварь не пошла к сердцу, хотя идти до него ближе");
+            Assert.AreEqual(0, player.fromInside);
+        }
+
         // Замах: дверь — сама преграда и цель, а игрок за стеной не цель.
         [UnityTest]
         public IEnumerator Swing_SeesTheDoor_ButNotThePlayerBehindTheWall()
