@@ -32,6 +32,7 @@
 - TreeSpruceReal.fbx — "Low Poly Pine Tree" by epicwolfstudio, https://sketchfab.com/3d-models/99fb6a37547840e3a295689df032ba28 (CC-BY)
 - TreePineSnow.fbx — "Low-Poly Snow-Covered Pine Tree" by Msls, https://sketchfab.com/3d-models/b3ff9b8874304c35a54de99a1c55f271 (CC-BY)
 - CliffIcyA.fbx — "Icy Cliff Rock 6 lowPoly" by plasticarm, https://sketchfab.com/3d-models/1f36003ed8f34ef3bee8e05441fc4eb7 (CC-BY)
+- LanternOrnateScan.fbx — "Ornate Bronze & Copper Lantern Light Pole" by mana5677, https://sketchfab.com/3d-models/2e70264dc2664e3b846303926db75089 (CC-BY)
 
 ## Sketchfab Free Standard (использование в игре разрешено; standalone-распространение исходных 3D-ассетов запрещено)
 Атрибуция по этой лицензии не обязательна, но источники зафиксированы здесь. Текстуры в `Assets/Textures/Autumn` являются производными от этих моделей и попадают под те же ограничения.
