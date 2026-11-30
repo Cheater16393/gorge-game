@@ -413,8 +413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gorge.Creatures::Gorge.Creatures.Creature
   attackRange: 2
-  attackDamage: 10
-  attackInterval: 1
+  attackDamage: 4
+  attackInterval: 2
 --- !u!114 &8451915848471846762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502,7 +502,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gorge.Creatures::Gorge.Creatures.CreatureAnimator
   animator: {fileID: 919822636555874645}
   attackRange: 2
-  attackInterval: 1
+  attackInterval: 2
 --- !u!1 &7553565398463495857
 GameObject:
   m_ObjectHideFlags: 0
