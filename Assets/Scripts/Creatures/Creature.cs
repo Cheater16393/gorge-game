@@ -24,6 +24,8 @@ namespace Gorge.Creatures
         WaveDirector _director = null;
         float _nextAttack;
         CreatureRole _role = CreatureRole.Wall;
+        CreatureGoal _goal;
+        bool _hadGoal, _engaged;
         bool _brokeIn;
         [SerializeField] float heartDamageMultiplier = 2f;
         // До какой высоты над основанием сердца тварь ещё достаёт его:
@@ -127,6 +129,7 @@ namespace Gorge.Creatures
             {
                 creatureInside = inside, passable = passable, brokeIn = _brokeIn,
                 hasPlayer = hasPlayer, playerInside = playerInside,
+                hadGoal = _hadGoal, goal = _goal,
                 toWalls = toWalls, toDoor = toDoor, toHeart = toHeart, toPlayer = toPlayer
             };
             // Обе цели внутри — сравниваем, сколько до них идти. По прямой
@@ -149,6 +152,8 @@ namespace Gorge.Creatures
                 }
             }
             var goal = CreatureTactics.Choose(_role, sit);
+            _goal = goal;
+            _hadGoal = true;
 
             IDamageable targetD = null;
             float goalDist;
@@ -186,13 +191,25 @@ namespace Gorge.Creatures
                     break;
             }
 
-            if (goalDist <= attackRange && targetD != null)
+            // Гистерезис дистанции удара: начинаем бить в attackRange, а
+            // перестаём только отойдя на +0.4. Иначе толпа выталкивает тварь
+            // из дистанции и обратно — она мечется беги/замри, не нанося ударов.
+            if (!_engaged && goalDist <= attackRange && targetD != null) _engaged = true;
+            else if (_engaged && (goalDist > attackRange + 0.4f || targetD == null)) _engaged = false;
+
+            if (_engaged && targetD != null)
             {
                 _agent.isStopped = true;
                 if (Time.time >= _nextAttack)
                 {
-                    _nextAttack = Time.time + attackInterval;
-                    targetD.Damage(attackDamage * mult);
+                    // Игрока бьём только при чистой прямой: перегородки башни
+                    // считаются «внутри», но урона сквозь них быть не должно.
+                    if (targetD == _playerD && !ClearShot(_playerT)) { /* преграда — ждём */ }
+                    else
+                    {
+                        _nextAttack = Time.time + attackInterval;
+                        targetD.Damage(attackDamage * mult);
+                    }
                 }
             }
             else
@@ -200,6 +217,19 @@ namespace Gorge.Creatures
                 _agent.isStopped = false;
                 _agent.SetDestination(dest);
             }
+        }
+
+        // Прямая видимость игрока для удара: луч от груди твари к центру
+        // игрока. Первое попадание должно быть самим игроком.
+        bool ClearShot(Transform player)
+        {
+            if (player == null) return false;
+            Vector3 from = transform.position + Vector3.up * 1.2f;
+            Vector3 to = player.position + Vector3.up * 0.9f;
+            if (Physics.Linecast(from, to, out var hit, Physics.AllLayers, QueryTriggerInteraction.Ignore))
+                return hit.collider.transform.IsChildOf(player)
+                    || hit.collider.transform == player;
+            return true; // ничего не встретило — путь чист
         }
 
         bool TryOnNavMesh(Vector3 point, out Vector3 spot)

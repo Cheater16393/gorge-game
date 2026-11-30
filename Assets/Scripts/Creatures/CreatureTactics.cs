@@ -7,6 +7,8 @@ namespace Gorge.Creatures
     {
         public bool creatureInside, passable, hasPlayer, playerInside;
         public bool brokeIn; // тварь уже побывала внутри
+        public bool hadGoal; // goal задан (не первый кадр)
+        public CreatureGoal goal; // цель прошлого кадра — для гистерезиса
         public float toWalls, toDoor, toHeart, toPlayer;
     }
 
@@ -50,7 +52,16 @@ namespace Gorge.Creatures
             {
                 float ownDist = own == CreatureGoal.Walls ? s.toWalls
                     : own == CreatureGoal.Door ? s.toDoor : s.toHeart;
-                if (s.toPlayer < ownDist) return CreatureGoal.Player;
+                // Гистерезис: переключаемся на игрока, только когда он явно
+                // ближе (×0.7), и бросаем его, только когда своя цель явно
+                // ближе (×0.7). Без мёртвой зоны тварь у стены флипает цель
+                // каждый кадр — игрок за стеной «близко», но путь к нему
+                // через дверь длинный, цели меняются местами — бежит-замирает.
+                if (s.hadGoal && s.goal == CreatureGoal.Player)
+                {
+                    if (s.toPlayer <= ownDist / 0.7f) return CreatureGoal.Player;
+                }
+                else if (s.toPlayer < ownDist * 0.7f) return CreatureGoal.Player;
             }
             return own;
         }

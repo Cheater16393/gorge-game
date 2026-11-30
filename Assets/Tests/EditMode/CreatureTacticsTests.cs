@@ -60,6 +60,26 @@ namespace Gorge.Tests {
             Assert.AreEqual(CreatureGoal.Heart, CreatureTactics.Choose(CreatureRole.Heart, BrokeIn(true, false)));
             Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, BrokeIn(true, false)));
         }
+        [Test] public void PlayerHysteresis_NoFlipFlopAtTheWall()
+        {
+            // Игрок явно ближе — переключаемся на него
+            var s = S(false, true, true, walls: 10, player: 5);
+            Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Wall, s));
+            // Дистанции сравнялись (игрок за стеной «близко», путь через дверь) —
+            // гистерезис держит игрока, флипа нет
+            s.hadGoal = true; s.goal = CreatureGoal.Player; s.toPlayer = 9;
+            Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Wall, s));
+            // Своя цель стала явно ближе — отпускаем игрока
+            s.toWalls = 5;
+            Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, s));
+        }
+        [Test] public void PlayerBarelyCloser_NoHistory_KeepsOwnGoal()
+        {
+            // Без истории игрок должен быть ЯВНО ближе (×0.7), а не чуть-чуть
+            var s = S(false, true, true, walls: 10, player: 8);
+            Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, s));
+        }
+
         [Test] public void NoPlayer_KeepsOwnGoal()
         {
             var s = S(true, true, true, player: 0); s.hasPlayer = false;
