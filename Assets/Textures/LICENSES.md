@@ -17,6 +17,10 @@
 
 ## CC0 (атрибуция не требуется)
 - Процедурные модели (CliffA/B/C, Watchtower, пропсы, ели TreeFir*, камни Rock*) — сгенерированы нами в Blender
+- PineCluster.fbx — "Pine Trees" by Quaternius, https://poly.pizza/m/oYtDty0fR6
+- PizzaRock1-5.fbx — "Rocks" by Quaternius, https://poly.pizza/m/gYhoEOKItJ
+- BushA.fbx, BushFlowersA.fbx, PlantA.fbx — "Bushes" by Quaternius, https://poly.pizza/m/J2h3HrO356
+- DeadTreeA-D.fbx, DeadStumpA.fbx — "Dead Trees" by Quaternius, https://poly.pizza/m/F5I0Q7TwO5
 
 ## CC-BY 4.0 (атрибуция ОБЯЗАТЕЛЬНА — включить в титры/кредиты игры)
 - CreatureZombie.fbx — "Zombie" by patromes, https://sketchfab.com/3d-models/zombie-d90abce6a5134cc4a853d4ae925d2c03
@@ -26,3 +30,5 @@
 
 Дата скачивания: 2026-12-25.
 - TreeSpruceReal.fbx — "Low Poly Pine Tree" by epicwolfstudio, https://sketchfab.com/3d-models/99fb6a37547840e3a295689df032ba28 (CC-BY)
+- TreePineSnow.fbx — "Low-Poly Snow-Covered Pine Tree" by Msls, https://sketchfab.com/3d-models/b3ff9b8874304c35a54de99a1c55f271 (CC-BY)
+- CliffIcyA.fbx — "Icy Cliff Rock 6 lowPoly" by plasticarm, https://sketchfab.com/3d-models/1f36003ed8f34ef3bee8e05441fc4eb7 (CC-BY)
