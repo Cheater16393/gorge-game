@@ -44,3 +44,8 @@
 - RockMossScan.fbx — "Moss Stone 3" by northlogicvfx, https://sketchfab.com/3d-models/moss-stone-3-84a917aad23146f5a3fe3537c9df946c
 - RockWallScan.fbx — "stone wall scan 2" by JabRomich, https://sketchfab.com/3d-models/stone-wall-scan-2-78a974a891b14feaaaebdbd878ced44f
 - RockMountainScan.fbx — "Stone_ Mountain" by WSVideoCarta, https://sketchfab.com/3d-models/stone--mountain-f28c04ca98a741df8b6f2ba450eb0e70
+
+## Sketchfab CC-BY (требуется атрибуция в credits)
+
+- "Spruce tree" by intice184 — CC-BY — основная объёмная ель (TreeSprucePH)
+- "Blue spruce tree" by intice184 — CC-BY — вторая разновидность ели (TreeBlueSprucePH)
