@@ -109,7 +109,10 @@ namespace Gorge.Core
                 _dayNet.Value = Loop.Day;
             if (dayEndSeconds > 0f && Loop.Phase == GamePhase.DayEnd
                 && Loop.SecondsInPhase >= dayEndSeconds)
+            {
                 Loop.BeginNextDay();
+                RunStatsTracker.Current.NotifyDayStarted();
+            }
         }
 
         // Уведомления вызывают только HostLike-стороны (смерти и волны

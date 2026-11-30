@@ -263,6 +263,7 @@ namespace Gorge.Creatures
 
         void OnDied()
         {
+            Gorge.Core.RunStatsTracker.Current.NotifyCreatureDied();
             _director?.NotifyCreatureDied();
             _agent.isStopped = true;
             // Спавненный NetworkObject нельзя Destroy — клиент получит сироту.
