@@ -32,3 +32,13 @@
 - TreeSpruceReal.fbx — "Low Poly Pine Tree" by epicwolfstudio, https://sketchfab.com/3d-models/99fb6a37547840e3a295689df032ba28 (CC-BY)
 - TreePineSnow.fbx — "Low-Poly Snow-Covered Pine Tree" by Msls, https://sketchfab.com/3d-models/b3ff9b8874304c35a54de99a1c55f271 (CC-BY)
 - CliffIcyA.fbx — "Icy Cliff Rock 6 lowPoly" by plasticarm, https://sketchfab.com/3d-models/1f36003ed8f34ef3bee8e05441fc4eb7 (CC-BY)
+
+## Sketchfab Free Standard (использование в игре разрешено; standalone-распространение исходных 3D-ассетов запрещено)
+Атрибуция по этой лицензии не обязательна, но источники зафиксированы здесь. Текстуры в `Assets/Textures/Autumn` являются производными от этих моделей и попадают под те же ограничения.
+
+- TreeFirReal.fbx — "Tree 3d model Fir Spruce Pine" by Varleyhal, https://sketchfab.com/3d-models/tree-3d-model-fir-spruce-pine-d774856e77f24daa852187d701a528f7
+- TreePineReal.fbx — "Pine Tree (FBX 4K)" by MD_Umair, https://sketchfab.com/3d-models/pine-tree-fbx-4k-d49a2457ef5c4622b2f36521ef5e2ec3
+- TreeMapleReal.fbx — "Maple Tree" by JarlBllin89, https://sketchfab.com/3d-models/maple-tree-68bea58fd9a549a99cfa5d1c739c97a8
+- RockMossScan.fbx — "Moss Stone 3" by northlogicvfx, https://sketchfab.com/3d-models/moss-stone-3-84a917aad23146f5a3fe3537c9df946c
+- RockWallScan.fbx — "stone wall scan 2" by JabRomich, https://sketchfab.com/3d-models/stone-wall-scan-2-78a974a891b14feaaaebdbd878ced44f
+- RockMountainScan.fbx — "Stone_ Mountain" by WSVideoCarta, https://sketchfab.com/3d-models/stone--mountain-f28c04ca98a741df8b6f2ba450eb0e70
