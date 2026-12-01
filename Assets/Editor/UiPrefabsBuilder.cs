@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEditor;
+using UnityEditor.Events;
 using TMPro;
 using Gorge.UI.Menu;
 using Gorge.Core;
@@ -45,16 +46,16 @@ public static class UiPrefabsBuilder
         var stScreen = sp.AddComponent<SettingsScreen>();
         Txt(sp.transform, "StTitle", "НАСТРОЙКИ", 40, new Vector2(0, 220));
         var vol = SliderRow(sp.transform, "Volume", "ГРОМКОСТЬ", new Vector2(0, 110), 0f, 1f);
-        vol.onValueChanged.AddListener(stScreen.OnVolumeChanged);
+        UnityEventTools.AddPersistentListener(vol.onValueChanged, stScreen.OnVolumeChanged);
         SetF(stScreen, "volumeSlider", vol);
         var sens = SliderRow(sp.transform, "Sensitivity", "ЧУВСТВИТЕЛЬНОСТЬ МЫШИ", new Vector2(0, 10), 0.2f, 3f);
-        sens.onValueChanged.AddListener(stScreen.OnSensitivityChanged);
+        UnityEventTools.AddPersistentListener(sens.onValueChanged, stScreen.OnSensitivityChanged);
         SetF(stScreen, "sensitivitySlider", sens);
         var fs = ToggleRow(sp.transform, "Fullscreen", "ПОЛНЫЙ ЭКРАН", new Vector2(0, -70));
-        fs.onValueChanged.AddListener(stScreen.OnFullscreenChanged);
+        UnityEventTools.AddPersistentListener(fs.onValueChanged, stScreen.OnFullscreenChanged);
         SetF(stScreen, "fullscreenToggle", fs);
         var sh = ToggleRow(sp.transform, "Shadows", "ТЕНИ", new Vector2(0, -130));
-        sh.onValueChanged.AddListener(stScreen.OnShadowsChanged);
+        UnityEventTools.AddPersistentListener(sh.onValueChanged, stScreen.OnShadowsChanged);
         SetF(stScreen, "shadowsToggle", sh);
         Btn(sp.transform, "BtnStBack", "НАЗАД", new Vector2(0, -230), stScreen.OnBack);
         sp.SetActive(false);
@@ -67,6 +68,7 @@ public static class UiPrefabsBuilder
     static void BuildGameOver()
     {
         var root = CanvasRoot("GameOverCanvas");
+        root.GetComponent<Canvas>().sortingOrder = 60; // поверх паузы
         var over = root.AddComponent<GameOverScreen>();
         var hook = root.AddComponent<GameOverHook>();
         var panel = Panel(root.transform, "GameOverPanel", new Color(0, 0, 0, 0.85f));
@@ -135,7 +137,8 @@ public static class UiPrefabsBuilder
         colors.pressedColor = new Color(1f, 0.85f, 0.6f);
         colors.fadeDuration = 0.08f;
         btn.colors = colors;
-        if (onClick != null) btn.onClick.AddListener(onClick);
+        // AddListener из редактора в файл не сохраняется — только persistent.
+        if (onClick != null) UnityEventTools.AddPersistentListener(btn.onClick, onClick);
         return btn;
     }
 

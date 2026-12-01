@@ -58,7 +58,7 @@ namespace Gorge.Player
 
         void Update()
         {
-            if (!InputAllowed) return;
+            if (!InputAllowed || UiGate.InputBlocked) return;
             var kb = Keyboard.current;
             if (kb == null) return;
 

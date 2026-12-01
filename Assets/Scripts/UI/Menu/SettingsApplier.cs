@@ -10,6 +10,10 @@ namespace Gorge.UI.Menu
         public static SettingsApplier Instance { get; private set; }
         public GameSettings Settings { get; private set; }
 
+        // Slice можно запустить без главного меню — тогда создаём сами.
+        public static SettingsApplier Ensure()
+            => Instance != null ? Instance : new GameObject("SettingsApplier").AddComponent<SettingsApplier>();
+
         void Awake()
         {
             if (Instance != null) { Destroy(gameObject); return; }
@@ -22,6 +26,7 @@ namespace Gorge.UI.Menu
         public void ApplyAll()
         {
             AudioListener.volume = Settings.volume;
+            LookTuning.Sensitivity = Settings.mouseSensitivity;
             Screen.fullScreen = Settings.fullscreen;
             QualitySettings.shadows = Settings.shadowQuality > 0 ? ShadowQuality.All : ShadowQuality.Disable;
         }

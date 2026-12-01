@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
+using Gorge.Core;
 
 namespace Gorge.Player
 {
@@ -31,11 +32,14 @@ namespace Gorge.Player
         void Update()
         {
             if (!InputAllowed) return;
-            if (!_locked) { Cursor.lockState = CursorLockMode.Locked; _locked = true; }
+            // Открыт оверлей: не крутимся и не идём, но тяжесть действует —
+            // мир не стоит.
+            bool blocked = UiGate.InputBlocked;
+            if (!_locked && !blocked) { Cursor.lockState = CursorLockMode.Locked; _locked = true; }
             var mouse = Mouse.current;
-            if (mouse != null)
+            if (mouse != null && !blocked)
             {
-                Vector2 d = mouse.delta.ReadValue() * lookSensitivity;
+                Vector2 d = mouse.delta.ReadValue() * (lookSensitivity * LookTuning.Sensitivity);
                 transform.Rotate(0f, d.x, 0f);
                 _pitch = Mathf.Clamp(_pitch - d.y, -80f, 80f);
                 if (camHolder != null)
@@ -45,10 +49,13 @@ namespace Gorge.Player
             var kb = Keyboard.current;
             if (kb == null) return;
             Vector2 move = Vector2.zero;
-            if (kb.wKey.isPressed) move.y += 1;
-            if (kb.sKey.isPressed) move.y -= 1;
-            if (kb.dKey.isPressed) move.x += 1;
-            if (kb.aKey.isPressed) move.x -= 1;
+            if (!blocked)
+            {
+                if (kb.wKey.isPressed) move.y += 1;
+                if (kb.sKey.isPressed) move.y -= 1;
+                if (kb.dKey.isPressed) move.x += 1;
+                if (kb.aKey.isPressed) move.x -= 1;
+            }
 
             Vector3 dir = transform.right * move.x + transform.forward * move.y;
             dir = Vector3.ClampMagnitude(dir, 1f) * moveSpeed;

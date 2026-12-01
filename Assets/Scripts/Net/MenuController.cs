@@ -39,6 +39,18 @@ public class MenuController : MonoBehaviour
         EnterGame();
     }
 
+    // Для автостарта из главного меню: он ведёт сеть сам, а меню сцены
+    // прячет тем же путём, что и кнопки (панель вместе с камерой меню).
+    public void ShowConnecting(string status) => SetBusy(true, status);
+
+    public void ShowFailure(string status) => SetBusy(false, status);
+
+    public void EnterGameStartedOutside(string hostCode)
+    {
+        if (hostCode != null && hostCodeText != null) hostCodeText.text = $"Код: {hostCode}";
+        EnterGame();
+    }
+
     async void OnHost()
     {
         SetBusy(true, "Создаю комнату…");

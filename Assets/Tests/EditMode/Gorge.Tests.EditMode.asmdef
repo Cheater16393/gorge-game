@@ -9,6 +9,8 @@
         "Gorge.Base",
         "Gorge.Player",
         "Unity.Netcode.Runtime",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

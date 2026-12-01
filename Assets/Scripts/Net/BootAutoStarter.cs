@@ -3,43 +3,42 @@ using Gorge.UI.Menu;
 
 namespace Gorge.Net
 {
-    // В Slice: если меню выставило BootMode — стартует сеть сам и прячет
-    // старое внутрисценовое меню. Без BootMode сцена ведёт себя как раньше
-    // (запуск напрямую из редактора — меню на месте).
+    // В Slice: если главное меню выставило BootMode — стартует сеть сам.
+    // Меню сцены (панель и его камеру) убирает MenuController, ссылок в
+    // инспекторе не нужно. Без BootMode сцена ведёт себя как раньше.
+    // При ошибке меню сцены остаётся — из него можно начать вручную.
     public class BootAutoStarter : MonoBehaviour
     {
-        [SerializeField] NetworkBootstrap bootstrap = null;
-        [SerializeField] GameObject legacyMenuPanel = null;
-        [SerializeField] TMPro.TMP_Text statusText = null;
-
         async void Start()
         {
-            if (BootMode.Next == BootMode.Mode.None) return;
+            // BootMode не очищаем: «Заново» ждёт тот же режим, а каждый
+            // вход из главного меню выставляет его заново.
             var mode = BootMode.Next;
-            string code = BootMode.JoinCode;
-            // Не очищаем: «Заново» перезагружает сцену и ждёт тот же режим.
-            // Протечки нет — каждый вход из меню выставляет режим заново.
-            if (legacyMenuPanel != null) legacyMenuPanel.SetActive(false);
-            if (bootstrap == null) bootstrap = FindAnyObjectByType<NetworkBootstrap>();
+            if (mode == BootMode.Mode.None) return;
+
+            var bootstrap = FindAnyObjectByType<NetworkBootstrap>();
+            var menu = FindAnyObjectByType<MenuController>();
+            if (menu != null) menu.ShowConnecting("Подключаюсь…");
             try
             {
+                string hostCode = null;
                 switch (mode)
                 {
                     case BootMode.Mode.Solo:
                         bootstrap.Solo();
                         break;
                     case BootMode.Mode.Host:
-                        string joinCode = await bootstrap.HostRelay();
-                        if (statusText != null) statusText.text = $"Код: {joinCode}";
+                        hostCode = await bootstrap.HostRelay();
                         break;
                     case BootMode.Mode.Join:
-                        await bootstrap.JoinRelay(code);
+                        await bootstrap.JoinRelay(BootMode.JoinCode);
                         break;
                 }
+                if (menu != null) menu.EnterGameStartedOutside(hostCode);
             }
             catch (System.Exception e)
             {
-                if (statusText != null) statusText.text = "Ошибка сети: " + e.Message;
+                if (menu != null) menu.ShowFailure("Ошибка сети: " + e.Message);
                 Debug.LogError("[BootAutoStarter] " + e);
             }
         }

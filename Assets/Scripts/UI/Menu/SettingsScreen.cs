@@ -16,8 +16,7 @@ namespace Gorge.UI.Menu
 
         void OnEnable()
         {
-            var s = SettingsApplier.Instance != null ? SettingsApplier.Instance.Settings : null;
-            if (s == null) return;
+            var s = SettingsApplier.Ensure().Settings;
             if (volumeSlider != null) volumeSlider.value = s.volume;
             if (sensitivitySlider != null) sensitivitySlider.value = s.mouseSensitivity;
             if (fullscreenToggle != null) fullscreenToggle.isOn = s.fullscreen;

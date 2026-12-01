@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
 using Gorge.Core;
 
@@ -27,20 +26,18 @@ namespace Gorge.UI.Menu
             Cursor.visible = true;
         }
 
-        public void OnRestart()
-        {
-            RunStatsTracker.Current.Reset();
-            var nm = Unity.Netcode.NetworkManager.Singleton;
-            if (nm != null && nm.IsListening) nm.Shutdown();
-            SceneManager.LoadScene(gameSceneName);
-        }
+        bool _leaving;
 
-        public void OnQuitToMenu()
+        public void OnRestart() => Leave(gameSceneName);
+
+        public void OnQuitToMenu() => Leave("MenuScene");
+
+        void Leave(string scene)
         {
+            if (_leaving) return;
+            _leaving = true;
             RunStatsTracker.Current.Reset();
-            var nm = Unity.Netcode.NetworkManager.Singleton;
-            if (nm != null && nm.IsListening) nm.Shutdown();
-            SceneManager.LoadScene("MenuScene");
+            StartCoroutine(SessionExit.Load(scene));
         }
     }
 }

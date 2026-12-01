@@ -44,6 +44,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 048a1c25e76bb0949bb11fcbc22a6ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gorge.Net.BootAutoStarter
-  bootstrap: {fileID: 0}
-  legacyMenuPanel: {fileID: 0}
-  statusText: {fileID: 0}

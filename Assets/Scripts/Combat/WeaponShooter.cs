@@ -49,7 +49,7 @@ namespace Gorge.Combat
 
         void Update()
         {
-            if (!InputAllowed) return;
+            if (!InputAllowed || UiGate.InputBlocked) return;
             if (Time.timeScale <= 0f) return; // GameOver — симуляция стоит
             if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())

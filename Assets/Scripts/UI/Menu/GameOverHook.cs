@@ -19,5 +19,12 @@ namespace Gorge.UI.Menu
             UiGate.InputBlocked = true;
             screen.Show("ИГРА ОКОНЧЕНА");
         }
+
+        // UiGate статический: без сброса управление осталось бы выключенным
+        // в следующей сцене.
+        void OnDestroy()
+        {
+            if (_shown) UiGate.InputBlocked = false;
+        }
     }
 }

@@ -1,8 +1,12 @@
 #if UNITY_EDITOR
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using TMPro;
 using Gorge.UI.Menu;
@@ -36,7 +40,7 @@ public static class MenuSceneBuilder
         // EventSystem
         var es = new GameObject("EventSystem");
         es.AddComponent<EventSystem>();
-        es.AddComponent<StandaloneInputModule>();
+        AddInputModule(es);
 
         // Canvas
         var canvasGo = new GameObject("MenuCanvas");
@@ -138,16 +142,16 @@ public static class MenuSceneBuilder
         MakeText("StTitle", st.transform, "НАСТРОЙКИ", font, 48, new Vector2(160, -120), TextAlignmentOptions.Left);
 
         var volSlider = MakeSliderRow(st.transform, "Volume", "ГРОМКОСТЬ", font, new Vector2(160, -240), 0f, 1f);
-        volSlider.onValueChanged.AddListener(stScreen.OnVolumeChanged);
+        UnityEventTools.AddPersistentListener(volSlider.onValueChanged, stScreen.OnVolumeChanged);
         SetField(stScreen, "volumeSlider", volSlider);
         var sensSlider = MakeSliderRow(st.transform, "Sensitivity", "ЧУВСТВИТЕЛЬНОСТЬ МЫШИ", font, new Vector2(160, -340), 0.2f, 3f);
-        sensSlider.onValueChanged.AddListener(stScreen.OnSensitivityChanged);
+        UnityEventTools.AddPersistentListener(sensSlider.onValueChanged, stScreen.OnSensitivityChanged);
         SetField(stScreen, "sensitivitySlider", sensSlider);
         var fsToggle = MakeToggleRow(st.transform, "Fullscreen", "ПОЛНЫЙ ЭКРАН", font, new Vector2(160, -440));
-        fsToggle.onValueChanged.AddListener(stScreen.OnFullscreenChanged);
+        UnityEventTools.AddPersistentListener(fsToggle.onValueChanged, stScreen.OnFullscreenChanged);
         SetField(stScreen, "fullscreenToggle", fsToggle);
         var shToggle = MakeToggleRow(st.transform, "Shadows", "ТЕНИ", font, new Vector2(160, -520));
-        shToggle.onValueChanged.AddListener(stScreen.OnShadowsChanged);
+        UnityEventTools.AddPersistentListener(shToggle.onValueChanged, stScreen.OnShadowsChanged);
         SetField(stScreen, "shadowsToggle", shToggle);
 
         MakeMenuButton(st.transform, "BtnStBack", "НАЗАД", font, new Vector2(160, -820),
@@ -162,6 +166,28 @@ public static class MenuSceneBuilder
     }
 
     // --- helpers ---
+
+    // Проект только на Input System: StandaloneInputModule бросает
+    // исключения. Действия — тот же стандартный набор пакета, что в Slice.
+    static void AddInputModule(GameObject es)
+    {
+        var module = es.AddComponent<InputSystemUIInputModule>();
+        var path = AssetDatabase.GUIDToAssetPath("ca9f5fa95ffab41fb9a615ab714db018");
+        var references = AssetDatabase.LoadAllAssetsAtPath(path).OfType<InputActionReference>().ToArray();
+        InputActionReference Ref(string name) => references.First(r =>
+            r.action != null && r.action.actionMap.name + "/" + r.action.name == name);
+        module.actionsAsset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(path);
+        module.point = Ref("UI/Point");
+        module.leftClick = Ref("UI/Click");
+        module.rightClick = Ref("UI/RightClick");
+        module.middleClick = Ref("UI/MiddleClick");
+        module.scrollWheel = Ref("UI/ScrollWheel");
+        module.move = Ref("UI/Navigate");
+        module.submit = Ref("UI/Submit");
+        module.cancel = Ref("UI/Cancel");
+        module.trackedDevicePosition = Ref("UI/TrackedDevicePosition");
+        module.trackedDeviceOrientation = Ref("UI/TrackedDeviceOrientation");
+    }
 
     static GameObject MakeUIObject(string name, Transform parent)
     {
@@ -218,14 +244,15 @@ public static class MenuSceneBuilder
         colors.selectedColor = Color.white;
         colors.fadeDuration = 0.08f;
         btn.colors = colors;
-        if (onClick != null) btn.onClick.AddListener(onClick);
+        // AddListener из редактора в файл не сохраняется — только persistent.
+        if (onClick != null) UnityEventTools.AddPersistentListener(btn.onClick, onClick);
         if (onEnter != null)
         {
             var trig = go.AddComponent<EventTrigger>();
             var e1 = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-            e1.callback.AddListener(_ => onEnter());
+            UnityEventTools.AddVoidPersistentListener(e1.callback, onEnter);
             var e2 = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
-            e2.callback.AddListener(_ => { if (onExit != null) onExit(); });
+            if (onExit != null) UnityEventTools.AddVoidPersistentListener(e2.callback, onExit);
             trig.triggers.Add(e1);
             trig.triggers.Add(e2);
         }
