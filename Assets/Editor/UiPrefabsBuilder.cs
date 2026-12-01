@@ -39,12 +39,24 @@ public static class UiPrefabsBuilder
         Btn(panel.transform, "BtnResume", "ПРОДОЛЖИТЬ", new Vector2(0, 40), pause.OnResume);
         Btn(panel.transform, "BtnSettings", "НАСТРОЙКИ", new Vector2(0, -30), pause.OnSettings);
         Btn(panel.transform, "BtnQuit", "ВЫЙТИ В МЕНЮ", new Vector2(0, -100), pause.OnQuitToMenu);
-        // подпанель настроек: заглушка-указание (полная — в MenuScene); здесь минимум
-        var sp = Panel(root.transform, "SettingsPanel", new Color(0, 0, 0, 0.9f));
-        Txt(sp.transform, "StTitle", "НАСТРОЙКИ", 40, new Vector2(0, 140));
-        Txt(sp.transform, "StNote", "громкость и экран — в главном меню", 20, new Vector2(0, 80));
-        var back = Btn(sp.transform, "BtnStBack", "НАЗАД", new Vector2(0, -60), null);
-        back.onClick.AddListener(() => sp.SetActive(false));
+        // подпанель настроек: те же четыре контрола, что в главном меню;
+        // SettingsScreen без ScreenManager прячет панель сам (screens == null)
+        var sp = Panel(root.transform, "SettingsPanel", new Color(0, 0, 0, 0.92f));
+        var stScreen = sp.AddComponent<SettingsScreen>();
+        Txt(sp.transform, "StTitle", "НАСТРОЙКИ", 40, new Vector2(0, 220));
+        var vol = SliderRow(sp.transform, "Volume", "ГРОМКОСТЬ", new Vector2(0, 110), 0f, 1f);
+        vol.onValueChanged.AddListener(stScreen.OnVolumeChanged);
+        SetF(stScreen, "volumeSlider", vol);
+        var sens = SliderRow(sp.transform, "Sensitivity", "ЧУВСТВИТЕЛЬНОСТЬ МЫШИ", new Vector2(0, 10), 0.2f, 3f);
+        sens.onValueChanged.AddListener(stScreen.OnSensitivityChanged);
+        SetF(stScreen, "sensitivitySlider", sens);
+        var fs = ToggleRow(sp.transform, "Fullscreen", "ПОЛНЫЙ ЭКРАН", new Vector2(0, -70));
+        fs.onValueChanged.AddListener(stScreen.OnFullscreenChanged);
+        SetF(stScreen, "fullscreenToggle", fs);
+        var sh = ToggleRow(sp.transform, "Shadows", "ТЕНИ", new Vector2(0, -130));
+        sh.onValueChanged.AddListener(stScreen.OnShadowsChanged);
+        SetF(stScreen, "shadowsToggle", sh);
+        Btn(sp.transform, "BtnStBack", "НАЗАД", new Vector2(0, -230), stScreen.OnBack);
         sp.SetActive(false);
         panel.SetActive(false);
         SetF(pause, "panel", panel);
@@ -125,6 +137,75 @@ public static class UiPrefabsBuilder
         btn.colors = colors;
         if (onClick != null) btn.onClick.AddListener(onClick);
         return btn;
+    }
+
+    static GameObject Centered(string name, Transform parent, Vector2 pos, Vector2 size)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.5f, 0.5f); rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = pos;
+        rt.sizeDelta = size;
+        return go;
+    }
+
+    static void Fill(GameObject go, Transform parent)
+    {
+        go.transform.SetParent(parent, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+    }
+
+    static Slider SliderRow(Transform parent, string name, string label, Vector2 pos, float min, float max)
+    {
+        var lt = Txt(parent, name + "Label", label, 22, pos + new Vector2(0, 24));
+        lt.alignment = TextAlignmentOptions.Center;
+        var row = Centered(name, parent, pos + new Vector2(0, -16), new Vector2(420, 20));
+        var bg = new GameObject("Background", typeof(RectTransform));
+        Fill(bg, row.transform);
+        bg.AddComponent<Image>().color = new Color(1, 1, 1, 0.12f);
+        var fillArea = new GameObject("Fill Area", typeof(RectTransform));
+        Fill(fillArea, row.transform);
+        var fill = new GameObject("Fill", typeof(RectTransform));
+        Fill(fill, fillArea.transform);
+        fill.AddComponent<Image>().color = new Color(1, 1, 1, 0.75f);
+        var handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+        Fill(handleArea, row.transform);
+        var handle = new GameObject("Handle", typeof(RectTransform));
+        handle.transform.SetParent(handleArea.transform, false);
+        handle.GetComponent<RectTransform>().sizeDelta = new Vector2(14, 28);
+        handle.AddComponent<Image>().color = Color.white;
+        var slider = row.AddComponent<Slider>();
+        slider.fillRect = fill.GetComponent<RectTransform>();
+        slider.handleRect = handle.GetComponent<RectTransform>();
+        slider.targetGraphic = handle.GetComponent<Image>();
+        slider.minValue = min;
+        slider.maxValue = max;
+        return slider;
+    }
+
+    // pos — центр группы «бокс + подпись»; бокс слева, подпись по центру
+    static Toggle ToggleRow(Transform parent, string name, string label, Vector2 pos)
+    {
+        var row = Centered(name, parent, pos + new Vector2(-120, 0), new Vector2(32, 32));
+        var lt = Txt(parent, name + "Label", label, 22, pos + new Vector2(40, 0));
+        lt.alignment = TextAlignmentOptions.Center;
+        lt.GetComponent<RectTransform>().sizeDelta = new Vector2(400, 40);
+        var bg = new GameObject("Background", typeof(RectTransform));
+        Fill(bg, row.transform);
+        bg.AddComponent<Image>().color = new Color(1, 1, 1, 0.12f);
+        var check = new GameObject("Checkmark", typeof(RectTransform));
+        check.transform.SetParent(bg.transform, false);
+        var crt = check.GetComponent<RectTransform>();
+        crt.anchorMin = new Vector2(0.15f, 0.15f); crt.anchorMax = new Vector2(0.85f, 0.85f);
+        crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
+        check.AddComponent<Image>().color = Color.white;
+        var toggle = row.AddComponent<Toggle>();
+        toggle.graphic = check.GetComponent<Image>();
+        toggle.targetGraphic = bg.GetComponent<Image>();
+        return toggle;
     }
 
     static void SetF(object target, string field, object value)

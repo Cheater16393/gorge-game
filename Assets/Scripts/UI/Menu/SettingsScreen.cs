@@ -40,7 +40,8 @@ namespace Gorge.UI.Menu
         public void OnBack()
         {
             if (SettingsApplier.Instance != null) SettingsApplier.Instance.Save();
-            screens.Show("MainMenu");
+            if (screens != null) screens.Show("MainMenu");
+            else gameObject.SetActive(false);
         }
     }
 }

@@ -17,7 +17,8 @@ namespace Gorge.Net
             if (BootMode.Next == BootMode.Mode.None) return;
             var mode = BootMode.Next;
             string code = BootMode.JoinCode;
-            BootMode.Clear();
+            // Не очищаем: «Заново» перезагружает сцену и ждёт тот же режим.
+            // Протечки нет — каждый вход из меню выставляет режим заново.
             if (legacyMenuPanel != null) legacyMenuPanel.SetActive(false);
             if (bootstrap == null) bootstrap = FindAnyObjectByType<NetworkBootstrap>();
             try

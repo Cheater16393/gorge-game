@@ -7,10 +7,5 @@ namespace Gorge.UI.Menu
         public enum Mode { None, Solo, Host, Join }
         public static Mode Next { get; set; } = Mode.None;
         public static string JoinCode { get; set; } = "";
-        public static void Clear()
-        {
-            Next = Mode.None;
-            JoinCode = "";
-        }
     }
 }
