@@ -23,12 +23,21 @@ namespace Gorge.UI.Menu
             ApplyAll();
         }
 
+        float _baseShadowDistance = -1f;
+
         public void ApplyAll()
         {
             AudioListener.volume = Settings.volume;
             LookTuning.Sensitivity = Settings.mouseSensitivity;
             Screen.fullScreen = Settings.fullscreen;
-            QualitySettings.shadows = Settings.shadowQuality > 0 ? ShadowQuality.All : ShadowQuality.Disable;
+            // В URP QualitySettings.shadows мёртв — тенями управляет ассет
+            // пайплайна. Дистанция 0 гасит тени; исходную запоминаем один раз.
+            var urp = UnityEngine.Rendering.Universal.UniversalRenderPipeline.asset;
+            if (urp != null)
+            {
+                if (_baseShadowDistance < 0f) _baseShadowDistance = urp.shadowDistance;
+                urp.shadowDistance = Settings.shadowQuality > 0 ? _baseShadowDistance : 0f;
+            }
         }
 
         public void Save()
