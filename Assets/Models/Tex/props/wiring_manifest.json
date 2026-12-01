@@ -1,0 +1,85 @@
+{
+ "Barrel_01": {
+  "diff": "Barrel_01_explosive_diff.jpg",
+  "nor": "Barrel_01_explosive_nor_gl.png"
+ },
+ "Television_01": {
+  "diff": "Television_01_diff.jpg",
+  "nor": "Television_01_nor_gl.png"
+ },
+ "barrel_stove": {
+  "diff": "barrel_stove_diff.jpg",
+  "nor": "barrel_stove_nor_gl.png"
+ },
+ "caged_hanging_light": {
+  "diff": "caged_hanging_light_diff.jpg",
+  "nor": "caged_hanging_light_nor_gl.png",
+  "emissive": "caged_hanging_light_emissive.png"
+ },
+ "electric_stove": {
+  "diff": "electric_stove_diff.jpg",
+  "nor": "electric_stove_nor_gl.png"
+ },
+ "electric_stove_glass": {
+  "diff": "electric_stove_diff.jpg",
+  "nor": "electric_stove_nor_gl.png",
+  "opacity": "electric_stove_opacity.png"
+ },
+ "industrial_coffee_table": {
+  "diff": "industrial_coffee_table_diff.jpg",
+  "nor": "industrial_coffee_table_nor_gl.png"
+ },
+ "industrial_pipe_lamp": {
+  "diff": "industrial_pipe_lamp_diff.jpg",
+  "nor": "industrial_pipe_lamp_nor_gl.png",
+  "emissive": "industrial_pipe_lamp_emission.png"
+ },
+ "industrial_pipe_lamp_glass": {
+  "diff": "industrial_pipe_lamp_diff.jpg",
+  "nor": "industrial_pipe_lamp_nor_gl.png",
+  "emissive": "industrial_pipe_lamp_emission.png"
+ },
+ "metal_jerrycan_green": {
+  "nor": "metal_jerrycan_green_nor_gl.png"
+ },
+ "metal_office_desk": {
+  "nor": "metal_office_desk_nor_gl.png"
+ },
+ "metal_stool_03": {
+  "nor": "metal_stool_03_nor_gl.png"
+ },
+ "metal_tool_chest": {
+  "nor": "metal_tool_chest_nor_gl.png"
+ },
+ "old_bed_frame": {
+  "diff": "old_bed_frame_diff.jpg",
+  "nor": "old_bed_frame_nor_gl.png"
+ },
+ "pot_enamel_01": {
+  "diff": "pot_enamel_01_diff.jpg",
+  "nor": "pot_enamel_01_nor_gl.png"
+ },
+ "propane_tank": {
+  "diff": "propane_tank_diff.jpg",
+  "nor": "propane_tank_nor_gl.png"
+ },
+ "vintage_radio_transceiver": {
+  "diff": "vintage_radio_transceiver_diff.jpg",
+  "nor": "vintage_radio_transceiver_nor_gl.png"
+ },
+ "vintage_radio_transceiver_accessories": {
+  "diff": "vintage_radio_transceiver_accessories_diff.jpg",
+  "nor": "vintage_radio_transceiver_accessories_nor_gl.png"
+ },
+ "wooden_crate_01": {
+  "diff": "wooden_crate_01_diff.jpg",
+  "nor": "wooden_crate_01_nor_gl.png"
+ },
+ "wooden_military_crate": {
+  "diff": "wooden_military_crate_diff.jpg",
+  "nor": "wooden_military_crate_nor_gl.png"
+ },
+ "worn_metal_rack": {
+  "nor": "worn_metal_rack_nor_gl.png"
+ }
+}
