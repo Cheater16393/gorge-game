@@ -54,3 +54,6 @@
 ## Watchtower interior props (all Poly Haven, CC0) — Assets/Models/Tex/props/
 old_bed_frame (Luca B), electric_stove + pot_enamel_01 (Kuutti Siitonen), metal_office_desk + industrial_coffee_table + caged_hanging_light + metal_jerrycan_green (Ulan Cabanilla), barrel_stove (MP), worn_metal_rack (Luca B), vintage_radio_transceiver + industrial_pipe_lamp (Mateusz Sadek), Television_01 + Shelf (Gabriel Radić), wooden_military_crate (Prabhjinder Singh), wooden_crate_01 (James Ray Cock), metal_tool_chest (John Hutcheson, Yann Kervran), metal_stool_03 (Flo Tasser), Barrel_01 (Jorge Camacho), propane_tank (Slinc)
 All CC0: https://polyhaven.com/license — attribution not required, listed for provenance.
+
+## Watchtower interior props wave 2 (all Poly Haven, CC0)
+sofa_03, chinese_armchair, painted_wooden_chair_01, vintage_binocular, wall_clock, book_encyclopedia_set_01 — CC0, https://polyhaven.com/license

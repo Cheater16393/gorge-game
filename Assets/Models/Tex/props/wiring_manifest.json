@@ -3,6 +3,10 @@
   "diff": "Barrel_01_explosive_diff.jpg",
   "nor": "Barrel_01_explosive_nor_gl.png"
  },
+ "Shelf_01": {
+  "diff": "Shelf_01_diff.jpg",
+  "nor": "Shelf_01_nor_gl.png"
+ },
  "Television_01": {
   "diff": "Television_01_diff.jpg",
   "nor": "Television_01_nor_gl.png"
@@ -11,10 +15,22 @@
   "diff": "barrel_stove_diff.jpg",
   "nor": "barrel_stove_nor_gl.png"
  },
+ "book_encyclopedia_set_01_cover": {
+  "diff": "book_encyclopedia_set_01_cover_diff.jpg",
+  "nor": "book_encyclopedia_set_01_cover_nor_gl.png"
+ },
+ "book_encyclopedia_set_01_paper": {
+  "diff": "book_encyclopedia_set_01_paper_diff.jpg",
+  "nor": "book_encyclopedia_set_01_paper_nor_gl.png"
+ },
  "caged_hanging_light": {
   "diff": "caged_hanging_light_diff.jpg",
   "nor": "caged_hanging_light_nor_gl.png",
   "emissive": "caged_hanging_light_emissive.png"
+ },
+ "chinese_armchair": {
+  "diff": "chinese_armchair_diff.jpg",
+  "nor": "chinese_armchair_nor_gl.png"
  },
  "electric_stove": {
   "diff": "electric_stove_diff.jpg",
@@ -55,6 +71,10 @@
   "diff": "old_bed_frame_diff.jpg",
   "nor": "old_bed_frame_nor_gl.png"
  },
+ "painted_wooden_chair_01": {
+  "diff": "painted_wooden_chair_01_diff.jpg",
+  "nor": "painted_wooden_chair_01_nor_gl.png"
+ },
  "pot_enamel_01": {
   "diff": "pot_enamel_01_diff.jpg",
   "nor": "pot_enamel_01_nor_gl.png"
@@ -63,6 +83,19 @@
   "diff": "propane_tank_diff.jpg",
   "nor": "propane_tank_nor_gl.png"
  },
+ "sofa_03": {
+  "diff": "sofa_03_diff.jpg",
+  "nor": "sofa_03_nor_gl.png"
+ },
+ "sofa_03_fringe": {
+  "diff": "sofa_03_diff.jpg",
+  "nor": "sofa_03_nor_gl.png",
+  "opacity": "sofa_03_opacity.png"
+ },
+ "vintage_binocular": {
+  "diff": "vintage_binocular_diff.jpg",
+  "nor": "vintage_binocular_nor_gl.png"
+ },
  "vintage_radio_transceiver": {
   "diff": "vintage_radio_transceiver_diff.jpg",
   "nor": "vintage_radio_transceiver_nor_gl.png"
@@ -70,6 +103,13 @@
  "vintage_radio_transceiver_accessories": {
   "diff": "vintage_radio_transceiver_accessories_diff.jpg",
   "nor": "vintage_radio_transceiver_accessories_nor_gl.png"
+ },
+ "wall_clock": {
+  "diff": "wall_clock_diff.jpg",
+  "nor": "wall_clock_nor_gl.png"
+ },
+ "wall_clock_glass": {
+  "opacity": "wall_clock_glass_alpha.png"
  },
  "wooden_crate_01": {
   "diff": "wooden_crate_01_diff.jpg",
