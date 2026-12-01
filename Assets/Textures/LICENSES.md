@@ -13,11 +13,12 @@
 - bark_brown_02 — кора (стволы деревьев)
 - forest_floor — лесная земля/хвоя
 - dirt — голая утоптанная почва (замена forest_floor на игровых поверхностях)
+- wood_textured_concrete — дощатая опалубка/бруталистский бетон (WatchtowerFilm; в Assets/Models/Tex как concrete_formwork_*)
 
 # Модели — лицензии
 
 ## CC0 (атрибуция не требуется)
-- Процедурные модели (CliffA/B/C, Watchtower, пропсы, ели TreeFir*, камни Rock*) — сгенерированы нами в Blender
+- Процедурные модели (CliffA/B/C, Watchtower, WatchtowerFilm, пропсы, ели TreeFir*, камни Rock*) — сгенерированы нами в Blender
 - PineCluster.fbx — "Pine Trees" by Quaternius, https://poly.pizza/m/oYtDty0fR6
 - PizzaRock1-5.fbx — "Rocks" by Quaternius, https://poly.pizza/m/gYhoEOKItJ
 - BushA.fbx, BushFlowersA.fbx, PlantA.fbx — "Bushes" by Quaternius, https://poly.pizza/m/J2h3HrO356
