@@ -57,3 +57,9 @@ All CC0: https://polyhaven.com/license — attribution not required, listed for 
 
 ## Watchtower interior props wave 2 (all Poly Haven, CC0)
 sofa_03, chinese_armchair, painted_wooden_chair_01, vintage_binocular, wall_clock, book_encyclopedia_set_01 — CC0, https://polyhaven.com/license
+
+## Wave 3 additions (Sketchfab, CC BY 4.0 — attribution required)
+
+- SGM machine gun (Low-Poly) — GoldbergR — CC BY 4.0 — https://sketchfab.com/3d-models/sgm-low-poly-06807d3f6f214e55863659d7251dda2c
+- SG43 armor shield extracted from "World War Weapons" — HreshkoIvan — CC BY 4.0 — https://sketchfab.com/3d-models/world-war-weapons-4ae36f3a9f924134bde2edc5e82d3560
+- AmmoCan game-ready — Alexandr Chub / DT7 — CC BY 4.0 — https://sketchfab.com/3d-models/ammocans-gameready-animated-pbr-free-4d14272e44bd4bb6898d91b223296606

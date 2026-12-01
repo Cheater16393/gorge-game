@@ -3,6 +3,13 @@
   "diff": "Barrel_01_explosive_diff.jpg",
   "nor": "Barrel_01_explosive_nor_gl.png"
  },
+ "MAT_MetalDark": {
+  "nor": "metal_plate_nor_gl.png"
+ },
+ "SG43": {
+  "diff": "SG43_baseColor.jpg",
+  "nor": "SG43_normal.png"
+ },
  "Shelf_01": {
   "diff": "Shelf_01_diff.jpg",
   "nor": "Shelf_01_nor_gl.png"
@@ -54,6 +61,10 @@
   "diff": "industrial_pipe_lamp_diff.jpg",
   "nor": "industrial_pipe_lamp_nor_gl.png",
   "emissive": "industrial_pipe_lamp_emission.png"
+ },
+ "lambert1": {
+  "diff": "lambert1_baseColor.jpg",
+  "nor": "lambert1_normal.png"
  },
  "metal_jerrycan_green": {
   "nor": "metal_jerrycan_green_nor_gl.png"
