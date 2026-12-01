@@ -194,8 +194,10 @@ namespace Gorge.Creatures
             // Гистерезис дистанции удара: начинаем бить в attackRange, а
             // перестаём только отойдя на +0.4. Иначе толпа выталкивает тварь
             // из дистанции и обратно — она мечется беги/замри, не нанося ударов.
-            if (!_engaged && goalDist <= attackRange && targetD != null) _engaged = true;
-            else if (_engaged && (goalDist > attackRange + 0.4f || targetD == null)) _engaged = false;
+            // Остановка требует чистой прямой до игрока: без неё тварь вставала
+            // у сплошной стены навсегда — бить не может, идти не может.
+            bool clear = targetD != _playerD || ClearShot(_playerT);
+            _engaged = CreatureTactics.Engaged(_engaged, goalDist, attackRange, targetD != null, clear);
 
             if (_engaged && targetD != null)
             {

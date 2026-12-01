@@ -80,6 +80,28 @@ namespace Gorge.Tests {
             Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, s));
         }
 
+        [Test] public void Engage_NoClearShot_NeverStops()
+        {
+            // Баг «замирание за стеной»: игрок в дистанции удара, но за сплошной
+            // стеной — тварь НЕ должна вставать: иначе стоит вечно, не бьёт
+            // и не обходит. Без чистой прямой engaged не включается.
+            Assert.IsFalse(CreatureTactics.Engaged(false, 1.5f, 2f, true, false));
+        }
+        [Test] public void Engage_ClearShot_InRange_Stops()
+            => Assert.IsTrue(CreatureTactics.Engaged(false, 1.5f, 2f, true, true));
+        [Test] public void Engaged_HysteresisZone_KeepsAttacking()
+            => Assert.IsTrue(CreatureTactics.Engaged(true, 2.3f, 2f, true, true));
+        [Test] public void Engaged_BeyondHysteresis_Disengages()
+            => Assert.IsFalse(CreatureTactics.Engaged(true, 2.5f, 2f, true, true));
+        [Test] public void Engaged_LosesTarget_Disengages()
+            => Assert.IsFalse(CreatureTactics.Engaged(true, 1.5f, 2f, false, true));
+        [Test] public void Engaged_LosesClearShot_Resumes()
+        {
+            // Игрок нырнул за колонну посреди боя — тварь снова двигается,
+            // а не стоит столбом у преграды
+            Assert.IsFalse(CreatureTactics.Engaged(true, 1.5f, 2f, true, false));
+        }
+
         [Test] public void NoPlayer_KeepsOwnGoal()
         {
             var s = S(true, true, true, player: 0); s.hasPlayer = false;

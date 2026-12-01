@@ -65,5 +65,16 @@ namespace Gorge.Creatures
             }
             return own;
         }
+
+        // Остановка для удара — с гистерезисом дистанции и обязательной
+        // чистой прямой. Без проверки выстрела тварь вставала у сплошной
+        // стены вечно: бить не могла (преграда), идти не могла (isStopped).
+        public static bool Engaged(bool was, float dist, float range, bool hasTarget, bool clearShot)
+        {
+            if (!hasTarget) return false;
+            if (!was) return dist <= range && clearShot;
+            if (dist > range + 0.4f || !clearShot) return false;
+            return true;
+        }
     }
 }
