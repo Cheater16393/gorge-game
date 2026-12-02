@@ -63,3 +63,10 @@ sofa_03, chinese_armchair, painted_wooden_chair_01, vintage_binocular, wall_cloc
 - SGM machine gun (Low-Poly) — GoldbergR — CC BY 4.0 — https://sketchfab.com/3d-models/sgm-low-poly-06807d3f6f214e55863659d7251dda2c
 - SG43 armor shield extracted from "World War Weapons" — HreshkoIvan — CC BY 4.0 — https://sketchfab.com/3d-models/world-war-weapons-4ae36f3a9f924134bde2edc5e82d3560
 - AmmoCan game-ready — Alexandr Chub / DT7 — CC BY 4.0 — https://sketchfab.com/3d-models/ammocans-gameready-animated-pbr-free-4d14272e44bd4bb6898d91b223296606
+
+## Wave 4 additions
+
+- Utility Box 02 (transformer kiosk) — James Ray Cock — CC0 — Poly Haven
+- Solar Panel low poly — Mehdi Shahsavan — CC BY — Sketchfab
+- Wooden Table 02 — Serhii Khromov — CC0 — Poly Haven
+- Painted Wooden Chair 01 — Kuutti Siitonen — CC0 — Poly Haven

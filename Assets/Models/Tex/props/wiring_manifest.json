@@ -3,8 +3,8 @@
   "diff": "Barrel_01_explosive_diff.jpg",
   "nor": "Barrel_01_explosive_nor_gl.png"
  },
- "MAT_MetalDark": {
-  "nor": "metal_plate_nor_gl.png"
+ "Mat_1": {
+  "diff": "Mat_1_baseColor.jpg"
  },
  "SG43": {
   "diff": "SG43_baseColor.jpg",
@@ -103,6 +103,10 @@
   "nor": "sofa_03_nor_gl.png",
   "opacity": "sofa_03_opacity.png"
  },
+ "utility_box_02": {
+  "diff": "utility_box_02_diff.jpg",
+  "nor": "utility_box_02_nor_gl.png"
+ },
  "vintage_binocular": {
   "diff": "vintage_binocular_diff.jpg",
   "nor": "vintage_binocular_nor_gl.png"
@@ -129,6 +133,10 @@
  "wooden_military_crate": {
   "diff": "wooden_military_crate_diff.jpg",
   "nor": "wooden_military_crate_nor_gl.png"
+ },
+ "wooden_table_02": {
+  "diff": "wooden_table_02_diff.jpg",
+  "nor": "wooden_table_02_nor_gl.png"
  },
  "worn_metal_rack": {
   "nor": "worn_metal_rack_nor_gl.png"
