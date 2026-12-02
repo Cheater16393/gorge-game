@@ -70,3 +70,4 @@ sofa_03, chinese_armchair, painted_wooden_chair_01, vintage_binocular, wall_cloc
 - Solar Panel low poly — Mehdi Shahsavan — CC BY — Sketchfab
 - Wooden Table 02 — Serhii Khromov — CC0 — Poly Haven
 - Painted Wooden Chair 01 — Kuutti Siitonen — CC0 — Poly Haven
+- Wood stove — b0ho — CC BY 4.0 — https://sketchfab.com/3d-models/wood-stove-9cd4b23979c24307b884fb2b280b3676
