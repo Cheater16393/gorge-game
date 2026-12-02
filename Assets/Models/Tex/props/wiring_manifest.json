@@ -3,6 +3,21 @@
   "diff": "Barrel_01_explosive_diff.jpg",
   "nor": "Barrel_01_explosive_nor_gl.png"
  },
+ "MAT_CheckerPlate": {
+  "nor": "metal_plate_nor_gl.png"
+ },
+ "MAT_GalvPipe": {
+  "nor": "blue_metal_plate_nor_gl.png"
+ },
+ "MAT_MetalPaintDark": {
+  "nor": "blue_metal_plate_nor_gl.png"
+ },
+ "MAT_MilitaryPaint": {
+  "nor": "green_metal_rust_nor_gl.png"
+ },
+ "MAT_SheetMetal": {
+  "nor": "blue_metal_plate_nor_gl.png"
+ },
  "Mat_1": {
   "diff": "Mat_1_baseColor.jpg"
  },
