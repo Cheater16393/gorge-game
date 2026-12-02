@@ -71,3 +71,5 @@ sofa_03, chinese_armchair, painted_wooden_chair_01, vintage_binocular, wall_cloc
 - Wooden Table 02 — Serhii Khromov — CC0 — Poly Haven
 - Painted Wooden Chair 01 — Kuutti Siitonen — CC0 — Poly Haven
 - Wood stove — b0ho — CC BY 4.0 — https://sketchfab.com/3d-models/wood-stove-9cd4b23979c24307b884fb2b280b3676
+- Bed Mattress — Mehdi Shahsavan — CC BY 4.0 — https://sketchfab.com/3d-models/bed-mattress-20-mb-8438f2be1e53416d84cc358f15dedff9
+- Pillow — 3DMish — CC BY 4.0 — https://sketchfab.com/3d-models/pillow-28cf19822d954753a9173ebc09f77cf3

@@ -62,6 +62,18 @@
   "diff": "lambert1_baseColor.jpg",
   "nor": "lambert1_normal.png"
  },
+ "material": {
+  "diff": "material_baseColor.jpg",
+  "nor": "material_normal.png"
+ },
+ "material_1": {
+  "diff": "material_1_baseColor.jpg",
+  "nor": "material_1_normal.png"
+ },
+ "material_2": {
+  "diff": "material_2_baseColor.jpg",
+  "nor": "material_2_normal.png"
+ },
  "metal_jerrycan_green": {
   "nor": "metal_jerrycan_green_nor_gl.png"
  },
