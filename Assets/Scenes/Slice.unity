@@ -1711,6 +1711,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -5463,6 +5467,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -13170,6 +13178,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -16481,6 +16493,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -25620,6 +25636,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -26307,6 +26327,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -33653,6 +33677,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -38391,6 +38419,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -65275,6 +65307,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -65682,6 +65718,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -65930,6 +65970,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -79869,6 +79913,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -104803,6 +104851,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -110022,6 +110074,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -112236,6 +112292,10 @@ PrefabInstance:
       value: LeafLitterPatch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -113960,6 +114020,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -124445,6 +124509,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_Name
       value: LeafLitterPatch
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d39a4122b2b8e51489000421cf8dcc69, type: 3}
       propertyPath: m_StaticEditorFlags
