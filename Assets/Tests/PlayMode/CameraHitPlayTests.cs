@@ -79,13 +79,15 @@ namespace Gorge.Tests
             Time.timeScale = 0f; // пауза и экран гибели
             yield return null;
             var position = _cam.localPosition;
-            var rotation = _cam.localRotation;
+            // Сравниваем только наклон от удара: сам взгляд крутит настоящая
+            // мышь, если во время прогона за компьютером кто-то есть.
+            var punch = Punch();
 
             for (var i = 0; i < 5; i++)
             {
                 yield return null;
                 Assert.Less(Vector3.Distance(_cam.localPosition, position), 0.001f, "камера дрожит на паузе");
-                Assert.Less(Quaternion.Angle(_cam.localRotation, rotation), 0.1f, "камера крутится на паузе");
+                Assert.Less(Mathf.Abs(Punch() - punch), 0.1f, "камера крутится на паузе");
             }
         }
     }
