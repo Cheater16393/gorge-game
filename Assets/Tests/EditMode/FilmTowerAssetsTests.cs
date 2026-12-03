@@ -58,6 +58,19 @@ namespace Gorge.Tests
             Assert.AreEqual(hex, ColorUtility.ToHtmlStringRGB(material.GetColor("_BaseColor")));
         }
 
+        // «Material» и «material» — разные материалы модели, а для Windows это
+        // один файл: один из предметов молча получает чужой вид.
+        [Test]
+        public void EveryModelMaterial_HasItsOwnAsset()
+        {
+            var map = ((ModelImporter)AssetImporter.GetAtPath(Fbx)).GetExternalObjectMap();
+            var shared = map.GroupBy(p => AssetDatabase.GetAssetPath(p.Value))
+                .Where(g => g.Count() > 1)
+                .Select(g => string.Join(" и ", g.Select(p => p.Key.name)) + " -> " + g.Key)
+                .ToArray();
+            Assert.IsEmpty(shared, "разные материалы модели делят один файл");
+        }
+
         [Test]
         public void Glass_IsTransparent()
         {

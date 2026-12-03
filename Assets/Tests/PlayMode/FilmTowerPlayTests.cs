@@ -334,6 +334,44 @@ namespace Gorge.Tests
                 }
         }
 
+        // Вокруг закрытой входной двери не должно быть видно улицу. Преградой
+        // считается только то, что рисуется: меши, с лицевой стороны.
+        [UnityTest]
+        public IEnumerator Entrance_HasNoSeeThroughGaps([Values("A", "B")] string side)
+        {
+            yield return Load();
+            const int Visible = 31; // свободный слой только для этой проверки
+            var post = Post(side);
+            var tower = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+                .Where(t => t.name == "FilmTower")
+                .OrderBy(t => Vector3.Distance(t.position, post.position))
+                .First();
+            foreach (var mesh in tower.GetComponentsInChildren<MeshFilter>()
+                         .Concat(Fort(side).Door.GetComponentsInChildren<MeshFilter>()))
+            {
+                var copy = new GameObject("seen") { layer = Visible };
+                copy.transform.SetParent(mesh.transform, false);
+                copy.AddComponent<MeshCollider>().sharedMesh = mesh.sharedMesh;
+            }
+            Physics.SyncTransforms();
+
+            var backfaces = Physics.queriesHitBackfaces;
+            Physics.queriesHitBackfaces = false;
+            var leaks = new List<string>();
+            foreach (var eye in new[] { new Vector3(0f, 1.6f, -2.9f), new Vector3(-1.6f, 1.6f, -3.3f), new Vector3(1.6f, 1.6f, -3.3f) })
+                for (var x = -1.3f; x <= 1.31f; x += 0.05f)
+                    for (var y = 0.3f; y <= 2.91f; y += 0.1f)
+                    {
+                        var dir = (new Vector3(x, y, -4.3f) - eye).normalized;
+                        var far = (-6f - eye.z) / dir.z; // до точки за наружной стеной
+                        if (eye.y + dir.y * far < 0.05f) continue; // луч уходит в землю
+                        if (!Physics.Raycast(post.TransformPoint(eye), post.TransformDirection(dir), far, 1 << Visible))
+                            leaks.Add($"({x:0.00};{y:0.0})");
+                    }
+            Physics.queriesHitBackfaces = backfaces;
+            Assert.IsEmpty(leaks, $"сквозь стену у двери видно улицу, лучей {leaks.Count}: {string.Join(" ", leaks.Take(12))}");
+        }
+
         // ---------- негде отсидеться ----------
 
         [UnityTest]
