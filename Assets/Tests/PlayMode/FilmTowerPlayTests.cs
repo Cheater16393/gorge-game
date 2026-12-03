@@ -176,6 +176,36 @@ namespace Gorge.Tests
                 Assert.IsTrue(WalkTo(cc, corner),
                     $"игрок застрял в {post.InverseTransformPoint(cc.transform.position)} по пути к {post.InverseTransformPoint(corner)}");
             Assert.Greater(cc.transform.position.y, Floor - 0.3f, "игрок не поднялся");
+
+            // и обратно тем же путём
+            foreach (var corner in path.corners.Reverse())
+                Assert.IsTrue(WalkTo(cc, corner),
+                    $"на спуске игрок застрял в {post.InverseTransformPoint(cc.transform.position)}");
+            Assert.Less(cc.transform.position.y, 0.5f, "игрок не спустился");
+            Object.Destroy(cc.gameObject);
+        }
+
+        [UnityTest]
+        public IEnumerator Door_LetsThePlayerThroughOnlyWhenOpen([Values("A", "B")] string side)
+        {
+            yield return Load();
+            var door = Fort(side).Door;
+            var t = door.transform;
+            var outside = t.TransformPoint(0f, 0.1f, -2.5f);
+            var inside = t.TransformPoint(0f, 0.1f, 1.6f); // уже в комнате, ещё перед лестницей
+
+            Assert.IsTrue(Solid(outside + Vector3.up * 1.4f, inside + Vector3.up * 1.4f, out var shot), "выстрел проходит сквозь закрытую дверь");
+            Assert.AreSame(door, shot.collider.GetComponentInParent<FortDoor>());
+            var cc = Walker(outside);
+            Assert.IsFalse(WalkTo(cc, inside), "игрок прошёл сквозь закрытую дверь");
+            Object.DestroyImmediate(cc.gameObject);
+
+            door.Interact();
+            Physics.SyncTransforms();
+            Assert.IsTrue(door.IsOpen, "дверь не открылась");
+            cc = Walker(outside);
+            Assert.IsTrue(WalkTo(cc, inside), $"в открытую дверь не пройти: застрял в {t.InverseTransformPoint(cc.transform.position)}");
+            Assert.IsTrue(WalkTo(cc, outside), "из башни не выйти");
             Object.Destroy(cc.gameObject);
         }
 
