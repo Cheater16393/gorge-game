@@ -76,6 +76,9 @@ namespace Gorge.Player
                     camHolder.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
             }
 
+            // До проверки клавиатуры: удар трясёт камеру, даже если её нет.
+            ApplyHitShake();
+
             var kb = Keyboard.current;
             if (kb == null) return;
             Vector2 move = Vector2.zero;
@@ -91,8 +94,6 @@ namespace Gorge.Player
             dir = Vector3.ClampMagnitude(dir, 1f) * moveSpeed;
             dir.y = -9.81f;
             _cc.Move(dir * Time.deltaTime);
-
-            ApplyHitShake();
         }
 
         // Удар затухает линейно, камера возвращается на базу. Пока время
