@@ -48,6 +48,9 @@ namespace Gorge.Creatures
         float _lungeUntil, _lungeCdEnd;
         Vector3 _lastPos;
         float _idleTime;
+        float _accumMove;
+        Vector3 _sidestep;
+        float _sidestepUntil;
 
         NavMeshAgent _agent = null;
         HealthBehaviour _health = null;
@@ -253,10 +256,12 @@ namespace Gorge.Creatures
             _engaged = CreatureTactics.Engaged(_engaged, goalDist, attackRange, targetD != null, clear);
 
             float now = Time.time;
-            // Сторож застревания: меряем сдвиг позиции, а не скорость агента —
-            // упершийся в стену агент считает себя идущим.
-            float moved = Vector3.Distance(pos, _lastPos);
-            _idleTime = moved < 0.05f ? _idleTime + Time.deltaTime : 0f;
+            // Сторож застревания: копим сдвиг за окно, а не меряем кадр — иначе
+            // на высоком fps идущая тварь «застревает» (шаг кадра меньше порога).
+            // Порог сброса — полметра любого перемещения: живое движение.
+            _accumMove += Vector3.Distance(pos, _lastPos);
+            _idleTime += Time.deltaTime;
+            if (_accumMove > 0.5f) { _accumMove = 0f; _idleTime = 0f; }
             _lastPos = pos;
 
             // Бросок: короткий замер (приседание) и прыжок-ускорение. Только по
@@ -328,14 +333,18 @@ namespace Gorge.Creatures
                     cohesionRadius, cohesionStrength, cohesionCap) * nearFade;
 
                 // Сторож: не двигается и не бьёт — сдвигаем цель вбок, прямая
-                // повторная прокладка упирается в ту же стену.
-                if (CreatureMotion.Stuck(moved, _idleTime, false, stuckTimeout))
+                // повторная прокладка упирается в ту же стену. Сдвиг живёт
+                // полторы секунды, а не один кадр — иначе следующий кадр
+                // возвращает прежнюю цель и стена снова побеждает.
+                if (CreatureMotion.Stuck(_idleTime, false, stuckTimeout))
                 {
                     _idleTime = 0f;
                     var fwd = flat.sqrMagnitude > 0.01f ? flat.normalized : transform.forward;
                     var side = Vector3.Cross(Vector3.up, fwd);
-                    finalDest = pos + side * (Mathf.Repeat(_phase * 7f, 2f) < 1f ? 2.2f : -2.2f);
+                    _sidestep = pos + side * (Mathf.Repeat(_phase * 7f, 2f) < 1f ? 2.2f : -2.2f);
+                    _sidestepUntil = now + 1.5f;
                 }
+                if (now < _sidestepUntil) finalDest = _sidestep;
 
                 float pace = CreatureMotion.PaceMultiplier(now, _phase,
                     paceBurstTime, pacePauseTime, pacePauseFactor);
@@ -390,7 +399,12 @@ namespace Gorge.Creatures
         {
             Gorge.Core.RunStatsTracker.Current.NotifyCreatureDied();
             _director?.NotifyCreatureDied();
-            _agent.isStopped = true;
+            // Труп — часть земли: коллайдеры выключаем (выстрелы не упираются
+            // в мёртвое тело), агент выключаем (не преграда для живых).
+            foreach (var col in GetComponentsInChildren<Collider>())
+                col.enabled = false;
+            if (_agent.isOnNavMesh) _agent.isStopped = true;
+            _agent.enabled = false;
             // Спавненный NetworkObject нельзя Destroy — клиент получит сироту.
             // Despawn убирает объект у всех (визуальный труп — TODO фазы 5).
             var netObj = GetComponent<NetworkObject>();

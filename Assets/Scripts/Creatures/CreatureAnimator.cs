@@ -34,9 +34,11 @@ namespace Gorge.Creatures
 
         // Цели хост знает из Init; клиенту они не нужны для walk/run —
         // только для attack-п proximity, находим лениво по тегам/имени.
+        bool _dead;
+
         void Update()
         {
-            if (animator == null) return;
+            if (animator == null || _dead) return;
 
             Vector3 pos = transform.position;
             float dt = Time.deltaTime;
@@ -117,6 +119,9 @@ namespace Gorge.Creatures
 
         void OnDied()
         {
+            // Флаг — Update перестаёт шевелить параметрами: труп не «атакует»
+            // от близости игрока и не рёвом отзывается на толчки толпы.
+            _dead = true;
             if (animator != null) animator.SetTrigger(Death);
         }
     }

@@ -66,12 +66,13 @@ namespace Gorge.Creatures
             return clearShot && dist > lungeMin && dist <= lungeMax && now >= cooldownEnd;
         }
 
-        // A5. Сторож застревания: тварь жива, цель есть, но позиция не меняется
-        // и ударов нет дольше timeout — пора принудительно перепрокладывать путь.
-        public static bool Stuck(float movedDist, float idleTime, bool engaged, float timeout)
+        // A5. Сторож застревания: тварь не бьёт и не сдвинулась за окно —
+        // пора принудительно перепрокладывать путь. Само окно копит вызывающий:
+        // порог в кадре зависит от fps, порог смещения за секунды — нет.
+        public static bool Stuck(float idleTime, bool engaged, float timeout)
         {
             if (engaged) return false;
-            return movedDist < 0.05f && idleTime >= timeout;
+            return idleTime >= timeout;
         }
     }
 }

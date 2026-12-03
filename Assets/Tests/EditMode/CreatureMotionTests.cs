@@ -86,13 +86,13 @@ namespace Gorge.Tests {
             => Assert.IsFalse(CreatureMotion.ShouldLunge(7f, 2.2f, 6f, true, 10f, 5f));
 
         // --- A5: сторож ---
-        [Test] public void Stuck_ImmobileAndIdle_Detected()
-            => Assert.IsTrue(CreatureMotion.Stuck(0.01f, 3f, false, 2f));
+        // Вызывающий копит смещение за окно и сбрасывает idleTime при живом
+        // движении — функции остаётся сравнить время. Зависимости от fps нет.
+        [Test] public void Stuck_IdleBeyondTimeout_Detected()
+            => Assert.IsTrue(CreatureMotion.Stuck(3f, false, 2f));
         [Test] public void Stuck_Engaged_NeverStuck()
-            => Assert.IsFalse(CreatureMotion.Stuck(0.01f, 30f, true, 2f));
-        [Test] public void Stuck_Moving_NotStuck()
-            => Assert.IsFalse(CreatureMotion.Stuck(1f, 3f, false, 2f));
+            => Assert.IsFalse(CreatureMotion.Stuck(30f, true, 2f));
         [Test] public void Stuck_BrieflyIdle_Tolerated()
-            => Assert.IsFalse(CreatureMotion.Stuck(0.01f, 1f, false, 2f));
+            => Assert.IsFalse(CreatureMotion.Stuck(1f, false, 2f));
     }
 }
