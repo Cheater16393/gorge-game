@@ -172,6 +172,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Shelf_01
+    second: {fileID: 2100000, guid: 25f1b9a65d6d5af498da5a31c2ab793e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Television_01
+    second: {fileID: 2100000, guid: 62243b79c217440428c33cc6f3838290, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: book_encyclopedia_set_01_cover
     second: {fileID: 2100000, guid: f946777e6d2e82443bfa138852779fdc, type: 2}
   - first:
@@ -187,13 +197,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: chinese_armchair
+    second: {fileID: 2100000, guid: 3ff3bc16c72e2a44db9207fe1f8125e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: electric_stove
+    second: {fileID: 2100000, guid: be6cb9fba5bf342469c1042ee5343927, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: electric_stove_glass
+    second: {fileID: 2100000, guid: 150e6e186698c9a44bcbc7e3e5f6005f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: industrial_coffee_table
+    second: {fileID: 2100000, guid: 6bbc34419e2871748a6ce2e5e6b52a03, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: industrial_pipe_lamp
+    second: {fileID: 2100000, guid: 68491b01ca6e3e84198ae19119d2559d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: industrial_pipe_lamp_glass
+    second: {fileID: 2100000, guid: 6d0f29f9e3cd7ba4d98651cbb293461f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: lambert1
     second: {fileID: 2100000, guid: c15d7297f75efad4185ecdaed2fc48d7, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: material
-    second: {fileID: 2100000, guid: 1a325e16e1ac7594c9ec7c473332328a, type: 2}
+    second: {fileID: 2100000, guid: a601b95ed6a48e040a50376c140f79b6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -212,8 +252,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: metal_office_desk
+    second: {fileID: 2100000, guid: 119569852f51c79418df71cc01d2fbc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: metal_stool_03
     second: {fileID: 2100000, guid: 26930f47a60896042a622ee60fa80c12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_tool_chest
+    second: {fileID: 2100000, guid: a38b7955755f370488cd7404afb76bcc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: old_bed_frame
+    second: {fileID: 2100000, guid: b3c8ef5537649994486153165ac995f3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -222,8 +277,53 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: pot_enamel_01
+    second: {fileID: 2100000, guid: 23ccaaa263994a2429966c6bbbc91380, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: propane_tank
+    second: {fileID: 2100000, guid: bceccb06582444946aa5f14243b82194, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: sofa_03
+    second: {fileID: 2100000, guid: 341bf92b86e89544db14e4659d9cfe45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: sofa_03_fringe
+    second: {fileID: 2100000, guid: 3e6c898c8e1ab9a40a260d7e834c3f81, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: utility_box_02
     second: {fileID: 2100000, guid: 3e05e2fd6df77f547b2e61caae36e6a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vintage_binocular
+    second: {fileID: 2100000, guid: 77c82d916d4ae4343bb1df0662373273, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vintage_radio_transceiver
+    second: {fileID: 2100000, guid: bb985a20a17bbfb4aa32659f6a44eb9e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vintage_radio_transceiver_accessories
+    second: {fileID: 2100000, guid: 4b2622c1920ec224cbfb1531ffe42b3f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wall_clock
+    second: {fileID: 2100000, guid: adc44a8a932dc5f41a487bc32c09c036, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wall_clock_glass
+    second: {fileID: 2100000, guid: 1542413495e3e71429f79708a223609b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

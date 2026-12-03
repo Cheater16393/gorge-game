@@ -57,6 +57,18 @@
  "material_2": {
   "diff": "w10src_14_material_2_baseColor.jpg"
  },
+ "metal_jerrycan_green": {
+  "diff": "w10src_16_metal_jerrycan_green_diff.jpg"
+ },
+ "metal_office_desk": {
+  "diff": "w10src_17_metal_office_desk_diff.jpg"
+ },
+ "metal_stool_03": {
+  "diff": "w10src_18_metal_stool_03_diff.jpg"
+ },
+ "metal_tool_chest": {
+  "diff": "w10src_19_metal_tool_chest_diff.jpg"
+ },
  "old_bed_frame": {
   "diff": "w10src_20_old_bed_frame_diff.jpg"
  },
@@ -102,5 +114,8 @@
  },
  "wooden_table_02": {
   "diff": "w10src_32_wooden_table_02_diff.jpg"
+ },
+ "worn_metal_rack": {
+  "diff": "w10src_33_worn_metal_rack_diff.jpg"
  }
 }
