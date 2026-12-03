@@ -29,6 +29,7 @@
 - TreeSpruceScan.fbx — "Spruce Cloud Scan(LowRes)" by johngreenstone, https://sketchfab.com/3d-models/1f65ebda15bd49e09ba2eca111b9b8a1
 - FallenTrunkScan.fbx — "Pine Tree Fallen Trunk Scan 02" by perz_scans, https://sketchfab.com/3d-models/f5ad948275cd4d13ba3ce2040b72ed47
 - RockFieldScan.fbx — "Cliff Rock Boulder Field" by perz_scans, https://sketchfab.com/3d-models/d1f2ce6f71aa4c19adbdc541cc888194
+- FT_AdirondackChair (in FortWest.blend) — "Adirondack Chair2" by djr369, https://sketchfab.com/3d-models/adirondack-chair2-040d98953e4f4b19a559b28928ab5191 (geometry adapted with stylized warm-wood material)
 
 Дата скачивания: 2026-12-25.
 - TreeSpruceReal.fbx — "Low Poly Pine Tree" by epicwolfstudio, https://sketchfab.com/3d-models/99fb6a37547840e3a295689df032ba28 (CC-BY)
