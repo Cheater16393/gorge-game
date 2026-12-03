@@ -54,11 +54,11 @@
 
 ### Task 1: Материалы башни
 
-**Files:** Create `Assets/Settings/Materials/Env/Tower/*.mat`, `Assets/Tests/EditMode/FilmTowerAssetsTests.cs`; Modify `Assets/Models/WatchtowerFilm.fbx.meta` (remap, без света из FBX).
+**Files:** Create `Assets/Settings/Materials/Env/FilmTower/*.mat`, `Assets/Tests/EditMode/FilmTowerAssetsTests.cs`; Modify `Assets/Models/WatchtowerFilm.fbx.meta` (remap, без света из FBX).
 
-**Interfaces:** Produces: у каждого рендерера модели материал из `Assets/Settings/Materials/Env/Tower/`.
+**Interfaces:** Produces: у каждого рендерера модели материал из `Assets/Settings/Materials/Env/FilmTower/`.
 
-- [ ] **Step 1:** тесты `Tower_UsesProjectMaterials` (каждый `sharedMaterial` лежит в папке Tower), `Props_HaveTheirManifestTextures` (`_BaseMap` = diff из `Tex/props/wiring_manifest.json`), `Glass_IsTransparent` (`renderQueue >= 3000`).
+- [ ] **Step 1:** тесты `Tower_UsesProjectMaterials` (каждый `sharedMaterial` лежит в папке FilmTower), `Props_HaveTheirManifestTextures` (`_BaseMap` = diff из `Tex/props/wiring_manifest.json`), `Glass_IsTransparent` (`renderQueue >= 3000`).
 - [ ] **Step 2:** прогнать EditMode. Expected: три новых теста FAIL.
 - [ ] **Step 3:** построитель: материалы URP Lit по палитре из журнала (Concrete #C2B79F, MetalPaintDark #204A50, CheckerPlate #2C3B50, GalvPipe #A9BBC2, MilitaryPaint #697D3C, SheetMetal #668095, Glass #83D4EA a .24, кресло — тёплое дерево), пропсы — текстуры из манифеста; `ModelImporter.AddRemap`; `importLights=false`.
 - [ ] **Step 4:** прогнать EditMode. Expected: PASS.

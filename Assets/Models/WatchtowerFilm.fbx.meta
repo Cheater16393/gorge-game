@@ -3,7 +3,247 @@ guid: 1a213ceb2a51cd7428bf677d36f141de
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 7.62x54mm_Round_1_Material_1
+    second: {fileID: 2100000, guid: 1fb740e8e1c8acc4092e5d2441fdb96f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 7.62x54mm_Round_1_Material_2
+    second: {fileID: 2100000, guid: a48fbb73cdf786143a99cbecd0756a57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 7.62x54mm_Round_1_Material_3
+    second: {fileID: 2100000, guid: a260e9a8ab9b8814b90b0d99e42f47d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Barrel_01
+    second: {fileID: 2100000, guid: 0e1543c53adef054aa733f3ffec8cd9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FT_WarmLight
+    second: {fileID: 2100000, guid: bbbcfe42afef9b140b92ef6eced8361c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_AccentDoor_stylized
+    second: {fileID: 2100000, guid: 46e5e41ca97a69c48b63fd7d8b066a3e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CheckerPlate_stylized
+    second: {fileID: 2100000, guid: 2378ef7d2f8e1d04398d63111765f323, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Concrete_stylized
+    second: {fileID: 2100000, guid: 93309e8c624105c49acea81e80adc4c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_FlagNavy
+    second: {fileID: 2100000, guid: b349f6df6cd615a429cf62382921e530, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_FlagOffWhite
+    second: {fileID: 2100000, guid: f4893d4de64492a4e916c4f42919a746, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_FlagRed
+    second: {fileID: 2100000, guid: a055244cdb5f1c042be0d3d0d90779fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_FlagUSBlue
+    second: {fileID: 2100000, guid: e42d0e4a763696e4b9f4e17f0e8b4b0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_GalvPipe_stylized
+    second: {fileID: 2100000, guid: b0eb3947264cf544da8df170b219f8c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Glass_stylized
+    second: {fileID: 2100000, guid: 3df250a4fe45514468b1a52be6ad03e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_MetalPaintDark_stylized
+    second: {fileID: 2100000, guid: dddee2de79057fe4fb0c5bb0a5fc7060, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_MilitaryPaint_stylized
+    second: {fileID: 2100000, guid: 8c360c8168026e248a9396858cd1bfb2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PowerCable
+    second: {fileID: 2100000, guid: 50eb138f95384114884f2e6b120cd534, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Rope
+    second: {fileID: 2100000, guid: f0a2dba80301e0143818f47feca849ef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SheetMetal_stylized
+    second: {fileID: 2100000, guid: a0867ed7764984e479bc038a6f6fa724, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_W7_BlanketOlive
+    second: {fileID: 2100000, guid: 187e402dd3e6d1049901b3a069804cb2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_WoodWood_stylized
+    second: {fileID: 2100000, guid: dbddbc88dd1c1dc4999d627a19a91bd9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_1
+    second: {fileID: 2100000, guid: affbd3b18810a9f4bb1805af6c3b2e64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: 1a325e16e1ac7594c9ec7c473332328a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: 3712498ede845a447ac718b5e7613418, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: 3905cea4906950c42a65f892180b07a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pillow
+    second: {fileID: 2100000, guid: 2ff621d02549d0e4a8281f2aea7facaf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SG43
+    second: {fileID: 2100000, guid: 21ddbd4a28a115d4cbf027d705d22781, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SGM_1_Material_1
+    second: {fileID: 2100000, guid: fde7f7e4e1730714d9f700d4adb0a582, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SGM_1_Material_2
+    second: {fileID: 2100000, guid: 49c909c44afebb84b8538abffd8dc523, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SGM_1_Material_3
+    second: {fileID: 2100000, guid: 3f3de844071aa5848afc2177318665d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SGM_1_Material_4
+    second: {fileID: 2100000, guid: dd232331f37273c4a876c6fb6bd25f6e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SGM_1_Material_5
+    second: {fileID: 2100000, guid: a90e3184f01a25a498a353ec4e00237c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SGM_1_Material_6
+    second: {fileID: 2100000, guid: bcd99894040f6e04b87479afb5d1d85d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: book_encyclopedia_set_01_cover
+    second: {fileID: 2100000, guid: f946777e6d2e82443bfa138852779fdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: book_encyclopedia_set_01_paper
+    second: {fileID: 2100000, guid: 3d8dbd43cde12684987a079cc241f97a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: caged_hanging_light
+    second: {fileID: 2100000, guid: febcd5a8aa757a644b0cdb1b661fd2a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert1
+    second: {fileID: 2100000, guid: c15d7297f75efad4185ecdaed2fc48d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: material
+    second: {fileID: 2100000, guid: 1a325e16e1ac7594c9ec7c473332328a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: material_1
+    second: {fileID: 2100000, guid: cb01c264a1e7ddb4e9c05ac7842bee82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: material_2
+    second: {fileID: 2100000, guid: 6eba6952b262c064b985f9d652fce112, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_jerrycan_green
+    second: {fileID: 2100000, guid: 00da70e9c4ac90b47b638b1bf3f7bf2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_stool_03
+    second: {fileID: 2100000, guid: 26930f47a60896042a622ee60fa80c12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: painted_wooden_chair_01
+    second: {fileID: 2100000, guid: 2f81be0b4cf94b944a14c33e163df128, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: utility_box_02
+    second: {fileID: 2100000, guid: 3e05e2fd6df77f547b2e61caae36e6a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wooden_crate_01
+    second: {fileID: 2100000, guid: 1fa37a31361ef974ca417c4ac0347639, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wooden_military_crate
+    second: {fileID: 2100000, guid: 19d1f82462e32d8428b42b7d07ff8c53, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wooden_table_02
+    second: {fileID: 2100000, guid: ddbeb9b8e067c8943a843dc8dbfc600a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: worn_metal_rack
+    second: {fileID: 2100000, guid: 6d635d3502b91574f9cbcbfa389b8e9f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -41,8 +281,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
