@@ -16,6 +16,12 @@ namespace Gorge.Player
         [SerializeField] float lookSensitivity = 0.1f;
         [SerializeField] Transform camHolder = null;
 
+        [Header("Удар твари: камера (наклон и сдвиг сами возвращаются)")]
+        [SerializeField] float hitPunchPitch = 7f;   // градусы вверх
+        [SerializeField] float hitPunchRoll = 6f;    // градусы набок
+        [SerializeField] float hitShift = 0.14f;     // метры тряски
+        [SerializeField] float hitTime = 0.4f;       // секунды
+
         CharacterController _cc = null;
         NetworkObject _netObj = null;
         float _pitch;
@@ -23,6 +29,9 @@ namespace Gorge.Player
         // Отброс при ударе твари: рывок взгляда + короткая тряска камеры.
         // Контроль не отнимается — только ощущение навала.
         float _shakeT;
+        float _rollSide;
+        bool _shaking;
+        Vector3 _shakeOffset;
         Vector3 _camBase;
 
         bool InputAllowed => _netObj == null || !_netObj.IsSpawned || _netObj.IsOwner;
@@ -40,10 +49,14 @@ namespace Gorge.Player
         void OnDamaged(float amount)
         {
             if (!InputAllowed) return;
-            // Рывок взгляда вверх и вбок — случайно, как от удара в массу.
+            // Сбитый взгляд (вниз и вбок) остаётся — его поправляет игрок.
+            // Сильный наклон и тряска ниже временные: прицел не уплывает,
+            // даже когда бьют толпой.
             _pitch = Mathf.Clamp(_pitch + Random.Range(2f, 4.5f), -80f, 80f);
             transform.Rotate(0f, Random.Range(-3.5f, 3.5f), 0f);
-            _shakeT = 0.25f;
+            _rollSide = Random.value < 0.5f ? -1f : 1f;
+            _shakeT = hitTime;
+            _shaking = true;
         }
 
         void Update()
@@ -79,18 +92,24 @@ namespace Gorge.Player
             dir.y = -9.81f;
             _cc.Move(dir * Time.deltaTime);
 
-            // Тряска затухает экспоненциально, камера возвращается на базу.
-            if (camHolder != null)
-            {
-                if (_shakeT > 0f)
-                {
-                    _shakeT -= Time.deltaTime;
-                    float amp = 0.06f * Mathf.Max(_shakeT, 0f) / 0.25f;
-                    camHolder.localPosition = _camBase + Random.insideUnitSphere * amp;
-                }
-                else if (camHolder.localPosition != _camBase)
-                    camHolder.localPosition = _camBase;
-            }
+            ApplyHitShake();
+        }
+
+        // Удар затухает линейно, камера возвращается на базу. Пока время
+        // стоит (пауза, экран гибели), кадр удара замирает, а не дрожит.
+        void ApplyHitShake()
+        {
+            if (camHolder == null || !_shaking) return;
+            float dt = Time.deltaTime;
+            _shakeT = Mathf.Max(_shakeT - dt, 0f);
+            float k = hitTime > 0f ? _shakeT / hitTime : 0f;
+            if (dt > 0f) _shakeOffset = Random.insideUnitSphere * (hitShift * k);
+            camHolder.localPosition = _camBase + _shakeOffset;
+            camHolder.localRotation = Quaternion.Euler(
+                _pitch - hitPunchPitch * k, 0f, _rollSide * hitPunchRoll * k);
+            if (_shakeT > 0f) return;
+            camHolder.localPosition = _camBase;
+            _shaking = false;
         }
     }
 }
