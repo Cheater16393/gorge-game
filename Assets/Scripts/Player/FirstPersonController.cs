@@ -20,6 +20,10 @@ namespace Gorge.Player
         NetworkObject _netObj = null;
         float _pitch;
         bool _locked;
+        // Отброс при ударе твари: рывок взгляда + короткая тряска камеры.
+        // Контроль не отнимается — только ощущение навала.
+        float _shakeT;
+        Vector3 _camBase;
 
         bool InputAllowed => _netObj == null || !_netObj.IsSpawned || _netObj.IsOwner;
 
@@ -27,6 +31,19 @@ namespace Gorge.Player
         {
             _cc = GetComponent<CharacterController>();
             _netObj = GetComponentInParent<NetworkObject>();
+            if (camHolder != null) _camBase = camHolder.localPosition;
+            // Самоподключение к здоровью — префаб трогать не нужно.
+            var hb = GetComponentInParent<Gorge.Combat.HealthBehaviour>();
+            if (hb != null) hb.Damaged += OnDamaged;
+        }
+
+        void OnDamaged(float amount)
+        {
+            if (!InputAllowed) return;
+            // Рывок взгляда вверх и вбок — случайно, как от удара в массу.
+            _pitch = Mathf.Clamp(_pitch + Random.Range(2f, 4.5f), -80f, 80f);
+            transform.Rotate(0f, Random.Range(-3.5f, 3.5f), 0f);
+            _shakeT = 0.25f;
         }
 
         void Update()
@@ -61,6 +78,19 @@ namespace Gorge.Player
             dir = Vector3.ClampMagnitude(dir, 1f) * moveSpeed;
             dir.y = -9.81f;
             _cc.Move(dir * Time.deltaTime);
+
+            // Тряска затухает экспоненциально, камера возвращается на базу.
+            if (camHolder != null)
+            {
+                if (_shakeT > 0f)
+                {
+                    _shakeT -= Time.deltaTime;
+                    float amp = 0.06f * Mathf.Max(_shakeT, 0f) / 0.25f;
+                    camHolder.localPosition = _camBase + Random.insideUnitSphere * amp;
+                }
+                else if (camHolder.localPosition != _camBase)
+                    camHolder.localPosition = _camBase;
+            }
         }
     }
 }

@@ -12,8 +12,42 @@ namespace Gorge.Creatures
     public class Creature : MonoBehaviour
     {
         [SerializeField] float attackRange = 2f;
+        // Урон по структурам (стены/дверь/сердце). По игроку — отдельное поле:
+        // Claude ослабил ради баланса двери, игрок не должен был пострадать.
         [SerializeField] float attackDamage = 10f;
+        [SerializeField] float attackDamagePlayer = 12f;
         [SerializeField] float attackInterval = 1f;
+
+        [Header("Подвижка по фильму: рывки, зигзаг, рой, бросок")]
+        [SerializeField] float paceBurstTime = 1.6f;
+        [SerializeField] float pacePauseTime = 0.5f;
+        [SerializeField] float pacePauseFactor = 0.15f;
+        [SerializeField] float zigzagAmplitude = 1.4f;
+        [SerializeField] float zigzagFrequency = 0.45f;
+        [SerializeField] float zigzagFadeStart = 18f;
+        [SerializeField] float zigzagFadeEnd = 4f;
+        [SerializeField] float cohesionRadius = 12f;
+        [SerializeField] float cohesionStrength = 0.35f;
+        [SerializeField] float cohesionCap = 1.5f;
+        [SerializeField] float lungeMin = 2.5f;
+        [SerializeField] float lungeMax = 6f;
+        [SerializeField] float lungeCooldown = 3f;
+        [SerializeField] float lungeSpeedMult = 3f;
+        [SerializeField] float lungeWindup = 0.2f;
+        [SerializeField] float lungeLeapTime = 0.45f;
+        [SerializeField] float stuckTimeout = 2.5f;
+
+        // Реестр живых тварей для роя. Симуляция только на хосте — статики хватает.
+        static readonly System.Collections.Generic.List<Creature> _swarm = new();
+
+        float _phase;
+        float _baseSpeed;
+        readonly Vector3[] _neighborBuf = new Vector3[32];
+        enum LungePhase { None, Windup, Leap }
+        LungePhase _lunge;
+        float _lungeUntil, _lungeCdEnd;
+        Vector3 _lastPos;
+        float _idleTime;
 
         NavMeshAgent _agent = null;
         HealthBehaviour _health = null;
@@ -53,6 +87,25 @@ namespace Gorge.Creatures
             _agent = GetComponent<NavMeshAgent>();
             _health = GetComponent<HealthBehaviour>();
             _health.Died += OnDied;
+            _phase = UnityEngine.Random.value * 20f;
+            _baseSpeed = _agent.speed > 0.01f ? _agent.speed : 3.5f;
+            _lastPos = transform.position;
+        }
+
+        void OnEnable() => _swarm.Add(this);
+        void OnDisable() => _swarm.Remove(this);
+
+        // Позиции живых соседей для роя — в переиспользуемый буфер, без аллокаций.
+        int GatherNeighbors()
+        {
+            int n = 0;
+            for (int i = 0; i < _swarm.Count && n < _neighborBuf.Length; i++)
+            {
+                var c = _swarm[i];
+                if (c == null || c == this || c._health.Dead) continue;
+                _neighborBuf[n++] = c.transform.position;
+            }
+            return n;
         }
 
         void Update()
@@ -80,7 +133,7 @@ namespace Gorge.Creatures
                 if (Time.time >= _nextAttack)
                 {
                     _nextAttack = Time.time + attackInterval;
-                    targetD.Damage(attackDamage);
+                    targetD.Damage(targetD == _playerD ? attackDamagePlayer : attackDamage);
                 }
             }
             else
@@ -199,8 +252,27 @@ namespace Gorge.Creatures
             bool clear = targetD != _playerD || ClearShot(_playerT);
             _engaged = CreatureTactics.Engaged(_engaged, goalDist, attackRange, targetD != null, clear);
 
+            float now = Time.time;
+            // Сторож застревания: меряем сдвиг позиции, а не скорость агента —
+            // упершийся в стену агент считает себя идущим.
+            float moved = Vector3.Distance(pos, _lastPos);
+            _idleTime = moved < 0.05f ? _idleTime + Time.deltaTime : 0f;
+            _lastPos = pos;
+
+            // Бросок: короткий замер (приседание) и прыжок-ускорение. Только по
+            // игроку и только при чистой прямой — как удар. В фильме тварь не
+            // машет лапами стоя, а наваливается всем телом.
+            if (_lunge == LungePhase.None && !_engaged && targetD == _playerD
+                && CreatureMotion.ShouldLunge(goalDist, lungeMin, lungeMax, clear, now, _lungeCdEnd))
+            {
+                _lunge = LungePhase.Windup;
+                _lungeUntil = now + lungeWindup;
+                _lungeCdEnd = now + lungeCooldown;
+            }
+
             if (_engaged && targetD != null)
             {
+                _lunge = LungePhase.None;
                 _agent.isStopped = true;
                 if (Time.time >= _nextAttack)
                 {
@@ -210,14 +282,65 @@ namespace Gorge.Creatures
                     else
                     {
                         _nextAttack = Time.time + attackInterval;
-                        targetD.Damage(attackDamage * mult);
+                        targetD.Damage((targetD == _playerD ? attackDamagePlayer : attackDamage) * mult);
                     }
+                }
+            }
+            else if (_lunge == LungePhase.Windup)
+            {
+                // Замер перед прыжком — визуально приседание. Стоим, но недолго.
+                _agent.isStopped = true;
+                if (now >= _lungeUntil)
+                {
+                    _lunge = LungePhase.Leap;
+                    _lungeUntil = now + lungeLeapTime;
+                }
+            }
+            else if (_lunge == LungePhase.Leap)
+            {
+                _agent.isStopped = false;
+                _agent.speed = _baseSpeed * lungeSpeedMult;
+                _agent.SetDestination(dest);
+                if (now >= _lungeUntil)
+                {
+                    _lunge = LungePhase.None;
+                    _agent.speed = _baseSpeed;
                 }
             }
             else
             {
+                // Обычное движение: темп рывками, зигзаг к цели, стягивание в рой.
+                // В упоре (затухание) тварь не виляет и не тянется к соседям — бьёт.
                 _agent.isStopped = false;
-                _agent.SetDestination(dest);
+                Vector3 finalDest = dest;
+                Vector3 flat = dest - pos;
+                flat.y = 0f;
+                if (flat.sqrMagnitude > 0.01f)
+                {
+                    var perp = Vector3.Cross(Vector3.up, flat.normalized);
+                    float lat = CreatureMotion.LateralOffset(now, _phase,
+                        zigzagFrequency, zigzagAmplitude, goalDist, zigzagFadeStart, zigzagFadeEnd);
+                    finalDest += perp * lat;
+                }
+                float nearFade = Mathf.InverseLerp(zigzagFadeEnd, zigzagFadeStart, goalDist);
+                int nn = GatherNeighbors();
+                finalDest += CreatureMotion.CohesionOffset(pos, _neighborBuf, nn,
+                    cohesionRadius, cohesionStrength, cohesionCap) * nearFade;
+
+                // Сторож: не двигается и не бьёт — сдвигаем цель вбок, прямая
+                // повторная прокладка упирается в ту же стену.
+                if (CreatureMotion.Stuck(moved, _idleTime, false, stuckTimeout))
+                {
+                    _idleTime = 0f;
+                    var fwd = flat.sqrMagnitude > 0.01f ? flat.normalized : transform.forward;
+                    var side = Vector3.Cross(Vector3.up, fwd);
+                    finalDest = pos + side * (Mathf.Repeat(_phase * 7f, 2f) < 1f ? 2.2f : -2.2f);
+                }
+
+                float pace = CreatureMotion.PaceMultiplier(now, _phase,
+                    paceBurstTime, pacePauseTime, pacePauseFactor);
+                _agent.speed = _baseSpeed * pace;
+                _agent.SetDestination(finalDest);
             }
         }
 
