@@ -1,167 +1,106 @@
 {
  "Barrel_01": {
-  "diff": "Barrel_01_explosive_diff.jpg",
-  "nor": "Barrel_01_explosive_nor_gl.png"
- },
- "MAT_CheckerPlate": {
-  "nor": "metal_plate_nor_gl.png"
- },
- "MAT_GalvPipe": {
-  "nor": "blue_metal_plate_nor_gl.png"
- },
- "MAT_MetalPaintDark": {
-  "nor": "blue_metal_plate_nor_gl.png"
- },
- "MAT_MilitaryPaint": {
-  "nor": "green_metal_rust_nor_gl.png"
- },
- "MAT_SheetMetal": {
-  "nor": "blue_metal_plate_nor_gl.png"
+  "diff": "w10src_00_Barrel_01_explosive_diff.jpg"
  },
  "Mat_1": {
-  "diff": "Mat_1_baseColor.jpg"
+  "diff": "w10src_01_Mat_1_baseColor.jpg"
  },
  "SG43": {
-  "diff": "SG43_baseColor.jpg",
-  "nor": "SG43_normal.png"
+  "diff": "w10src_02_SG43_baseColor.jpg"
  },
  "Shelf_01": {
-  "diff": "Shelf_01_diff.jpg",
-  "nor": "Shelf_01_nor_gl.png"
+  "diff": "w10src_03_Shelf_01_diff.jpg"
  },
  "Television_01": {
-  "diff": "Television_01_diff.jpg",
-  "nor": "Television_01_nor_gl.png"
+  "diff": "w10src_04_Television_01_diff.jpg"
  },
  "book_encyclopedia_set_01_cover": {
-  "diff": "book_encyclopedia_set_01_cover_diff.jpg",
-  "nor": "book_encyclopedia_set_01_cover_nor_gl.png"
+  "diff": "w10src_05_book_encyclopedia_set_01_cover_diff.jpg"
  },
  "book_encyclopedia_set_01_paper": {
-  "diff": "book_encyclopedia_set_01_paper_diff.jpg",
-  "nor": "book_encyclopedia_set_01_paper_nor_gl.png"
+  "diff": "w10src_06_book_encyclopedia_set_01_paper_diff.jpg"
  },
  "caged_hanging_light": {
-  "diff": "caged_hanging_light_diff.jpg",
-  "nor": "caged_hanging_light_nor_gl.png",
+  "diff": "w10src_07_caged_hanging_light_diff.jpg",
   "emissive": "caged_hanging_light_emissive.png"
  },
  "chinese_armchair": {
-  "diff": "chinese_armchair_diff.jpg",
-  "nor": "chinese_armchair_nor_gl.png"
+  "diff": "w10src_08_chinese_armchair_diff.jpg"
  },
  "electric_stove": {
-  "diff": "electric_stove_diff.jpg",
-  "nor": "electric_stove_nor_gl.png"
+  "diff": "w10src_09_electric_stove_diff.jpg"
  },
  "electric_stove_glass": {
-  "diff": "electric_stove_diff.jpg",
-  "nor": "electric_stove_nor_gl.png",
+  "diff": "w10src_09_electric_stove_diff.jpg",
   "opacity": "electric_stove_opacity.png"
  },
  "industrial_coffee_table": {
-  "diff": "industrial_coffee_table_diff.jpg",
-  "nor": "industrial_coffee_table_nor_gl.png"
+  "diff": "w10src_10_industrial_coffee_table_diff.jpg"
  },
  "industrial_pipe_lamp": {
-  "diff": "industrial_pipe_lamp_diff.jpg",
-  "nor": "industrial_pipe_lamp_nor_gl.png",
+  "diff": "w10src_11_industrial_pipe_lamp_diff.jpg",
   "emissive": "industrial_pipe_lamp_emission.png"
  },
  "industrial_pipe_lamp_glass": {
-  "diff": "industrial_pipe_lamp_diff.jpg",
-  "nor": "industrial_pipe_lamp_nor_gl.png",
+  "diff": "w10src_11_industrial_pipe_lamp_diff.jpg",
   "emissive": "industrial_pipe_lamp_emission.png"
  },
  "lambert1": {
-  "diff": "lambert1_baseColor.jpg",
-  "nor": "lambert1_normal.png"
+  "diff": "w10src_12_lambert1_baseColor.jpg"
  },
  "material": {
-  "diff": "material_baseColor.jpg",
-  "nor": "material_normal.png"
+  "diff": "w10src_15_material_baseColor.jpg"
  },
  "material_1": {
-  "diff": "material_1_baseColor.jpg",
-  "nor": "material_1_normal.png"
+  "diff": "w10src_13_material_1_baseColor.jpg"
  },
  "material_2": {
-  "diff": "material_2_baseColor.jpg",
-  "nor": "material_2_normal.png"
- },
- "metal_jerrycan_green": {
-  "nor": "metal_jerrycan_green_nor_gl.png"
- },
- "metal_office_desk": {
-  "nor": "metal_office_desk_nor_gl.png"
- },
- "metal_stool_03": {
-  "nor": "metal_stool_03_nor_gl.png"
- },
- "metal_tool_chest": {
-  "nor": "metal_tool_chest_nor_gl.png"
+  "diff": "w10src_14_material_2_baseColor.jpg"
  },
  "old_bed_frame": {
-  "diff": "old_bed_frame_diff.jpg",
-  "nor": "old_bed_frame_nor_gl.png"
+  "diff": "w10src_20_old_bed_frame_diff.jpg"
  },
  "painted_wooden_chair_01": {
-  "diff": "painted_wooden_chair_01_diff.jpg",
-  "nor": "painted_wooden_chair_01_nor_gl.png"
+  "diff": "w10src_21_painted_wooden_chair_01_diff.jpg"
  },
  "pot_enamel_01": {
-  "diff": "pot_enamel_01_diff.jpg",
-  "nor": "pot_enamel_01_nor_gl.png"
+  "diff": "w10src_22_pot_enamel_01_diff.jpg"
  },
  "propane_tank": {
-  "diff": "propane_tank_diff.jpg",
-  "nor": "propane_tank_nor_gl.png"
+  "diff": "w10src_23_propane_tank_diff.jpg"
  },
  "sofa_03": {
-  "diff": "sofa_03_diff.jpg",
-  "nor": "sofa_03_nor_gl.png"
+  "diff": "w10src_24_sofa_03_diff.jpg"
  },
  "sofa_03_fringe": {
-  "diff": "sofa_03_diff.jpg",
-  "nor": "sofa_03_nor_gl.png",
+  "diff": "w10src_24_sofa_03_diff.jpg",
   "opacity": "sofa_03_opacity.png"
  },
  "utility_box_02": {
-  "diff": "utility_box_02_diff.jpg",
-  "nor": "utility_box_02_nor_gl.png"
+  "diff": "w10src_25_utility_box_02_diff.jpg"
  },
  "vintage_binocular": {
-  "diff": "vintage_binocular_diff.jpg",
-  "nor": "vintage_binocular_nor_gl.png"
+  "diff": "w10src_26_vintage_binocular_diff.jpg"
  },
  "vintage_radio_transceiver": {
-  "diff": "vintage_radio_transceiver_diff.jpg",
-  "nor": "vintage_radio_transceiver_nor_gl.png"
+  "diff": "w10src_28_vintage_radio_transceiver_diff.jpg"
  },
  "vintage_radio_transceiver_accessories": {
-  "diff": "vintage_radio_transceiver_accessories_diff.jpg",
-  "nor": "vintage_radio_transceiver_accessories_nor_gl.png"
+  "diff": "w10src_27_vintage_radio_transceiver_accessories_diff.jpg"
  },
  "wall_clock": {
-  "diff": "wall_clock_diff.jpg",
-  "nor": "wall_clock_nor_gl.png"
+  "diff": "w10src_29_wall_clock_diff.jpg"
  },
  "wall_clock_glass": {
   "opacity": "wall_clock_glass_alpha.png"
  },
  "wooden_crate_01": {
-  "diff": "wooden_crate_01_diff.jpg",
-  "nor": "wooden_crate_01_nor_gl.png"
+  "diff": "w10src_30_wooden_crate_01_diff.jpg"
  },
  "wooden_military_crate": {
-  "diff": "wooden_military_crate_diff.jpg",
-  "nor": "wooden_military_crate_nor_gl.png"
+  "diff": "w10src_31_wooden_military_crate_diff.jpg"
  },
  "wooden_table_02": {
-  "diff": "wooden_table_02_diff.jpg",
-  "nor": "wooden_table_02_nor_gl.png"
- },
- "worn_metal_rack": {
-  "nor": "worn_metal_rack_nor_gl.png"
+  "diff": "w10src_32_wooden_table_02_diff.jpg"
  }
 }
