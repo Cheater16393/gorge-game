@@ -11,17 +11,17 @@ using Gorge.Core;
 
 namespace Gorge.Net
 {
-    // Точка входа сети. Три пути (UI зовёт публичные методы):
-    //   Solo()       — StartHost без Relay, сессия из одного;
-    //   HostRelay()  — аллокация + join code, вернуть код для UI;
-    //   JoinRelay()  — по коду друга, StartClient.
-    // Дисконнект клиента = провал забега (одна жизнь — сессия
-    // не переживает потерю).
+    // Network entry point. Three paths (the UI calls the public methods):
+    //   Solo()       — StartHost without Relay, a one-man session;
+    //   HostRelay()  — allocation + join code, returns the code for the UI;
+    //   JoinRelay()  — by a friend's code, StartClient.
+    // A client disconnect = a failed run (one life — the session
+    // does not survive the loss).
     public class NetworkBootstrap : MonoBehaviour
     {
         [SerializeField] GameLoopRunner runner = null;
 
-        // Туман/меню могут реагировать на тип сессии: false = соло, true = кооп.
+        // Fog/menu may react to session type: false = solo, true = co-op.
         public static bool IsCoopSession { get; private set; }
         public static event System.Action<bool> SessionTypeKnown;
 
@@ -61,7 +61,7 @@ namespace Gorge.Net
             SessionTypeKnown?.Invoke(true);
         }
 
-        // Анонимный sign-in нужен для Relay API.
+        // Anonymous sign-in is needed for the Relay API.
         static async Task InitServices()
         {
             if (UnityServices.State != ServicesInitializationState.Initialized)
@@ -73,7 +73,7 @@ namespace Gorge.Net
         static UnityTransport Transport() =>
             NetworkManager.Singleton.GetComponent<UnityTransport>();
 
-        // Потеря напарника = конец забега (одна жизнь на сессию).
+        // Losing the partner ends the run (one life per session).
         void HookDisconnect()
         {
             NetworkManager.Singleton.OnClientDisconnectCallback += _ =>

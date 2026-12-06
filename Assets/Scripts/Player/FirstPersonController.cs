@@ -5,10 +5,10 @@ using Gorge.Core;
 
 namespace Gorge.Player
 {
-    // Минимальный FPS-контроллер на Input System (без .inputactions —
-    // Claude заменит опрос устройств на свой ассет при желании).
-    // Сеть: ввод только у владельца рига (IsOwner); без NetworkObject
-    // работает как раньше (соло/оффлайн).
+    // Minimal FPS controller on the Input System (no .inputactions —
+    // Claude may replace device polling with his own asset if he wants).
+    // Net: input only on the rig owner (IsOwner); without a NetworkObject
+    // works as before (solo/offline).
     [RequireComponent(typeof(CharacterController))]
     public class FirstPersonController : MonoBehaviour
     {
@@ -16,18 +16,18 @@ namespace Gorge.Player
         [SerializeField] float lookSensitivity = 0.1f;
         [SerializeField] Transform camHolder = null;
 
-        [Header("Удар твари: камера (наклон и сдвиг сами возвращаются)")]
-        [SerializeField] float hitPunchPitch = 7f;   // градусы вверх
-        [SerializeField] float hitPunchRoll = 6f;    // градусы набок
-        [SerializeField] float hitShift = 0.14f;     // метры тряски
-        [SerializeField] float hitTime = 0.4f;       // секунды
+        [Header("Creature hit: camera (pitch and shift return on their own)")]
+        [SerializeField] float hitPunchPitch = 7f;   // degrees up
+        [SerializeField] float hitPunchRoll = 6f;    // degrees sideways
+        [SerializeField] float hitShift = 0.14f;     // metres of shake
+        [SerializeField] float hitTime = 0.4f;       // seconds
 
         CharacterController _cc = null;
         NetworkObject _netObj = null;
         float _pitch;
         bool _locked;
-        // Отброс при ударе твари: рывок взгляда + короткая тряска камеры.
-        // Контроль не отнимается — только ощущение навала.
+        // Knockback on creature hit: view punch + a short camera shake.
+        // Control is not taken away — only the feeling of being slammed.
         float _shakeT;
         float _rollSide;
         bool _shaking;
@@ -41,7 +41,7 @@ namespace Gorge.Player
             _cc = GetComponent<CharacterController>();
             _netObj = GetComponentInParent<NetworkObject>();
             if (camHolder != null) _camBase = camHolder.localPosition;
-            // Самоподключение к здоровью — префаб трогать не нужно.
+            // Self-hooking to health — no need to touch the prefab.
             var hb = GetComponentInParent<Gorge.Combat.HealthBehaviour>();
             if (hb != null) hb.Damaged += OnDamaged;
         }
@@ -49,9 +49,9 @@ namespace Gorge.Player
         void OnDamaged(float amount)
         {
             if (!InputAllowed) return;
-            // Сбитый взгляд (вниз и вбок) остаётся — его поправляет игрок.
-            // Сильный наклон и тряска ниже временные: прицел не уплывает,
-            // даже когда бьют толпой.
+            // The knocked view (down and sideways) stays — the player corrects it.
+            // The strong tilt and shake below are temporary: the aim does not drift,
+            // even when hit by a crowd.
             _pitch = Mathf.Clamp(_pitch + Random.Range(2f, 4.5f), -80f, 80f);
             transform.Rotate(0f, Random.Range(-3.5f, 3.5f), 0f);
             _rollSide = Random.value < 0.5f ? -1f : 1f;
@@ -62,8 +62,8 @@ namespace Gorge.Player
         void Update()
         {
             if (!InputAllowed) return;
-            // Открыт оверлей: не крутимся и не идём, но тяжесть действует —
-            // мир не стоит.
+            // Overlay open: no turning or walking, but gravity still applies —
+            // the world does not freeze.
             bool blocked = UiGate.InputBlocked;
             if (!_locked && !blocked) { Cursor.lockState = CursorLockMode.Locked; _locked = true; }
             var mouse = Mouse.current;
@@ -76,7 +76,7 @@ namespace Gorge.Player
                     camHolder.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
             }
 
-            // До проверки клавиатуры: удар трясёт камеру, даже если её нет.
+            // Before the keyboard check: a hit shakes the camera even without one.
             ApplyHitShake();
 
             var kb = Keyboard.current;
@@ -96,8 +96,8 @@ namespace Gorge.Player
             _cc.Move(dir * Time.deltaTime);
         }
 
-        // Удар затухает линейно, камера возвращается на базу. Пока время
-        // стоит (пауза, экран гибели), кадр удара замирает, а не дрожит.
+        // The hit decays linearly, the camera returns to base. While time
+        // stands still (pause, death screen), the hit frame freezes instead of jittering.
         void ApplyHitShake()
         {
             if (camHolder == null || !_shaking) return;

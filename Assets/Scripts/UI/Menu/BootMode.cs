@@ -1,7 +1,7 @@
 namespace Gorge.UI.Menu
 {
-    // Как стартовать сеть при загрузке игровой сцены. Выставляет меню,
-    // читает автостартер в Slice. Static — переживает смену сцен нарочно.
+    // How to start the network when the game scene loads. Set by the menu,
+    // read by the auto-starter in Slice. Static — survives scene change on purpose.
     public static class BootMode
     {
         public enum Mode { None, Solo, Host, Join }

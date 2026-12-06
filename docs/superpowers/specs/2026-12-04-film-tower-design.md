@@ -1,84 +1,82 @@
-# «Крепость», этап 4: башня из фильма вместо крепости
+# "Fortress", stage 4: the film tower instead of the fortress
 
-Дата: 2026-12-04. Статус: **одобрен пользователем (2026-12-04, «Да, ставим»)**.
-Заменяет черновую Западную башню из `2026-11-29-west-tower-design.md`
-(префаб остаётся в истории git).
+Date: 2026-12-04. Status: **approved by the user (2026-12-04, "yes, we install it")**.
+Replaces the draft West tower from `2026-11-29-west-tower-design.md`
+(the prefab remains in git history).
 
-Пометки: **[П]** решил или одобрил пользователь; **[М]** моё решение, можно
-поправить.
+Tags: **[U]** decided or approved by the user; **[M]** my decision, open to correction.
 
-## Зачем
+## Why
 
-**[П]** Девин сделал модель башни по фильму (`Assets/Models/WatchtowerFilm.fbx`);
-она встаёт **вместо** крепости `FortWest`.
+**[U]** Devin made the tower model after the film (`Assets/Models/WatchtowerFilm.fbx`);
+it stands **instead of** the `FortWest` fortress.
 
-## Одобренные решения [П]
+## Approved decisions [U]
 
-1. Модель только для вида. Всё, обо что опираются игрок и твари (стены, полы,
-   подъём), — свои невидимые коллайдеры.
-2. Лестница остаётся винтовой. Прежнее требование «прямая» было из-за комнат,
-   а здесь комнаты в круглой кабине, лестница в стволе.
-3. Сердце крепости на первом этаже. Дверь смотрит в сторону леса.
-4. Башни одинаковые на обеих сторонах.
-5. Бойниц пока нет: сначала прогон пользователя. С галереи не видно землю
-   примерно в 4 м вокруг ствола.
+1. The model is visuals only. Everything the player and creatures lean on (walls,
+   floors, the climb) — our own invisible colliders.
+2. The staircase stays spiral. The former "straight" requirement came from the
+   rooms, and here the rooms are in the round cabin, the staircase in the trunk.
+3. The fortress heart is on the first floor. The door faces the forest.
+4. The towers are identical on both sides.
+5. No firing slits for now: the user's playtest comes first. From the gallery
+   the ground within about 4 m of the trunk is not visible.
 
-## Подходы
+## Approaches
 
-| Вариант | Что даёт и чего стоит | Итог |
+| Option | What it gives and what it costs | Verdict |
 |---|---|---|
-| Свои простые коллайдеры, модель — вид | точная проходимость, твари поднимаются; невидимая граница может расходиться с видом на сантиметры | **выбран** |
-| Коллайдеры из мешей модели | меньше расстановки; по замерам агент r=0.5 по ступеням не идёт, физика тяжелее | отклонён |
+| Own simple colliders, model is visuals | exact walkability, creatures climb; the invisible boundary may diverge from the visuals by centimetres | **chosen** |
+| Colliders from the model meshes | less placement; measurements show an r=0.5 agent does not climb the steps, physics heavier | rejected |
 
-## Замеры модели (2026-12-04, координаты Unity, +z — к ущелью)
+## Model measurements (2026-12-04, Unity coordinates, +z toward the gorge)
 
-| Что | Значение |
+| What | Value |
 |---|---|
-| Габарит | 18.4 × 31.9 м, 701 тыс. треугольников, 269 рендереров, 48 материалов |
-| Ствол | 12-гранник, снаружи r 4.9–5.2 (на y=4), внутри около 4.25 |
-| Вход | со стороны −z, дверь `WT_EntDoor` x ±0.7, y до 2.28, z около −5.1 |
-| Винтовая лестница | ось x 0, z −1.1; радиус ступеней 1.62; 4.6 м за виток |
-| Пол кабины и галереи | 18.2 |
-| Кабина | круг r 5.9; двери `WT_DoorL/R` сзади, `WT_DoorFL/FR` спереди слева |
-| Галерея | круг r 8.8 |
+| Size | 18.4 x 31.9 m, 701k triangles, 269 renderers, 48 materials |
+| Trunk | 12-gon, outside r 4.9-5.2 (at y=4), inside about 4.25 |
+| Entrance | on the -z side, door `WT_EntDoor` x +/-0.7, y up to 2.28, z about -5.1 |
+| Spiral staircase | axis x 0, z -1.1; step radius 1.62; 4.6 m per turn |
+| Cabin and gallery floor | 18.2 |
+| Cabin | circle r 5.9; doors `WT_DoorL/R` at the back, `WT_DoorFL/FR` front-left |
+| Gallery | circle r 8.8 |
 
-## Не-цели
-Бойницы; лазание тварей по скалам и стенам; помощь напарника (прицел, передача
-патронов); действия с мебелью; переэкспорт модели; оптимизация модели, пока
-FPS это не требует.
+## Non-goals
+Firing slits; creatures climbing cliffs and walls; partner assistance (aiming,
+ammo handoff); furniture interactions; model re-export; model optimization
+until FPS demands it.
 
-## Анти-цели
-- Тварь, застрявшая на лестнице, в дверях или за мебелью и ничего не атакующая.
-- Урон сквозь стену, пол или закрытую дверь.
-- Игрок застревает, проваливается, падает с лестницы или галереи, оказывается
-  заперт.
-- Мина, поставленная внутри крепости или на галерее.
+## Anti-goals
+- A creature stuck on the staircase, in the doors or behind furniture, attacking nothing.
+- Damage through a wall, floor or closed door.
+- The player gets stuck, falls through, falls off the staircase or gallery, ends up trapped.
+- A mine placed inside the fortress or on the gallery.
 
-## Ограничения
-- Unity 6000.3.10f1. Навмеш: агент радиуса 0.5 и высоты 2.
-- `Post` и `PostB` не пересоздаются (их `GlobalObjectIdHash` не меняется).
-- Состояние двери решает хост (как сейчас, `FortDoor`).
-- Правила крепости не меняются: прочность, дверь по E, выламывание,
-  восстановление утром, двойной урон по сердцу, роли тварей.
+## Constraints
+- Unity 6000.3.10f1. Navmesh: agent radius 0.5, height 2.
+- `Post` and `PostB` are not recreated (their `GlobalObjectIdHash` must not change).
+- Door state is decided by the host (as now, `FortDoor`).
+- Fortress rules unchanged: integrity, door on E, breaking in,
+  morning repair, double damage to the heart, creature roles.
 
-## Готово, когда
-- Игрок настоящим `CharacterController` проходит от спавна до галереи и
-  обратно; у перил не проваливается.
-- Тварь проходит тот же путь по навмешу: дверь, лестница, кабина, галерея.
-- Дверь открывается, выламывается, восстанавливается.
-- Урона сквозь стены и закрытую дверь нет.
-- С галереи видны все точки появления тварей своей стороны; с галереи B —
-  стороны A.
-- EditMode и PlayMode проходят, ошибок в консоли нет.
-- FPS измерен и записан.
-- Игра вдвоём вживую не проверялась — так и пишем.
+## Done when
+- The player with the real `CharacterController` walks from spawn to the gallery
+  and back; does not fall through at the rails.
+- A creature walks the same path on navmesh: door, staircase, cabin, gallery.
+- The door opens, breaks, repairs.
+- No damage through walls and the closed door.
+- All creature spawn points of own side visible from the gallery; from gallery B —
+  side A's.
+- EditMode and PlayMode pass, no console errors.
+- FPS measured and recorded.
+- Two-player live play untested — state it as such.
 
-## На усмотрение исполнителя [М]
-Положение башни в пределах площадки, из чего собраны коллайдеры, какая мебель
-твёрдая, свет, материалы, имена объектов.
+## At the implementer's discretion [M]
+Tower position within the plateau, what the colliders are built from, which
+furniture is solid, lighting, materials, object names.
 
-## Открытые риски
-- 701 тыс. треугольников на башню, две башни: возможна просадка FPS.
-- `Fortress.IsInside` знает только прямоугольники. По замерам квадратов должно
-  хватить; если нет — правка кода (зона Devin).
-- Проходы между мебелью местами 0.8 м, а твари нужен 1 м.
+## Open risks
+- 701k triangles per tower, two towers: FPS drop possible.
+- `Fortress.IsInside` knows only rectangles. Measurements say squares should
+  suffice; if not — a code fix (Devin's zone).
+- Passages between furniture are 0.8 m in places, while creatures need 1 m.

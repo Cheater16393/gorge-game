@@ -1,19 +1,19 @@
-# «Крепость», этап 2: дом (черновик). План реализации
+# "Fortress", stage 2: the house (draft). Implementation plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> Исполнители: задачи **1–5 — Devin** (код и тесты), задачи **6 и 8 —
-> Claude** (сцена), **7 и 9 — пользователь и Claude**. Связь через журнал
-> Obsidian.
+> Implementers: tasks **1-5 — Devin** (code and tests), tasks **6 and 8 —
+> Claude** (scene), **7 and 9 — user and Claude**. Communication through
+> the journal.
 
-**Goal:** в черновую башню можно войти; часть волны выламывает дверь,
-ломает сердце крепости и охотится за игроком.
+**Goal:** the draft tower can be entered; part of the wave breaks the door,
+smashes the fortress heart and hunts the player.
 
-**Architecture:** новые `Fortress` (на `Post`) и `FortDoor` (дочерний)
-задают «внутри / снаружи» и проход. Выбор цели твари — чистая функция
-`CreatureTactics.Choose`. Без компонента `Fortress` код ведёт себя как
-сейчас, поэтому вливается до изменения сцены. Черновая башня — отдельный
-префаб из простых форм.
+**Architecture:** the new `Fortress` (on `Post`) and `FortDoor` (a child)
+define "inside / outside" and the passage. Creature target selection is the
+pure function `CreatureTactics.Choose`. Without a `Fortress` component the
+code behaves as now, so it merges before the scene changes. The draft tower
+is a separate prefab of simple shapes.
 
 **Tech Stack:** Unity 6000.3.10f1, URP, C#, AI Navigation (`NavMeshSurface`,
 `NavMeshObstacle`), Netcode for GameObjects, Unity Test Framework.
@@ -22,61 +22,61 @@
 
 ## Global Constraints
 
-- Unity **6000.3.10f1**, версию не менять.
-- Крепость **300**, дверь **200**. Удар по сердцу изнутри **×2**
-  (20 в секунду). Смерть игрока или крепости = конец забега.
-- Роли в каждой пятёрке волны: **2-я — к сердцу, 4-я — охотник**,
-  остальные бьют стены.
-- Пока проём закрыт: **ни урона, ни преследования сквозь стены**.
-- `Post` и `PostB` не пересоздавать и не двигать. Новых `NetworkObject`
-  не добавлять: дверь — дочерний объект поста. Состояние двери решает хост.
-- Объекты с `HealthBehaviour` (пост, дверь) **без коллайдера на самом
-  объекте**: мина и оружие ищут цель на объекте коллайдера.
-- Зоны удара: триггеры на слое `Ignore Raycast` (2).
-- Рабочая папка общая: коммитить только свои файлы по именам, без
-  `git add -A`, `stash`, `checkout`, `reset`. Claude коммитит и пушит
-  только по просьбе пользователя.
+- Unity **6000.3.10f1**, version unchanged.
+- Fortress **300**, door **200**. Heart hit from inside **x2**
+  (20 per second). Death of player or fortress = end of run.
+- Roles in each wave five: **2nd — to the heart, 4th — hunter**,
+  the rest hit walls.
+- While the doorway is closed: **no damage and no pursuit through walls**.
+- `Post` and `PostB` not recreated and not moved. No new `NetworkObject`s:
+  the door is a child object of the post. Door state decided by the host.
+- Objects with `HealthBehaviour` (post, door) **without a collider on the
+  object itself**: mine and weapon look for the target on the collider's object.
+- Hit zones: triggers on layer `Ignore Raycast` (2).
+- Shared working folder: commit only own files by name, no
+  `git add -A`, `stash`, `checkout`, `reset`. Claude commits and pushes
+  only at the user's request.
 
 ## Review Focus
 
-1. Игрок закрывает дверь, когда тварь стоит в проёме: дверь остаётся
-   открытой. Задача 2 (`CanToggle`) и задача 6, шаг 6.
-2. Игрок стоит в открытом проёме, тварь на пороге: тварь заходит и бьёт, а
-   не замирает. Задача 6, шаг 6.
-3. Тварь «к стенам» у задней стороны: бьёт снаружи и не уходит по навмешу
-   внутрь. Задача 4, шаг 2; задача 6, шаг 6.
-4. Новый день после выломанной двери: дверь целая, закрытая и снова не
-   пускает. Задача 1 (`Restore`) и задача 6, шаг 6.
-5. Кооп: клиент открывает дверь через хоста, видит то же состояние и не
-   видит замахов сквозь стену. Только живая проверка, задача 9.
+1. Player closes the door while a creature stands in the doorway: the door
+   stays open. Task 2 (`CanToggle`) and task 6, step 6.
+2. Player stands in the open doorway, creature on the threshold: the creature
+   enters and hits instead of freezing. Task 6, step 6.
+3. A "walls" creature at the rear side: hits from outside and does not walk
+   inside along the navmesh. Task 4, step 2; task 6, step 6.
+4. New day after a broken door: the door is intact, closed and blocks again.
+   Task 1 (`Restore`) and task 6, step 6.
+5. Co-op: the client opens the door through the host, sees the same state and
+   sees no swings through the wall. Live check only, task 9.
 
-## Файлы
+## Files
 
-| Файл | Что делает | Кто |
+| File | What it does | Who |
 |---|---|---|
-| `Scripts/Combat/HitZones.cs`, `Health.cs`, `HealthBehaviour.cs` | чужие зоны не брать; восстановление | Devin |
-| `Scripts/Combat/Fortress.cs`, `FortDoor.cs` (новые) | внутри/снаружи; дверь | Devin |
-| `Scripts/Creatures/CreatureTactics.cs` (новый) | роли и выбор цели | Devin |
-| `Scripts/Creatures/Creature.cs`, `CreatureAnimator.cs`, `WaveRunner.cs` | поведение | Devin |
-| `Scripts/Player/PlayerInteractor.cs`, `Scripts/UI/HudBinder.cs` | клавиша E, надпись двери | Devin |
-| `Tests/EditMode/FortressTests.cs`, `CreatureTacticsTests.cs` (новые), `HitZonesTests.cs`, `CombatTests.cs` | тесты | Devin |
-| `Prefabs/Env/FortDraft.prefab` (новый), `Slice.unity`, два `NavMesh-*.asset` | черновая башня | Claude |
+| `Scripts/Combat/HitZones.cs`, `Health.cs`, `HealthBehaviour.cs` | foreign zones not taken; restore | Devin |
+| `Scripts/Combat/Fortress.cs`, `FortDoor.cs` (new) | inside/outside; door | Devin |
+| `Scripts/Creatures/CreatureTactics.cs` (new) | roles and target selection | Devin |
+| `Scripts/Creatures/Creature.cs`, `CreatureAnimator.cs`, `WaveRunner.cs` | behaviour | Devin |
+| `Scripts/Player/PlayerInteractor.cs`, `Scripts/UI/HudBinder.cs` | E key, door label | Devin |
+| `Tests/EditMode/FortressTests.cs`, `CreatureTacticsTests.cs` (new), `HitZonesTests.cs`, `CombatTests.cs` | tests | Devin |
+| `Prefabs/Env/FortDraft.prefab` (new), `Slice.unity`, two `NavMesh-*.asset` | draft tower | Claude |
 
 ---
 
-### Task 1 [Devin]: чужие зоны и восстановление прочности
+### Task 1 [Devin]: foreign zones and integrity restore
 
 **Files:** Modify `Combat/HitZones.cs`, `Health.cs`, `HealthBehaviour.cs`;
 tests `HitZonesTests.cs`, `CombatTests.cs`
 
 **Interfaces — Produces:**
-- `HitZones` берёт только свои триггеры: коллайдер, у которого ближайший
-  `HitZones` вверх по иерархии другой, не считается.
+- `HitZones` takes only its own triggers: a collider whose nearest
+  `HitZones` up the hierarchy is a different one does not count.
 - `public void Health.Restore()` — `Current = Max`, `Dead = false`.
-- `public void HealthBehaviour.Restore()` — только на хосте; обновляет и
-  сетевые значения.
+- `public void HealthBehaviour.Restore()` — host only; updates the
+  network values too.
 
-- [ ] **Step 1: тесты**
+- [ ] **Step 1: tests**
 
 ```csharp
 // HitZonesTests
@@ -107,57 +107,57 @@ public void Restore_AfterDeath_AliveFullAndCanDieAgain()
 }
 ```
 
-- [ ] **Step 2:** EditMode — не компилируется (`Restore` нет).
-- [ ] **Step 3:** реализовать по Interfaces.
-- [ ] **Step 4:** EditMode: все проходят (38 старых + 2).
-- [ ] **Step 5:** коммит своих файлов.
+- [ ] **Step 2:** EditMode — does not compile (no `Restore`).
+- [ ] **Step 3:** implement per Interfaces.
+- [ ] **Step 4:** EditMode: all pass (38 old + 2).
+- [ ] **Step 5:** commit own files.
 
-### Task 2 [Devin]: `Fortress` и `FortDoor`
+### Task 2 [Devin]: `Fortress` and `FortDoor`
 
 **Files:** Create `Combat/Fortress.cs`, `Combat/FortDoor.cs`,
 `Tests/EditMode/FortressTests.cs`
 
 **Interfaces — Consumes:** `HealthBehaviour.Restore()`.
-**Produces** (сборка `Gorge.Combat`):
+**Produces** (assembly `Gorge.Combat`):
 
-`public sealed class Fortress : MonoBehaviour` (на `Post`)
-- поля: `FortDoor door`, `Transform heart`, `float wallRadius = 8.85f`,
+`public sealed class Fortress : MonoBehaviour` (on `Post`)
+- fields: `FortDoor door`, `Transform heart`, `float wallRadius = 8.85f`,
   `float upperHeight = 5.2f`, `float upperRadius = 10.5f`
-- `FortDoor Door`, `Transform Heart`, `bool Passable` (нет двери → `true`)
+- `FortDoor Door`, `Transform Heart`, `bool Passable` (no door -> `true`)
 - `static bool IsInsideOffset(Vector3 offset, float wallRadius, float upperHeight, float upperRadius)`
-  — горизонтальный радиус меньше `wallRadius`, либо `offset.y > upperHeight`
-  и радиус меньше `upperRadius` (балкон)
+  — horizontal radius smaller than `wallRadius`, or `offset.y > upperHeight`
+  and radius smaller than `upperRadius` (balcony)
 - `bool IsInside(Vector3 world)`
 - `static bool Separated(bool aInside, bool bInside, bool passable)` —
   `!passable && aInside != bInside`
-- `static bool Blocks(Vector3 a, Vector3 b)` — `Separated` хотя бы для одной
-  включённой крепости (список ведётся в `OnEnable`/`OnDisable`)
+- `static bool Blocks(Vector3 a, Vector3 b)` — `Separated` for at least one
+  enabled fortress (list maintained in `OnEnable`/`OnDisable`)
 
 `[RequireComponent(typeof(HealthBehaviour))] public sealed class FortDoor : NetworkBehaviour`
-- поля: `Transform leaf`, `Vector3 openLocalPosition`, `Vector3 openLocalEuler`,
+- fields: `Transform leaf`, `Vector3 openLocalPosition`, `Vector3 openLocalEuler`,
   `NavMeshObstacle obstacle`, `Vector3 doorwayCenter`, `Vector3 doorwaySize`
-  (локальные), `Transform outsidePoint`
+  (local), `Transform outsidePoint`
 - `HealthBehaviour Health`, `Transform OutsidePoint`, `bool IsOpen`
-  (синхронизируется), `bool IsBroken` (= `Health.Dead`), `bool Passable`
-  (открыта или выломана)
-- `void Interact()` — на хосте переключает, клиент шлёт RPC хосту
-- `static bool CanToggle(bool broken, bool open, bool occupied)` — сломанную
-  нельзя; открытую с занятым проёмом закрыть нельзя
-- проём занят: `Physics.OverlapBox` (триггеры игнорировать) находит
-  `CharacterController` или `NavMeshAgent` (в том числе в родителях)
-- `void ResetForNewDay()` — на хосте по фазе `Prep`: `Health.Restore()`,
-  открыта только если проём занят
-- вид на обеих машинах: створка (`leaf`, на ней твёрдый коллайдер) скрыта,
-  если выломана; открыта — в позе `open…`, закрыта — в исходной;
+  (synchronized), `bool IsBroken` (= `Health.Dead`), `bool Passable`
+  (open or broken)
+- `void Interact()` — toggles on the host, the client sends an RPC to the host
+- `static bool CanToggle(bool broken, bool open, bool occupied)` — a broken
+  one cannot; an open one with an occupied doorway cannot close
+- doorway occupied: `Physics.OverlapBox` (ignoring triggers) finds a
+  `CharacterController` or `NavMeshAgent` (including in parents)
+- `void ResetForNewDay()` — on the host at phase `Prep`: `Health.Restore()`,
+  open only if the doorway is occupied
+- look on both machines: the leaf (`leaf`, with its solid collider) hidden
+  if broken; open — in the `open...` pose, closed — in the original;
   `obstacle.enabled = !Passable`
 - `static string Label(bool broken, bool open, float current, float max)`
 
-- [ ] **Step 1: тесты**
+- [ ] **Step 1: tests**
 
 ```csharp
-[TestCase(0, 0, 8f, true)]      // у стены внутри
-[TestCase(0, 0, 9.3f, false)]   // снаружи вплотную
-[TestCase(0, 20.9f, 9.8f, true)]  // балкон
+[TestCase(0, 0, 8f, true)]      // at the wall inside
+[TestCase(0, 0, 9.3f, false)]   // flush outside
+[TestCase(0, 20.9f, 9.8f, true)]  // balcony
 [TestCase(0, 20.9f, 11f, false)]
 public void InsideByOffset(float x, float y, float z, bool inside)
     => Assert.AreEqual(inside, Fortress.IsInsideOffset(new Vector3(x, y, z), 8.85f, 5.2f, 10.5f));
@@ -170,8 +170,8 @@ public void WallsSeparate(bool a, bool b, bool passable, bool separated)
     => Assert.AreEqual(separated, Fortress.Separated(a, b, passable));
 
 [TestCase(false, false, false, true)]
-[TestCase(false, false, true, true)]   // открыть занятый можно
-[TestCase(false, true, true, false)]   // закрыть занятый нельзя
+[TestCase(false, false, true, true)]   // opening an occupied one is fine
+[TestCase(false, true, true, false)]   // closing an occupied one is not
 [TestCase(true, false, false, false)]
 public void DoorToggle(bool broken, bool open, bool occupied, bool can)
     => Assert.AreEqual(can, FortDoor.CanToggle(broken, open, occupied));
@@ -179,23 +179,23 @@ public void DoorToggle(bool broken, bool open, bool occupied, bool can)
 [Test]
 public void DoorLabels()
 {
-    Assert.AreEqual("Дверь 150/200", FortDoor.Label(false, false, 150, 200));
-    Assert.AreEqual("Дверь открыта 200/200", FortDoor.Label(false, true, 200, 200));
-    Assert.AreEqual("Дверь выломана", FortDoor.Label(true, false, 0, 200));
+    Assert.AreEqual("Door 150/200", FortDoor.Label(false, false, 150, 200));
+    Assert.AreEqual("Door open 200/200", FortDoor.Label(false, true, 200, 200));
+    Assert.AreEqual("Door broken", FortDoor.Label(true, false, 0, 200));
 }
 ```
 
-- [ ] **Step 2:** EditMode — не компилируется.
-- [ ] **Step 3:** реализовать по Interfaces.
-- [ ] **Step 4:** EditMode: все проходят.
-- [ ] **Step 5:** коммит.
+- [ ] **Step 2:** EditMode — does not compile.
+- [ ] **Step 3:** implement per Interfaces.
+- [ ] **Step 4:** EditMode: all pass.
+- [ ] **Step 5:** commit.
 
-### Task 3 [Devin]: роли и выбор цели
+### Task 3 [Devin]: roles and target selection
 
 **Files:** Create `Creatures/CreatureTactics.cs`,
 `Tests/EditMode/CreatureTacticsTests.cs`
 
-**Interfaces — Produces** (`Gorge.Creatures`; `Targeting` не удалять):
+**Interfaces — Produces** (`Gorge.Creatures`; `Targeting` is not removed):
 
 ```csharp
 public enum CreatureRole { Wall, Heart, Hunter }
@@ -207,18 +207,19 @@ public struct Situation
 }
 public static class CreatureTactics
 {
-    public static CreatureRole RoleFor(int spawnIndex);   // с нуля: 1 → Heart, 3 → Hunter, по кругу из 5
+    public static CreatureRole RoleFor(int spawnIndex);   // zero-based: 1 -> Heart, 3 -> Hunter, cycling over 5
     public static CreatureGoal Choose(CreatureRole role, Situation s);
 }
 ```
 
-Правила `Choose`. Игрок достижим, если он есть и (по ту же сторону, что
-тварь, или проход открыт). Внутри: охотник → достижимый игрок, иначе
-сердце; остальные → игрок, если достижим и ближе сердца, иначе сердце.
-Снаружи: своя цель — стены (`Wall`), иначе дверь, а при открытом проходе
-сердце; игрок вместо неё, только если достижим и ближе.
+Rules of `Choose`. The player is reachable if he exists and (is on the same
+side as the creature, or the passage is open). Inside: hunter -> reachable
+player, else the heart; the rest -> the player if reachable and nearer than
+the heart, else the heart. Outside: own goal — walls (`Wall`), else the door,
+or the heart when the passage is open; the player replaces it only if
+reachable and nearer.
 
-- [ ] **Step 1: тесты**
+- [ ] **Step 1: tests**
 
 ```csharp
 static Situation S(bool inside, bool passable, bool playerInside,
@@ -265,12 +266,12 @@ static Situation S(bool inside, bool passable, bool playerInside,
 }
 ```
 
-- [ ] **Step 2:** EditMode — не компилируется.
-- [ ] **Step 3:** реализовать.
-- [ ] **Step 4:** EditMode: все проходят.
-- [ ] **Step 5:** коммит.
+- [ ] **Step 2:** EditMode — does not compile.
+- [ ] **Step 3:** implement.
+- [ ] **Step 4:** EditMode: all pass.
+- [ ] **Step 5:** commit.
 
-### Task 4 [Devin]: поведение твари
+### Task 4 [Devin]: creature behaviour
 
 **Files:** Modify `Creature.cs`, `WaveRunner.cs`, `CreatureAnimator.cs`
 
@@ -278,123 +279,125 @@ static Situation S(bool inside, bool passable, bool playerInside,
 `HitZones.DistanceTo`.
 **Produces:** `Creature.Init(..., CreatureRole role = CreatureRole.Wall)`.
 
-- [ ] **Step 1:** если у поста нет `Fortress`, `Update` работает как сейчас.
-- [ ] **Step 2:** с `Fortress`: расстояния — до зон поста (`toWalls`), двери
-  и сердца через `HitZones.DistanceTo`, до игрока напрямую. Идти: стены —
-  точка прицела, отодвинутая на **0.6 м наружу** от оси поста (иначе
-  ближайший навмеш может оказаться внутри); дверь — `OutsidePoint`; сердце —
-  точка прицела сердца; игрок — его позиция. Нет двери — проход открыт.
-- [ ] **Step 3:** бить с `attackRange`: стены → пост; сердце → пост с
-  множителем `heartDamageMultiplier = 2`; дверь → `door.Health`; игрок →
-  только если тварь и игрок по одну сторону, иначе продолжать идти.
-- [ ] **Step 4:** `WaveRunner` считает спавны с нуля в начале каждой ночи и
-  передаёт `CreatureTactics.RoleFor(n)`.
-- [ ] **Step 5:** `CreatureAnimator`: цель без `HitZones` (игрок) не в счёт,
-  если `Fortress.Blocks`; у поста с `Fortress` для твари внутри расстояние
-  мерить до сердца.
-- [ ] **Step 6:** EditMode все, PlayMode **3/3** на нынешней сцене.
-- [ ] **Step 7:** коммит.
+- [ ] **Step 1:** if the post has no `Fortress`, `Update` works as now.
+- [ ] **Step 2:** with `Fortress`: distances — to the post zones (`toWalls`),
+  door and heart through `HitZones.DistanceTo`, to the player directly. Go:
+  walls — the aim point pushed **0.6 m outward** from the post axis (otherwise
+  the nearest navmesh may be inside); door — `OutsidePoint`; heart — the heart
+  aim point; player — his position. No door — passage open.
+- [ ] **Step 3:** hit within `attackRange`: walls -> the post; heart -> the
+  post with multiplier `heartDamageMultiplier = 2`; door -> `door.Health`;
+  player -> only if creature and player are on the same side, otherwise keep
+  walking.
+- [ ] **Step 4:** `WaveRunner` counts spawns from zero at each night's start
+  and passes `CreatureTactics.RoleFor(n)`.
+- [ ] **Step 5:** `CreatureAnimator`: a target without `HitZones` (the player)
+  does not count if `Fortress.Blocks`; for the post with `Fortress`, a creature
+  inside measures distance to the heart.
+- [ ] **Step 6:** all EditMode, PlayMode **3/3** on the current scene.
+- [ ] **Step 7:** commit.
 
-### Task 5 [Devin]: клавиша E и надпись двери
+### Task 5 [Devin]: the E key and the door label
 
 **Files:** Modify `Player/PlayerInteractor.cs`, `UI/HudBinder.cs`
 
 **Interfaces — Consumes:** `FortDoor.Interact()`, `FortDoor.Label`,
 `Fortress.Door`.
 
-- [ ] **Step 1:** E: если луч (дальность `interactRange`) попал в объект с
-  `FortDoor` в родителях — `Interact()`. Иначе подбор ящика как сейчас.
-  Дверь работает и при полном магазине.
-- [ ] **Step 2:** `HudBinder`: поле `[SerializeField] TMP_Text doorHpText`;
-  дверь берётся от `postHealth` через `Fortress`; нет двери — пустая строка.
-- [ ] **Step 3:** EditMode все, PlayMode 3/3.
-- [ ] **Step 4:** коммит; в журнале Obsidian: «задачи 1–5 готовы» и итог
-  тестов. Если редактор занят и тесты не запускались, так и написать.
+- [ ] **Step 1:** E: if the ray (range `interactRange`) hit an object with a
+  `FortDoor` in its parents — `Interact()`. Otherwise crate pickup as now.
+  The door works even with a full magazine.
+- [ ] **Step 2:** `HudBinder`: field `[SerializeField] TMP_Text doorHpText`;
+  the door is taken from `postHealth` through `Fortress`; no door — empty
+  string.
+- [ ] **Step 3:** all EditMode, PlayMode 3/3.
+- [ ] **Step 4:** commit; in the journal: "tasks 1-5 ready" plus the test
+  outcome. If the editor was busy and tests did not run, write as much.
 
-### Task 6 [Claude]: черновик, первый этаж
+### Task 6 [Claude]: draft, first floor
 
-**Files:** Create `Prefabs/Env/FortDraft.prefab`; modify `Slice.unity`, оба
+**Files:** Create `Prefabs/Env/FortDraft.prefab`; modify `Slice.unity`, both
 `NavMesh-*.asset`
 
-**Interfaces — Consumes:** задачи 1–5.
+**Interfaces — Consumes:** tasks 1-5.
 
-Размеры: стена-кольцо с внешним радиусом **9.0**, толщиной **0.3**, высотой
-**5.2**; дверной проём сзади **2.0 × 3.0**; бойницы шириной **0.8** (уже
-тела твари 0.9), низ 1.2, верх 1.9: **две у двери под ±14°** и остальные по
-кругу, всего не меньше **14**; сердце — твёрдый цилиндр радиуса 0.8, высоты
-1.6 в центре, со своим светом; внутри свет. Выше 5.2 — только силуэт ствола
-и рубки без прохода.
+Dimensions: ring wall with outer radius **9.0**, thickness **0.3**, height
+**5.2**; doorway at the back **2.0 x 3.0**; firing slits **0.8** wide (narrower
+than the creature body 0.9), bottom 1.2, top 1.9: **two at the door at +/-14 deg**
+and the rest around, at least **14** total; heart — a solid cylinder radius
+0.8, height 1.6 in the centre, with its own light; light inside. Above 5.2 —
+only the silhouette of trunk and cabin, no passage.
 
-Откуда числа (расчёт, не замер): с высоты глаз 1.6 в 0.35 м от стены тварь
-в 0.6 м снаружи видна через такую бойницу примерно на ±2 м в стороны, а при
-ширине 0.6 и стене 0.5 — только на ±1 м. Окружность на этом расстоянии
-около 60 м. Видимость проверяется лучами на шаге 5; не хватит — добавить
-бойницы или окошко в двери.
+Where the numbers come from (calculation, not measurement): from eye height
+1.6 at 0.35 m from the wall a creature 0.6 m outside is visible through such a
+slit about +/-2 m sideways, while at width 0.6 and wall 0.5 — only +/-1 m.
+The circumference at that distance is about 60 m. Visibility is verified by
+rays at step 5; if insufficient — add slits or a small window in the door.
 
-- [ ] **Step 1:** тесты зелёные, задачи 1–5 проверены мной. Написать
-  проверку целевого состояния сцены и увидеть, что она не проходит.
-- [ ] **Step 2:** префаб; инстансы под `Level` и `LevelB` в локальной точке
-  (0, 0, −5); `StoneTower` выключить, не удалять.
-- [ ] **Step 3:** на `Post` и `PostB`: `Fortress`; дочерний `Door` в локальной
-  точке (0, 0, −8.85): `HealthBehaviour` 200, `FortDoor`, `HitZones` с
-  зоной, створка с коллайдером, вырезающий `NavMeshObstacle`,
-  `OutsidePoint` на 1.5 м наружу; дочерний `Heart`: `HitZones` с зоной
-  радиуса 0.9. `HitZoneBase` радиус 9.0, `HitZoneEntrance` удалить.
-  `GlobalObjectIdHash` постов в диффе не меняется.
-- [ ] **Step 4:** спавн игрока A (0, 0.1, −1.5) yaw 180, B (0, 0.1, 91.5)
-  yaw 0. HUD: `DoorHpText` над `PostHpText`, связать в `HudBinder`;
-  подсказка «E — ящик / дверь».
-- [ ] **Step 5:** перепечка без изменений даёт сохранённую карту; затем
-  испечь оба навмеша (с открытым проёмом). Лучами: тварь в 0.6 м от стены
-  через каждые 15° (и у двери) видна хотя бы из одной бойницы с высоты глаз
-  1.6. Капсула игрока: входит в открытую дверь, обходит сердце, сквозь
-  закрытую не проходит.
-- [ ] **Step 6:** в Play (вырезание в навмеше действует только в игре).
-  Дверь закрыта: путь от спавнов тварей до `OutsidePoint` полный, до сердца
-  нет; открыта: до сердца полный. Дальше обе стороны ударами тварей:
-  волна доходит и делится по ролям; дверь выламывается, дверные твари
-  заходят; сердце теряет 20 в секунду от одной; охотник идёт за игроком
-  внутри; «стенные» бьют снаружи, включая заднюю сторону; ни одна тварь не
-  стоит без цели дольше 5 с; сквозь стену и закрытую дверь урона нет;
-  E открывает и закрывает; с тварью в проёме не закрывается; игрок в
-  открытом проёме получает удары; свой выстрел и взрыв своей мины не
-  снимают прочность двери и крепости; на второй день выломанная дверь цела,
-  закрыта и не пускает;
-  при нуле крепости «Игра окончена».
-- [ ] **Step 7:** EditMode все, PlayMode 3/3, ошибок в консоли нет,
-  `Time.timeScale` = 1. Итог в журнал.
+- [ ] **Step 1:** tests green, tasks 1-5 verified by me. Write a target-state
+  scene check and watch it fail.
+- [ ] **Step 2:** the prefab; instances under `Level` and `LevelB` at local
+  point (0, 0, -5); `StoneTower` disabled, not deleted.
+- [ ] **Step 3:** on `Post` and `PostB`: `Fortress`; child `Door` at local
+  point (0, 0, -8.85): `HealthBehaviour` 200, `FortDoor`, `HitZones` with a
+  zone, leaf with collider, carving `NavMeshObstacle`,
+  `OutsidePoint` 1.5 m outward; child `Heart`: `HitZones` with a zone of
+  radius 0.9. `HitZoneBase` radius 9.0, `HitZoneEntrance` deleted.
+  The posts' `GlobalObjectIdHash` unchanged in the diff.
+- [ ] **Step 4:** player spawn A (0, 0.1, -1.5) yaw 180, B (0, 0.1, 91.5)
+  yaw 0. HUD: `DoorHpText` above `PostHpText`, wired in `HudBinder`;
+  hint "E — crate / door".
+- [ ] **Step 5:** a re-bake without changes yields the saved map; then bake
+  both navmeshes (with the open doorway). By rays: a creature 0.6 m off the
+  wall every 15 deg (and at the door) visible through at least one slit from
+  eye height 1.6. Player capsule: enters the open door, circles the heart,
+  cannot pass a closed one.
+- [ ] **Step 6:** in Play (navmesh carving works only in game).
+  Door closed: the path from creature spawns to `OutsidePoint` complete, to
+  the heart absent; open: complete to the heart. Then both sides by creature
+  hits: the wave arrives and splits by roles; the door breaks, door creatures
+  enter; the heart loses 20 per second from one; the hunter goes after the
+  player inside; the "wall" ones hit from outside including the rear side; no
+  creature stands aimless longer than 5 s; no damage through wall and closed
+  door; E opens and closes; does not close with a creature in the doorway; a
+  player in the open doorway takes hits; own shot and own mine blast do not
+  subtract door and fortress integrity; on day two the broken door is intact,
+  closed and blocks; at zero fortress "Game over".
+- [ ] **Step 7:** all EditMode, PlayMode 3/3, no console errors,
+  `Time.timeScale` = 1. Outcome into the journal.
 
-### Task 7 [пользователь и Claude]: первая контрольная точка
+### Task 7 [user and Claude]: first checkpoint
 
-- [ ] **Step 1:** пользователь играет и говорит про тесноту, бойницы, дверь
-  и сложность.
-- [ ] **Step 2:** править по одной вещи и играть снова. Переход к задаче 8 —
-  по слову пользователя.
+- [ ] **Step 1:** the user plays and reports crampedness, slits, door
+  and difficulty.
+- [ ] **Step 2:** fix one thing at a time and play again. Moving to task 8 —
+  at the user's word.
 
-### Task 8 [Claude]: черновик, лестница и верх
+### Task 8 [Claude]: draft, staircase and top
 
-**Files:** Modify `FortDraft.prefab`, оба `NavMesh-*.asset`
+**Files:** Modify `FortDraft.prefab`, both `NavMesh-*.asset`
 
-Лестница: пандус-спираль между радиусами **2.8 и 4.8**, **11 м подъёма на
-виток** (по внутреннему краю 32°), ступени только видом; низкая стенка
-1.1 м по внутреннему краю; проём в перекрытии; пол верха **20.9**; комната
-с оконными проёмами; балкон к ущелью с ограждением, не дальше радиуса
-**10** от оси.
+Staircase: ramp spiral between radii **2.8 and 4.8**, **11 m of rise per
+turn** (32 deg at the inner edge), steps visual only; a low 1.1 m wall at
+the inner edge; opening in the ceiling; top floor at **20.9**; room
+with window openings; balcony toward the gorge with railing, no farther than
+radius **10** from the axis.
 
-- [ ] **Step 1:** построить; перепечь.
-- [ ] **Step 2:** капсула поднимается и спускается, не выпадает за стенки;
-  путь навмеша от спавнов тварей до балкона при открытой двери полный.
-- [ ] **Step 3:** в Play охотник после взлома доходит до игрока на балконе и
-  бьёт его; остальные ворвавшиеся с балконной дистанции бьют сердце.
-- [ ] **Step 4:** замерить время игрока балкон → бойница и обратно и время
-  твари до балкона (расчёт был около 10 и 17 с).
-- [ ] **Step 5:** тесты, консоль, журнал.
+- [ ] **Step 1:** build; re-bake.
+- [ ] **Step 2:** the capsule climbs and descends without falling out past
+  the walls; the navmesh path from creature spawns to the balcony complete
+  with the door open.
+- [ ] **Step 3:** in Play the hunter after the break-in reaches the player on
+  the balcony and hits him; the other intruders at balcony distance hit the
+  heart.
+- [ ] **Step 4:** measure the player's time balcony -> slit and back, and the
+  creature's time to the balcony (calculation was about 10 and 17 s).
+- [ ] **Step 5:** tests, console, journal.
 
-### Task 9 [пользователь и Claude]: вторая точка и игра вдвоём
+### Task 9 [user and Claude]: second checkpoint and two-player game
 
-- [ ] **Step 1:** пользователь играет; настройка по одной вещи (волна, двери
-  прочность, множитель сердца, скорость тварей). Цифры выбирает он по
-  ощущениям.
-- [ ] **Step 2:** живая проверка вдвоём (Review Focus, п. 5). Пока не
-  проведена, так и писать.
-- [ ] **Step 3:** проверенные размеры записать в журнал для красивой модели.
+- [ ] **Step 1:** the user plays; tune one thing at a time (wave, door
+  integrity, heart multiplier, creature speed). He picks numbers by feel.
+- [ ] **Step 2:** live two-player check (Review Focus, item 5). Until done,
+  write as much.
+- [ ] **Step 3:** verified sizes recorded in the journal for the pretty model.

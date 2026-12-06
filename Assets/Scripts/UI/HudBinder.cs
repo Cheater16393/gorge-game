@@ -9,9 +9,9 @@ using UnityEditor.SceneManagement;
 
 namespace Gorge.UI
 {
-    // Связывает HUD (Canvas собирает Claude) с состоянием игры.
-    // Любое поле можно не связывать — биндер его просто пропустит.
-    // Тексты — TMP_Text (TMP встроен в uGUI в Unity 6).
+    // Binds the HUD (Canvas assembled by Claude) to game state.
+    // Any field may be left unbound — the binder simply skips it.
+    // Texts are TMP_Text (TMP is built into uGUI in Unity 6).
     public class HudBinder : MonoBehaviour
     {
         [SerializeField] TMP_Text phaseText = null;
@@ -22,9 +22,9 @@ namespace Gorge.UI
         [SerializeField] TMP_Text playerHpText = null;
         [SerializeField] TMP_Text ammoText = null;
         [SerializeField] TMP_Text minesText = null;
-        // Кооп: HP напарника — его риг тот, где IsPlayerObject && !IsOwner.
-        // HP реплицируется нетваром, синк не нужен. В соло рига нет —
-        // панель прячется.
+        // Co-op: partner HP — his rig is the one with IsPlayerObject && !IsOwner.
+        // HP replicates via netvar, no sync needed. In solo there is no rig —
+        // the panel hides.
         [SerializeField] TMP_Text partnerHpText = null;
         [SerializeField] GameObject gameOverPanel = null;
         [SerializeField] GameLoopRunner runner = null;
@@ -40,15 +40,15 @@ namespace Gorge.UI
 
         void Update()
         {
-            ResolveLocalRig(); // риг спавнится в рантайме — ссылки сцены не держатся
+            ResolveLocalRig(); // the rig spawns at runtime — scene references do not hold
             if (phaseText != null) phaseText.text = PhaseName(runner.Phase);
-            if (dayText != null) dayText.text = $"День {runner.Day}";
+            if (dayText != null) dayText.text = $"Day {runner.Day}";
             if (timerText != null)
                 timerText.text = runner.Phase == GamePhase.Prep
-                    ? $"Ночь через {runner.PrepTimeLeft:0}с"
-                    : $"{runner.SecondsInPhase:0}с";
+                    ? $"Night in {runner.PrepTimeLeft:0}s"
+                    : $"{runner.SecondsInPhase:0}s";
             if (postHpText != null && postHealth != null)
-                postHpText.text = $"Крепость {postHealth.Current:0}/{postHealth.Max:0}";
+                postHpText.text = $"Fortress {postHealth.Current:0}/{postHealth.Max:0}";
             if (doorHpText != null)
             {
                 var fort = postHealth != null ? postHealth.GetComponent<Gorge.Combat.Fortress>() : null;
@@ -60,18 +60,18 @@ namespace Gorge.UI
             if (playerHpText != null && playerHealth != null)
                 playerHpText.text = $"HP {playerHealth.Current:0}/{playerHealth.Max:0}";
             if (ammoText != null && weapon != null)
-                ammoText.text = $"Патроны {weapon.Ammo}";
+                ammoText.text = $"Ammo {weapon.Ammo}";
             if (minesText != null && player != null)
-                minesText.text = $"Мины {player.MinesLeft}";
+                minesText.text = $"Mines {player.MinesLeft}";
             if (partnerHpText != null)
                 partnerHpText.text = _partnerHealth != null
-                    ? $"Напарник HP {_partnerHealth.Current:0}" : "";
+                    ? $"Partner HP {_partnerHealth.Current:0}" : "";
             if (gameOverPanel != null)
                 gameOverPanel.SetActive(runner.Phase == GamePhase.GameOver);
         }
 
-        // Риг — network-префаб, спавнится в рантайме: поля сцены на него
-        // не ссылаются. Ищем ЛОКАЛЬНОГО игрока (IsOwner) и вынимаем ссылки.
+        // The rig is a network prefab spawning at runtime: scene fields do not
+        // reference it. Find the LOCAL player (IsOwner) and pull the references.
         HealthBehaviour _partnerHealth = null;
 
         void ResolveLocalRig()
@@ -98,8 +98,8 @@ namespace Gorge.UI
             }
         }
 
-        // Пост своей стороны: SideMarker(Role=Post, Side=clientId).
-        // В соло сцена связывает postHealth вручную — сюда не доходим.
+        // The post of one's own side: SideMarker(Role=Post, Side=clientId).
+        // In solo the scene binds postHealth manually — we never get here.
         static HealthBehaviour FindPost(int side)
         {
             foreach (var m in Object.FindObjectsByType<SideMarker>(
@@ -111,29 +111,29 @@ namespace Gorge.UI
 
         static string PhaseName(GamePhase p) => p switch
         {
-            GamePhase.Prep => "Подготовка",
-            GamePhase.Night => "Ночь",
-            GamePhase.DayEnd => "Рассвет",
-            GamePhase.GameOver => "Игра окончена",
+            GamePhase.Prep => "Preparation",
+            GamePhase.Night => "Night",
+            GamePhase.DayEnd => "Dawn",
+            GamePhase.GameOver => "Game over",
             _ => p.ToString()
         };
 
-        // Кнопка «заново» на панели GameOver. В сетевой сессии —
-        // гасим NetworkManager, чтобы рестарт был чистым (реконнект).
+        // The restart button on the GameOver panel. In a network session —
+        // shut down the NetworkManager so the restart is clean (reconnect).
         public void Restart() => StartCoroutine(RestartRoutine());
 
         System.Collections.IEnumerator RestartRoutine()
         {
             Time.timeScale = 1f;
-            // Старый NM живёт в DontDestroyOnLoad — Shutdown его не
-            // уничтожает; без Destroy новая сцена получит второй NM
-            // (новый самоуничтожится при дублирующемся Singleton).
+            // The old NM lives in DontDestroyOnLoad — Shutdown does not
+            // destroy it; without Destroy the new scene gets a second NM
+            // (the new one self-destructs on the duplicate Singleton).
             var nm = Unity.Netcode.NetworkManager.Singleton;
             if (nm != null)
             {
                 nm.Shutdown();
                 Destroy(nm.gameObject);
-                yield return null; // даём Destroy отработать до загрузки
+                yield return null; // let Destroy finish before the load
             }
 #if UNITY_EDITOR
             EditorSceneManager.LoadSceneInPlayMode(SceneManager.GetActiveScene().path,

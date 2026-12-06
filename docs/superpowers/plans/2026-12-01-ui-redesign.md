@@ -1,117 +1,119 @@
 # UI Redesign Implementation Plan
 
 > **For agentic workers:** implement task-by-task (executing-plans). Steps use `- [ ]` tracking.
-> Spec: `docs/superpowers/specs/2026-12-01-ui-redesign.md` — читать первым.
+> Spec: `docs/superpowers/specs/2026-12-01-ui-redesign.md` — read first.
 
-## Контекст и ключевые факты кодовой базы
+## Context and key codebase facts
 
-- `Assets/Scripts/Net/NetworkBootstrap.cs` — уже умеет `Solo()`, `HostRelay()` (код комнаты),
-  `JoinRelay(code)`. Мультиплеер НЕ строим — переиспользуем.
-- Сейчас меню живёт внутри игровой сцены (menuPanel + menuCamera скрываются после старта).
-  Переделка: меню выносится в отдельную сцену MenuScene.
-- Сцены: `Slice.unity` — основная игровая. TextMesh Pro в проекте есть, шрифт Inter — в `Assets/UI/Fonts`.
-- Стиль TLOU: текстовые кнопки без рамок, заглавные, Inter Light, строка-описание под меню.
-- Постановка MenuScene (башня/лес/дождь/свет) — зона Claude, ПОСЛЕ готовности мира 3D-сессии.
-  До того строим каркас на тёмной заглушке: вся логика и потоки работают end-to-end.
-- Тесты: EditMode для чистой логики (настройки, статистика). UI-сцены — ручная проверка + PlayMode-дым.
+- `Assets/Scripts/Net/NetworkBootstrap.cs` — already has `Solo()`, `HostRelay()` (room code),
+  `JoinRelay(code)`. Multiplayer is NOT built — reused.
+- Right now the menu lives inside the game scene (menuPanel + menuCamera hidden after start).
+  The rework: the menu moves into a separate MenuScene.
+- Scenes: `Slice.unity` — the main game one. TextMesh Pro is in the project, Inter font — in `Assets/UI/Fonts`.
+- TLOU style: frameless text buttons, uppercase, Inter Light, description line under the menu.
+- The MenuScene staging (tower/forest/rain/light) is Claude's zone, AFTER the 3D session's
+  world is ready. Until then we build the skeleton on a dark placeholder: all logic and
+  flows work end-to-end.
+- Tests: EditMode for pure logic (settings, stats). UI scenes — manual check + PlayMode smoke.
 
-## Файловая структура (новое — все в зоне Devin)
+## File structure (new — all in Devin's zone)
 
 ```
 Assets/Scripts/UI/Menu/
-  GameSettings.cs        — данные настроек + JSON-персистентность (чистый класс, тестируемый)
-  SettingsApplier.cs     — применение настроек к Unity (AudioListener, QualitySettings, Screen)
-  ScreenManager.cs       — показ/скрытие экранов-панелей, один активный
-  MainMenuScreen.cs      — ИГРАТЬ/МУЛЬТИПЛЕЕР/НАСТРОЙКИ/ВЫХОД + описания
-  MultiplayerScreen.cs   — создать/подключиться, код комнаты (обёртка NetworkBootstrap)
-  SettingsScreen.cs      — слайдеры/тумблеры -> GameSettings
-  PauseScreen.cs         — оверлей в игре (Esc)
-  GameOverScreen.cs      — статистика + заново/в меню
-  MenuLoader.cs          — переходы сцен с затемнением
-Assets/Scripts/Core/RunStats.cs  — счёт убийств/дней (чистый класс, тестируемый)
+  GameSettings.cs        — settings data + JSON persistence (pure class, testable)
+  SettingsApplier.cs     — applying settings to Unity (AudioListener, QualitySettings, Screen)
+  ScreenManager.cs       — showing/hiding screen panels, one active
+  MainMenuScreen.cs      — PLAY/MULTIPLAYER/SETTINGS/QUIT + descriptions
+  MultiplayerScreen.cs   — create/join, room code (NetworkBootstrap wrapper)
+  SettingsScreen.cs      — sliders/toggles -> GameSettings
+  PauseScreen.cs         — in-game overlay (Esc)
+  GameOverScreen.cs      — stats + restart/to-menu
+  MenuLoader.cs          — scene transitions with fade
+Assets/Scripts/Core/RunStats.cs  — kill/day counting (pure class, testable)
 Assets/Tests/EditMode/GameSettingsTests.cs
 Assets/Tests/EditMode/RunStatsTests.cs
 ```
 
-## Task 1: GameSettings + персистентность
+## Task 1: GameSettings + persistence
 
-Чистый класс без MonoBehaviour: volume(0..1), mouseSensitivity, fullscreen, shadowQuality(0/1).
-`Load()`/`Save()` — JSON в Application.persistentDataPath/settings.json. Событие Changed.
+Pure class without MonoBehaviour: volume(0..1), mouseSensitivity, fullscreen, shadowQuality(0/1).
+`Load()`/`Save()` — JSON in Application.persistentDataPath/settings.json. Changed event.
 
-- [ ] Тест: Save→Load round-trip сохраняет все поля
-- [ ] Тест: Load без файла — дефолты (volume 0.8, sensitivity 1.0, fullscreen true, shadows 1)
-- [ ] Реализация GameSettings; тесты зелёные
-- [ ] SettingsApplier: громкость→AudioListener.volume, экран→Screen.fullScreen, тени→QualitySettings.shadows, sensitivity читает PlayerLook (найти поле чувствительности в Player/)
-- [ ] Коммит
+- [ ] Test: Save->Load round-trip preserves all fields
+- [ ] Test: Load without a file — defaults (volume 0.8, sensitivity 1.0, fullscreen true, shadows 1)
+- [ ] GameSettings implementation; tests green
+- [ ] SettingsApplier: volume->AudioListener.volume, screen->Screen.fullScreen, shadows->QualitySettings.shadows, sensitivity read by PlayerLook (find the sensitivity field in Player/)
+- [ ] Commit
 
-## Task 2: RunStats — счёт дней и убийств
+## Task 2: RunStats — day and kill counting
 
-Чистый класс: CreaturesKilled, DaysSurvived. Подписка на существующие события:
-смерть твари (Creature.Died/HealthBehaviour), смена дня (GameLoopRunner).
-Ищем существующие события, НЕ создаём новые без нужды.
+Pure class: CreaturesKilled, DaysSurvived. Subscribing to existing events:
+creature death (Creature.Died/HealthBehaviour), day change (GameLoopRunner).
+Look for existing events, do NOT create new ones without need.
 
-- [ ] Тест: NotifyCreatureDied инкрементит, NotifyDayStarted инкрементит дни
-- [ ] Реализация + подключение в WaveRunner/GameLoopRunner (минимальная правка)
-- [ ] Тесты зелёные, коммит
+- [ ] Test: NotifyCreatureDied increments, NotifyDayStarted increments days
+- [ ] Implementation + wiring in WaveRunner/GameLoopRunner (minimal edit)
+- [ ] Tests green, commit
 
-## Task 3: ScreenManager + каркас MenuScene
+## Task 3: ScreenManager + MenuScene skeleton
 
-- [ ] ScreenManager: панели регистрируются, Show(name) скрывает остальные. Простой, без стека.
-- [ ] Новая сцена `Assets/Scenes/MenuScene.unity`: камера, canvas (uGUI), EventSystem,
-  тёмный фон-заглушка. Добавить в Build Settings ПЕРВОЙ.
-- [ ] MenuLoader: затемнение (full-screen Image alpha-анимация coroutine) + SceneManager.LoadScene async
-- [ ] PlayMode-дым: MenuScene загружается без ошибок в консоли
-- [ ] Коммит
+- [ ] ScreenManager: panels register, Show(name) hides the rest. Simple, no stack.
+- [ ] New scene `Assets/Scenes/MenuScene.unity`: camera, canvas (uGUI), EventSystem,
+  dark placeholder background. Add to Build Settings FIRST.
+- [ ] MenuLoader: fade (full-screen Image alpha coroutine animation) + SceneManager.LoadScene async
+- [ ] PlayMode smoke: MenuScene loads without console errors
+- [ ] Commit
 
-## Task 4: MainMenuScreen в стиле TLOU
+## Task 4: MainMenuScreen in TLOU style
 
-- [ ] 4 текстовые кнопки заглавными (Inter Light): ИГРАТЬ / МУЛЬТИПЛЕЕР / НАСТРОЙКИ / ВЫХОД,
-  выход оторван вниз колонки. Под колонкой — строка описания, меняется при наведении:
-  «Соло-вылазка», «Дуо: создать или принять игру», «Звук, мышь, экран», «Покинуть ущелье»
-- [ ] Hover/selected — яркость текста (цвет 0.75→1.0), без рамок и фонов
-- [ ] ИГРАТЬ → NetworkBootstrap.Solo() + загрузка Slice через MenuLoader
-- [ ] МУЛЬТИПЛЕЕР → ScreenManager.Show(Multiplayer), НАСТРОЙКИ → Settings, ВЫХОД → Application.Quit
-- [ ] Ручная проверка в редакторе, коммит
+- [ ] 4 uppercase text buttons (Inter Light): PLAY / MULTIPLAYER / SETTINGS / QUIT,
+  quit detached at the column bottom. Under the column — a description line changing on hover:
+  "Solo outing", "Duo: create or join a game", "Sound, mouse, screen", "Leave the gorge"
+- [ ] Hover/selected — text brightness (colour 0.75->1.0), no frames or backgrounds
+- [ ] PLAY -> NetworkBootstrap.Solo() + loading Slice through MenuLoader
+- [ ] MULTIPLAYER -> ScreenManager.Show(Multiplayer), SETTINGS -> Settings, QUIT -> Application.Quit
+- [ ] Manual check in the editor, commit
 
 ## Task 5: MultiplayerScreen
 
-- [ ] Две текстовые кнопки: СОЗДАТЬ ИГРУ / ПОДКЛЮЧИТЬСЯ + поле ввода кода + статус-строка
-- [ ] Создать → HostRelay(): статус «Создаю комнату…» → показ кода крупно + «ожидание напарника»,
-  старт когда клиент вошёл (или кнопка НАЧАТЬ для игры вдвоём-неготовой — решение: автостарт при входе клиента, как сейчас)
-- [ ] Подключиться → JoinRelay(code) с валидацией непустого кода; ошибки в статус-строку
-- [ ] Кнопка НАЗАД в главное меню
-- [ ] Коммит
+- [ ] Two text buttons: CREATE GAME / JOIN + code input field + status line
+- [ ] Create -> HostRelay(): status "Creating room..." -> show the code large + "waiting for partner",
+  start when the client entered (or a START button for a not-ready duo — decision: autostart
+  on client entry, as now)
+- [ ] Join -> JoinRelay(code) with non-empty code validation; errors go to the status line
+- [ ] BACK button to the main menu
+- [ ] Commit
 
 ## Task 6: SettingsScreen
 
-- [ ] Слайдеры: громкость, чувствительность; тумблер полноэкранный; выбор теней высоко/низко
-- [ ] Применение сразу через SettingsApplier + автосохранение при изменении (debounce 0.5с)
-- [ ] НАЗАД. Та же панель переиспользуется из паузы
-- [ ] Коммит
+- [ ] Sliders: volume, sensitivity; fullscreen toggle; shadow quality high/low choice
+- [ ] Applied at once through SettingsApplier + autosave on change (debounce 0.5s)
+- [ ] BACK. The same panel is reused from pause
+- [ ] Commit
 
-## Task 7: PauseScreen в игре
+## Task 7: PauseScreen in game
 
-- [ ] Esc в Slice: оверлей поверх игры, игра НЕ останавливается (timeScale не трогаем — кооп)
-- [ ] Продолжить / Настройки / Выйти в меню. Выход в меню — shutdown NetworkManager корректно
-  (заодно часть старого бэклога по shutdown), загрузка MenuScene
-- [ ] Блокировка стрельбы/движения пока открыт (курсор unlock), клик сквозь оверлей не проходит
-- [ ] Коммит
+- [ ] Esc in Slice: overlay over the game, the game does NOT stop (timeScale untouched — co-op)
+- [ ] Resume / Settings / Quit to menu. Quit to menu — shutdown NetworkManager properly
+  (also part of the old shutdown backlog), load MenuScene
+- [ ] Shooting/movement blocked while open (cursor unlocked), clicks do not pass through the overlay
+- [ ] Commit
 
 ## Task 8: GameOverScreen
 
-- [ ] Заменить/расширить текущее «Игра окончена»: заголовок исхода + статистика RunStats
-  («Продержались N дней», «Тварей уничтожено: M») + кнопки ЗАНОВО / В МЕНЮ
-- [ ] Заново — перезагрузка Slice с тем же режимом сети; В меню — shutdown + MenuScene
-- [ ] Коммит
+- [ ] Replace/extend the current "Game over": outcome title + RunStats stats
+  ("Days survived: N", "Creatures killed: M") + RESTART / TO MENU buttons
+- [ ] Restart — reload Slice with the same network mode; To menu — shutdown + MenuScene
+- [ ] Commit
 
-## Task 9: Постановка MenuScene (Клод, после готовности мира 3D — отдельная запись в журнале)
+## Task 9: MenuScene staging (Claude, after the 3D world is ready — a separate journal entry)
 
-Башня 3/4, лес, дождь, пасмурный свет, левая треть кадра в тени под колонку меню,
-тёплый огонёк в окне. НЕ часть этого плана — записывается в журнал как задача Claude
-когда пользователь скажет что мир готов.
+Tower at 3/4, forest, rain, overcast light, left third of the frame in shadow for the
+menu column, warm firelight in the window. NOT part of this plan — recorded in the
+journal as Claude's task when the user says the world is ready.
 
-## Проверки после каждой задачи
+## Checks after each task
 
-- EditMode: полный прогон зелёный (72+2 новых)
-- Ручная проверка экрана в редакторе перед коммитом
-- Коммит по окончании каждой задачи, только свои файлы
+- EditMode: full run green (72+2 new)
+- Manual check of the screen in the editor before committing
+- Commit at the end of each task, own files only

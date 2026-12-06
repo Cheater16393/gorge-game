@@ -3,22 +3,22 @@ using Gorge.UI.Menu;
 
 namespace Gorge.Net
 {
-    // В Slice: если главное меню выставило BootMode — стартует сеть сам.
-    // Меню сцены (панель и его камеру) убирает MenuController, ссылок в
-    // инспекторе не нужно. Без BootMode сцена ведёт себя как раньше.
-    // При ошибке меню сцены остаётся — из него можно начать вручную.
+    // In Slice: if the main menu set BootMode — starts the network itself.
+    // The scene menu (panel and its camera) is removed by MenuController; no
+    // inspector references needed. Without BootMode the scene behaves as before.
+    // On error the scene menu stays — one can start manually from it.
     public class BootAutoStarter : MonoBehaviour
     {
         async void Start()
         {
-            // BootMode не очищаем: «Заново» ждёт тот же режим, а каждый
-            // вход из главного меню выставляет его заново.
+            // BootMode is not cleared: Restart expects the same mode, and every
+            // entry from the main menu sets it anew.
             var mode = BootMode.Next;
             if (mode == BootMode.Mode.None) return;
 
             var bootstrap = FindAnyObjectByType<NetworkBootstrap>();
             var menu = FindAnyObjectByType<MenuController>();
-            if (menu != null) menu.ShowConnecting("Подключаюсь…");
+            if (menu != null) menu.ShowConnecting("Connecting...");
             try
             {
                 string hostCode = null;
@@ -38,7 +38,7 @@ namespace Gorge.Net
             }
             catch (System.Exception e)
             {
-                if (menu != null) menu.ShowFailure("Ошибка сети: " + e.Message);
+                if (menu != null) menu.ShowFailure("Network error: " + e.Message);
                 Debug.LogError("[BootAutoStarter] " + e);
             }
         }

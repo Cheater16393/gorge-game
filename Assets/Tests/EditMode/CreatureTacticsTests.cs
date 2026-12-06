@@ -62,29 +62,29 @@ namespace Gorge.Tests {
         }
         [Test] public void PlayerHysteresis_NoFlipFlopAtTheWall()
         {
-            // Игрок явно ближе — переключаемся на него
+            // Player clearly closer — switch to him
             var s = S(false, true, true, walls: 10, player: 5);
             Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Wall, s));
-            // Дистанции сравнялись (игрок за стеной «близко», путь через дверь) —
-            // гистерезис держит игрока, флипа нет
+            // Distances evened out (player 'close' behind a wall, path through the door) —
+            // hysteresis keeps the player, no flip
             s.hadGoal = true; s.goal = CreatureGoal.Player; s.toPlayer = 9;
             Assert.AreEqual(CreatureGoal.Player, CreatureTactics.Choose(CreatureRole.Wall, s));
-            // Своя цель стала явно ближе — отпускаем игрока
+            // Own target became clearly closer — drop the player
             s.toWalls = 5;
             Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, s));
         }
         [Test] public void PlayerBarelyCloser_NoHistory_KeepsOwnGoal()
         {
-            // Без истории игрок должен быть ЯВНО ближе (×0.7), а не чуть-чуть
+            // Without history the player must be CLEARLY closer (x0.7), not marginally
             var s = S(false, true, true, walls: 10, player: 8);
             Assert.AreEqual(CreatureGoal.Walls, CreatureTactics.Choose(CreatureRole.Wall, s));
         }
 
         [Test] public void Engage_NoClearShot_NeverStops()
         {
-            // Баг «замирание за стеной»: игрок в дистанции удара, но за сплошной
-            // стеной — тварь НЕ должна вставать: иначе стоит вечно, не бьёт
-            // и не обходит. Без чистой прямой engaged не включается.
+            // The 'freezing behind a wall' bug: player within strike range but behind
+            // a solid wall — the creature must NOT stop: it would stand forever, never
+            // hitting and never flanking. Without a clear line engaged does not engage.
             Assert.IsFalse(CreatureTactics.Engaged(false, 1.5f, 2f, true, false));
         }
         [Test] public void Engage_ClearShot_InRange_Stops()
@@ -97,8 +97,8 @@ namespace Gorge.Tests {
             => Assert.IsFalse(CreatureTactics.Engaged(true, 1.5f, 2f, false, true));
         [Test] public void Engaged_LosesClearShot_Resumes()
         {
-            // Игрок нырнул за колонну посреди боя — тварь снова двигается,
-            // а не стоит столбом у преграды
+            // The player ducked behind a column mid-fight — the creature moves again
+            // instead of standing like a post at the barrier
             Assert.IsFalse(CreatureTactics.Engaged(true, 1.5f, 2f, true, false));
         }
 

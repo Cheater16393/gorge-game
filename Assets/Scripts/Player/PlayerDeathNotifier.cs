@@ -4,8 +4,8 @@ using Gorge.Combat;
 
 namespace Gorge.Player
 {
-    // Связка для PlayerRig: смерть здоровья игрока = провал забега.
-    // На существах HealthBehaviour без этого компонента — они не кончают забег.
+    // Wiring for PlayerRig: player health death = run failed.
+    // Creatures have HealthBehaviour without this component — they do not end the run.
     [RequireComponent(typeof(HealthBehaviour))]
     public class PlayerDeathNotifier : MonoBehaviour
     {

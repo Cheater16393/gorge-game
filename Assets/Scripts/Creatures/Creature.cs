@@ -6,19 +6,19 @@ using Gorge.Combat;
 
 namespace Gorge.Creatures
 {
-    // Тварь: идёт по NavMesh к ближайшей цели (пост или игрок), бьёт в радиусе.
-    // Логика выбора цели — чистый Targeting, покрыт тестами.
+    // Creature: walks the NavMesh to the nearest target (post or player), hits within radius.
+    // Target selection logic is the pure Targeting class, covered by tests.
     [RequireComponent(typeof(NavMeshAgent))]
     public class Creature : MonoBehaviour
     {
         [SerializeField] float attackRange = 2f;
-        // Урон по структурам (стены/дверь/сердце). По игроку — отдельное поле:
-        // Claude ослабил ради баланса двери, игрок не должен был пострадать.
+        // Damage to structures (walls/door/heart). Player damage is a separate field:
+        // Claude lowered it for door balance; the player must not suffer from that.
         [SerializeField] float attackDamage = 10f;
         [SerializeField] float attackDamagePlayer = 12f;
         [SerializeField] float attackInterval = 1f;
 
-        [Header("Подвижка по фильму: рывки, зигзаг, рой, бросок")]
+        [Header("Film-style motion: bursts, zigzag, swarm, lunge")]
         [SerializeField] float paceBurstTime = 1.6f;
         [SerializeField] float pacePauseTime = 0.5f;
         [SerializeField] float pacePauseFactor = 0.15f;
@@ -37,7 +37,7 @@ namespace Gorge.Creatures
         [SerializeField] float lungeLeapTime = 0.45f;
         [SerializeField] float stuckTimeout = 2.5f;
 
-        // Реестр живых тварей для роя. Симуляция только на хосте — статики хватает.
+        // Registry of living creatures for the swarm. Simulation runs only on the host — statics suffice.
         static readonly System.Collections.Generic.List<Creature> _swarm = new();
 
         float _phase;
@@ -65,10 +65,10 @@ namespace Gorge.Creatures
         bool _hadGoal, _engaged;
         bool _brokeIn;
         [SerializeField] float heartDamageMultiplier = 2f;
-        // До какой высоты над основанием сердца тварь ещё достаёт его:
-        // чуть выше верха зоны сердца, много ниже любого верхнего этажа.
+        // Up to what height above the heart base a creature can still reach it:
+        // slightly above the heart zone top, well below any upper floor.
         const float HeartReachHeight = 2.5f;
-        // Насколько далеко от цели искать навмеш: заметно меньше высоты этажа.
+        // How far from the target to look for navmesh: noticeably less than a floor height.
         const float PathSnap = 1f;
         NavMeshPath _path;
         Vector3? _playerSpot;
@@ -98,7 +98,7 @@ namespace Gorge.Creatures
         void OnEnable() => _swarm.Add(this);
         void OnDisable() => _swarm.Remove(this);
 
-        // Позиции живых соседей для роя — в переиспользуемый буфер, без аллокаций.
+        // Positions of living neighbours for the swarm — into a reused buffer, no allocations.
         int GatherNeighbors()
         {
             int n = 0;
@@ -113,7 +113,7 @@ namespace Gorge.Creatures
 
         void Update()
         {
-            // Симуляция твари — только на хосте; клиент видит NetworkTransform.
+            // Creature simulation runs only on the host; the client sees the NetworkTransform.
             if (!NetGuard.HostLike) return;
             if (_health.Dead || _director == null) return;
 
@@ -121,7 +121,7 @@ namespace Gorge.Creatures
             if (fort != null) { UpdateFortress(fort); return; }
 
             float dp = HitZones.DistanceTo(_postT, transform.position, out var postAim);
-            // Игрока может не быть (его сторона пуста/отключился) — идём к посту.
+            // There may be no player (his side empty/disconnected) — head for the post.
             float dl = _playerT != null
                 ? Vector3.Distance(transform.position, _playerT.position)
                 : float.MaxValue;
@@ -142,12 +142,12 @@ namespace Gorge.Creatures
             else
             {
                 _agent.isStopped = false;
-                // Пост: цель — ближайшая точка контура крепости (центр в дыре навмеша).
+                // Post: the target is the nearest fortress perimeter point (the centre sits in a navmesh hole).
                 _agent.SetDestination(atPlayer ? targetT.position : postAim);
             }
         }
 
-        // Крепостная ветка: роли решают — стены, дверь, сердце или охота.
+        // Fortress branch: roles decide — walls, door, heart or hunt.
         void UpdateFortress(Gorge.Combat.Fortress fort)
         {
             Vector3 pos = transform.position;
@@ -168,9 +168,9 @@ namespace Gorge.Creatures
             Vector3 heartAim = pos;
             if (fort.Heart != null)
             {
-                // Зоны меряются по горизонтали, поэтому высоту добавляем сами:
-                // с верхних этажей сердце не достать, и идти надо на его этаж,
-                // а не в точку над ним.
+                // Zones are measured horizontally, so we add the height ourselves:
+                // the heart cannot be reached from upper floors; the creature must walk
+                // to its floor, not to a point above it.
                 float flat = HitZones.DistanceTo(fort.Heart, pos, out heartAim);
                 float above = Mathf.Max(0f, pos.y - fort.Heart.position.y - HeartReachHeight);
                 toHeart = Mathf.Sqrt(flat * flat + above * above);
@@ -188,15 +188,15 @@ namespace Gorge.Creatures
                 hadGoal = _hadGoal, goal = _goal,
                 toWalls = toWalls, toDoor = toDoor, toHeart = toHeart, toPlayer = toPlayer
             };
-            // Обе цели внутри — сравниваем, сколько до них идти. По прямой
-            // (сквозь пол и перегородки) пути могут вести в разные стороны:
-            // шаг к «ближней» делает ближней другую, и тварь мечется.
-            // sit — только для выбора; дистанции удара остаются прямыми.
+            // Both targets inside — compare walking distances. Straight-line paths
+            // (through floors and partitions) can lead opposite ways: a step toward the
+            // 'nearer' one makes the other nearer, and the creature dithers.
+            // sit — used only for selection; strike distances stay straight-line.
             if (inside && playerInside && _role != CreatureRole.Hunter && fort.Heart != null)
             {
                 var heartPoint = fort.HeartApproach != null ? fort.HeartApproach.position : heartAim;
-                // Игрока может на миг оторвать от пола (вытолкнула толпа) —
-                // тогда меряем путь до места, где он стоял в последний раз.
+                // The player can be lifted off the floor for a moment (shoved by the crowd) —
+                // then we measure the path to where he last stood.
                 if (TryOnNavMesh(_playerT.position, out var onFloor)) _playerSpot = onFloor;
                 if (_playerSpot.HasValue
                     && TryWalkDistance(_playerSpot.Value, out float walkToPlayer)
@@ -219,8 +219,8 @@ namespace Gorge.Creatures
             {
                 case CreatureGoal.Walls:
                     targetD = _postD; goalDist = toWalls;
-                    // Точка прицела, отодвинутая наружу от оси поста: ближайший
-                    // навмеш может лежать внутри стены.
+                    // Aim point pushed outward from the post axis: the nearest navmesh
+                    // may lie inside the wall.
                     var outDir = (wallsAim - _postT.position);
                     outDir.y = 0f;
                     dest = wallsAim + (outDir.sqrMagnitude > 0.001f ? outDir.normalized * 0.6f : Vector3.zero);
@@ -230,43 +230,43 @@ namespace Gorge.Creatures
                     goalDist = toDoor; dest = doorOut;
                     break;
                 case CreatureGoal.Heart:
-                    // Сердце бьют только изнутри: снаружи продолжаем идти,
-                    // даже если зона близко за стеной. Цель — точка подхода,
-                    // без неё — прежняя точка прицела на высоте сердца.
+                    // The heart is hit only from inside: from outside keep walking,
+                    // even if the zone is close behind the wall. The target is the approach point;
+                    // without it — the former aim point at heart height.
                     if (inside) targetD = _postD;
                     goalDist = toHeart;
                     dest = fort.HeartApproach != null ? fort.HeartApproach.position : heartAim;
                     mult = heartDamageMultiplier;
                     break;
                 default: // Player
-                    // Бить только по одну сторону стен. Открытый проём влияет
-                    // лишь на выбор цели: через него тварь сначала заходит,
-                    // а пока она по другую сторону — продолжает идти.
+                    // Strike only from one side of walls. An open doorway affects
+                    // only target selection: the creature walks in through it first,
+                    // and while it is on the other side — keeps walking.
                     if (inside == playerInside) { targetD = _playerD; }
                     goalDist = toPlayer; dest = hasPlayer ? _playerT.position : pos;
                     break;
             }
 
-            // Гистерезис дистанции удара: начинаем бить в attackRange, а
-            // перестаём только отойдя на +0.4. Иначе толпа выталкивает тварь
-            // из дистанции и обратно — она мечется беги/замри, не нанося ударов.
-            // Остановка требует чистой прямой до игрока: без неё тварь вставала
-            // у сплошной стены навсегда — бить не может, идти не может.
+            // Strike-distance hysteresis: start hitting at attackRange, stop only
+            // after being pushed +0.4 beyond it. Otherwise the crowd pushes the creature
+            // in and out of range — it dithers run/freeze without landing hits.
+            // Stopping requires a clear line to the player: without it the creature stood
+            // at a solid wall forever — cannot hit, cannot walk.
             bool clear = targetD != _playerD || ClearShot(_playerT);
             _engaged = CreatureTactics.Engaged(_engaged, goalDist, attackRange, targetD != null, clear);
 
             float now = Time.time;
-            // Сторож застревания: копим сдвиг за окно, а не меряем кадр — иначе
-            // на высоком fps идущая тварь «застревает» (шаг кадра меньше порога).
-            // Порог сброса — полметра любого перемещения: живое движение.
+            // Stuck watchdog: accumulate displacement over the window instead of measuring
+            // per frame — otherwise at high fps a walking creature 'gets stuck' (frame step below threshold).
+            // Reset threshold — half a metre of any movement: living motion.
             _accumMove += Vector3.Distance(pos, _lastPos);
             _idleTime += Time.deltaTime;
             if (_accumMove > 0.5f) { _accumMove = 0f; _idleTime = 0f; }
             _lastPos = pos;
 
-            // Бросок: короткий замер (приседание) и прыжок-ускорение. Только по
-            // игроку и только при чистой прямой — как удар. В фильме тварь не
-            // машет лапами стоя, а наваливается всем телом.
+            // Lunge: a brief freeze (crouch) then a leaping acceleration. Only at the
+            // player and only with a clear line — like the strike. In the film the creature
+            // does not flail while standing — it slams with its whole body.
             if (_lunge == LungePhase.None && !_engaged && targetD == _playerD
                 && CreatureMotion.ShouldLunge(goalDist, lungeMin, lungeMax, clear, now, _lungeCdEnd))
             {
@@ -281,9 +281,9 @@ namespace Gorge.Creatures
                 _agent.isStopped = true;
                 if (Time.time >= _nextAttack)
                 {
-                    // Игрока бьём только при чистой прямой: перегородки башни
-                    // считаются «внутри», но урона сквозь них быть не должно.
-                    if (targetD == _playerD && !ClearShot(_playerT)) { /* преграда — ждём */ }
+                    // The player is hit only with a clear line: tower partitions count as
+                    // 'inside', but no damage may pass through them.
+                    if (targetD == _playerD && !ClearShot(_playerT)) { /* blocked — wait */ }
                     else
                     {
                         _nextAttack = Time.time + attackInterval;
@@ -293,7 +293,7 @@ namespace Gorge.Creatures
             }
             else if (_lunge == LungePhase.Windup)
             {
-                // Замер перед прыжком — визуально приседание. Стоим, но недолго.
+                // The freeze before the leap — visually a crouch. Standing, but briefly.
                 _agent.isStopped = true;
                 if (now >= _lungeUntil)
                 {
@@ -314,8 +314,8 @@ namespace Gorge.Creatures
             }
             else
             {
-                // Обычное движение: темп рывками, зигзаг к цели, стягивание в рой.
-                // В упоре (затухание) тварь не виляет и не тянется к соседям — бьёт.
+                // Normal movement: burst pacing, zigzag toward the target, swarm pull.
+                // Point blank (decay) the creature neither weaves nor pulls to neighbours — it hits.
                 _agent.isStopped = false;
                 Vector3 finalDest = dest;
                 Vector3 flat = dest - pos;
@@ -332,10 +332,10 @@ namespace Gorge.Creatures
                 finalDest += CreatureMotion.CohesionOffset(pos, _neighborBuf, nn,
                     cohesionRadius, cohesionStrength, cohesionCap) * nearFade;
 
-                // Сторож: не двигается и не бьёт — сдвигаем цель вбок, прямая
-                // повторная прокладка упирается в ту же стену. Сдвиг живёт
-                // полторы секунды, а не один кадр — иначе следующий кадр
-                // возвращает прежнюю цель и стена снова побеждает.
+                // Watchdog: not moving and not hitting — shift the target sideways; a straight
+                // re-path hits the same wall. The shift lives for a second and a half,
+                // not one frame — otherwise the next frame restores the old target
+                // and the wall wins again.
                 if (CreatureMotion.Stuck(_idleTime, false, stuckTimeout))
                 {
                     _idleTime = 0f;
@@ -353,8 +353,8 @@ namespace Gorge.Creatures
             }
         }
 
-        // Прямая видимость игрока для удара: луч от груди твари к центру
-        // игрока. Первое попадание должно быть самим игроком.
+        // Clear line to the player for the strike: ray from the creature's chest
+        // to the player's centre. The first hit must be the player himself.
         bool ClearShot(Transform player)
         {
             if (player == null) return false;
@@ -363,7 +363,7 @@ namespace Gorge.Creatures
             if (Physics.Linecast(from, to, out var hit, Physics.AllLayers, QueryTriggerInteraction.Ignore))
                 return hit.collider.transform.IsChildOf(player)
                     || hit.collider.transform == player;
-            return true; // ничего не встретило — путь чист
+            return true; // nothing hit — the path is clear
         }
 
         bool TryOnNavMesh(Vector3 point, out Vector3 spot)
@@ -373,8 +373,8 @@ namespace Gorge.Creatures
             return found;
         }
 
-        // Длина пути по навмешу до точки на нём. false — пути до конца нет
-        // (цель отрезана): тогда сравнивать надо обе цели по прямой.
+        // Navmesh path length to a point on it. false — no full path
+        // (target cut off): then compare both targets straight-line.
         bool TryWalkDistance(Vector3 spot, out float length)
         {
             length = 0f;
@@ -399,16 +399,16 @@ namespace Gorge.Creatures
         {
             Gorge.Core.RunStatsTracker.Current.NotifyCreatureDied();
             _director?.NotifyCreatureDied();
-            // Труп — часть земли: коллайдеры выключаем (выстрелы не упираются
-            // в мёртвое тело), агент выключаем (не преграда для живых).
+            // The corpse is part of the ground: colliders off (shots do not stop
+            // at dead flesh), agent off (no obstacle for the living).
             foreach (var col in GetComponentsInChildren<Collider>())
                 col.enabled = false;
             if (_agent.isOnNavMesh) _agent.isStopped = true;
             _agent.enabled = false;
-            // Спавненный NetworkObject нельзя Destroy — клиент получит сироту.
-            // Despawn убирает объект у всех (визуальный труп — TODO фазы 5).
+            // A spawned NetworkObject must not be Destroyed — the client would get an orphan.
+            // Despawn removes the object everywhere (visual corpse — phase 5 TODO).
             var netObj = GetComponent<NetworkObject>();
-            // Задержка — чтобы анимация смерти успела проиграться до исчезновения.
+            // The delay lets the death animation finish before despawn.
             if (netObj != null && netObj.IsSpawned && NetGuard.HostLike)
                 Invoke(nameof(DespawnNow), 2.5f);
             else if (NetworkManager.Singleton == null)

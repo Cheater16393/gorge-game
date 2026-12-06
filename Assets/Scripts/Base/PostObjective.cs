@@ -4,8 +4,8 @@ using Gorge.Combat;
 
 namespace Gorge.Base
 {
-    // Пост: IDamageable с Integrity; смерть поста = провал забега.
-    // Оборачивает HealthBehaviour — логика покрыта HealthTests/GameLoopTests.
+    // Post: IDamageable with Integrity; post death = run failed.
+    // Wraps HealthBehaviour — logic covered by HealthTests/GameLoopTests.
     [RequireComponent(typeof(HealthBehaviour))]
     public class PostObjective : MonoBehaviour
     {

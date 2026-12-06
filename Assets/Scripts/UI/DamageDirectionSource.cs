@@ -5,10 +5,10 @@ using Gorge.Creatures;
 
 namespace Gorge.UI
 {
-    // Направление урона без изменения сетевого пайплайна: твари бьют в melee,
-    // поэтому при уроне локальному игроку источник — ближайшая живая тварь.
-    // Висит рядом с DamageDirectionIndicator на HUD. Риг игрока спавнится
-    // уже после старта сцены, поэтому ищем его в рантайме, пока не найдём.
+    // Damage direction without changing the network pipeline: creatures hit in
+    // melee, so when the local player is damaged the source is the nearest living creature.
+    // Sits next to DamageDirectionIndicator on the HUD. The player rig spawns
+    // after scene start, so we search for it at runtime until found.
     public class DamageDirectionSource : MonoBehaviour
     {
         [SerializeField] DamageDirectionIndicator indicator = null;
@@ -31,7 +31,7 @@ namespace Gorge.UI
             _subscribed.Damaged += OnDamaged;
         }
 
-        // Тот же признак «свой игрок», что и в HudBinder.
+        // The same 'own player' test as in HudBinder.
         static HealthBehaviour FindLocalRigHealth()
         {
             foreach (var no in FindObjectsByType<NetworkObject>(FindObjectsSortMode.None))

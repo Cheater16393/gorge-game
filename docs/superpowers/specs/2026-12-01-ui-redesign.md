@@ -1,66 +1,67 @@
-# Полная переделка UI — дизайн-док
+# Complete UI rework — design doc
 
-Дата: 2026-12-01. Статус: на утверждении у пользователя.
+Date: 2026-12-01. Status: awaiting user approval.
 
-## Рамки
+## Scope
 
-Переделывается ВЕСЬ UI. Компас не трогаем — пользователь позже скажет, что в нём доделать.
+The ENTIRE UI is reworked. The compass is left alone — the user will later say what to finish in it.
 
-**Стилевое направление: The Last of Us Part I — главное меню** (референс утверждён
-пользователем по видео, rutube d0b28c3ac88ec1304e2373a3ede8cb7d):
+**Style direction: The Last of Us Part I — main menu** (reference approved
+by the user from video):
 
-- Кнопки — чистый текст БЕЗ рамок: заглавные буквы, мелкий лёгкий гротеск (Inter Light),
-  серовато-белые; активный пункт ярче. Рамки из первого эскиза отменяются.
-- Сцена занимает ВЕСЬ кадр, меню лежит на тёмной части: компоновка сцены делается так,
-  чтобы левая треть была в глубокой тени/сумраке — колонка меню поверх неё.
-- Мелкая строка-описание под пунктами меню, поясняет выбранный.
-- Единственный тёплый источник света в холодной сцене: для Gorge — огонёк в окне
-  крепости против пасмурного дождя (прямой аналог закатного окна TLOU).
-- Живость сцены едва заметна: дождь, колыхание деревьев — дыхание, не действие.
-- Стиль слоем: структура экранов от него не зависит, скин правится без переделки каркаса.
+- Buttons are plain text WITHOUT frames: capital letters, small light grotesque (Inter Light),
+  grayish-white; the active item is brighter. The frames from the first sketch are cancelled.
+- The scene fills the WHOLE frame, the menu lies on its dark part: the scene is composed so
+  that the left third is in deep shadow/dusk — the menu column goes over it.
+- A small description line under the menu items explains the selected one.
+- The single warm light source in a cold scene: for Gorge — a firelight in the fortress
+  window against the overcast rain (a direct analogue of TLOU's sunset window).
+- The scene's liveliness is barely noticeable: rain, swaying trees — breathing, not action.
+- Style as a layer: the screen structure does not depend on it; the skin can be re-done
+  without reworking the skeleton.
 
-## Главное меню — живая сцена
+## Main menu — a living scene
 
-Компоновка по эскизу пользователя: колонка кнопок слева, башня справа.
+Layout per the user's sketch: button column on the left, tower on the right.
 
-- **Отдельная сцена MenuScene** (не игровая): крепость под углом ~3/4, кругом лес
-  (деревья из ассетов 3D-сессии), пасмурная погода, дождь, серый холодный свет.
-  Камера неподвижна или с очень медленным дрейфом. Никакой игровой логики в сцене —
-  только постановка: модель башни, деревья, дождь (particle system), свет, туман.
-- **Кнопки слева сверху вниз**: название игры над ними, «играть», «мультиплеер»,
-  «настройки», «выход» оторван вниз.
-- Переход меню → игра: затемнение, загрузка игровой сцены.
+- **A separate MenuScene** (not the gameplay one): the fortress at a ~3/4 angle, forest
+  all around (trees from the 3D session assets), overcast weather, rain, cold gray light.
+  Camera static or with a very slow drift. No gameplay logic in the scene —
+  only staging: tower model, trees, rain (particle system), light, fog.
+- **Buttons top to bottom on the left**: game title above them, "play", "multiplayer",
+  "settings", "quit" detached at the bottom.
+- Menu -> game transition: fade to black, load the game scene.
 
-## Потоки
+## Flows
 
-- **Играть** = соло. Сразу запуск игры: host-режим без ожидания напарника
-  (соло уже работает как host — поток тот же, просто без клиента).
-- **Мультиплеер** = дуо. Простейшая панель: «создать игру» / «подключиться».
-  Создать — host + показ свой IP/ожидание («напарник подключается…», кнопка начать
-  или автостарт при входе второго). Подключиться — поле ввода IP. Никаких списков
-  серверов, лобби-чатов, готовности — двое по прямому IP.
-- **Пауза** (Esc в игре): продолжить / настройки / выйти в меню. В коопе игра
-  НЕ останавливается — пауза это просто оверлей (как в кооп-играх: мир живёт).
-- **Игра окончена**: итог (победа/поражение уже есть как событие), статистика
-  минимальная — дни продержались, тварей убито; кнопки: заново / в меню.
-- **Настройки** минимальный жизнеспособный набор: громкость, чувствительность мыши,
-  полноэкранный/оконный, качество теней (высоко/низко). Сохранение в файл настроек.
+- **Play** = solo. Launches the game at once: host mode without waiting for a partner
+  (solo already works as host — same flow, just without a client).
+- **Multiplayer** = duo. Simplest panel: "create game" / "join".
+  Create — host + show own IP/waiting ("partner is connecting...", a start button
+  or auto-start when the second enters). Join — an IP input field. No server
+  lists, lobby chats, readiness — two players over direct IP.
+- **Pause** (Esc in game): resume / settings / quit to menu. In co-op the game
+  does NOT stop — pause is just an overlay (as in co-op games: the world lives on).
+- **Game over**: outcome (victory/defeat already exists as an event), minimal
+  statistics — days survived, creatures killed; buttons: restart / to menu.
+- **Settings** minimal viable set: volume, mouse sensitivity,
+  fullscreen/windowed, shadow quality (high/low). Saved to a settings file.
 
-## HUD (отдельным этапом после меню-потока)
+## HUD (a separate stage after the menu flow)
 
-Доводка боевого HUD в том же стиле: здоровье, патроны, состояние крепости/двери
-сегментными тиками, таймер фазы, состояние напарника. Компас — после правок
-пользователя. Детали HUD расписываются когда дойдём — в этот документ не входит.
+Finishing the combat HUD in the same style: health, ammo, fortress/door state
+in segment ticks, phase timer, partner state. Compass — after the user's edits.
+HUD details are specified when we get there — not part of this document.
 
-## Что НЕ входит
+## What is NOT included
 
-Сервер-браузер, Steam-лобби, аватарки, инвентарь, магазин, достижения, туториал,
-локализация (всё на русском, как сейчас), реконнект при обрыве.
+Server browser, Steam lobby, avatars, inventory, store, achievements, tutorial,
+localization, reconnect on disconnect.
 
-## Технические границы
+## Technical boundaries
 
-- MenuScene — чистая постановка, ноль игровых систем; запускается первой при старте игры.
-- Дождь/погода живут только в MenuScene — игровую сцену погодой не грузим
-  (отдельный вопрос на потом, не в этом документе).
-- Сцена меню — зона Claude по договорённости; постановка света/дождя/камеры
-  делается совместно или по его слоту, логика экранов — код (зона Devin).
+- MenuScene is pure staging, zero gameplay systems; it launches first at game start.
+- Rain/weather live only in MenuScene — the game scene is not loaded with weather
+  (a separate question for later, not in this document).
+- The menu scene is Claude's zone by agreement; staging of light/rain/camera
+  is done jointly or in his slot, screen logic is code (Devin's zone).

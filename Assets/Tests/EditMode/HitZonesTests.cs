@@ -100,7 +100,7 @@ namespace Gorge.Tests {
         public void WallCloserThanPlayer_FortressIsChosen()
         {
             Fortress();
-            var wall = Distance(new Vector3(0, 0, 12), out _); // 2.4 м до стены, 12 м до оси
+            var wall = Distance(new Vector3(0, 0, 12), out _); // 2.4 m to the wall, 12 m to the axis
             Assert.That(Targeting.Nearest(wall, 4f), Is.EqualTo(CreatureTarget.Post));
         }
     }

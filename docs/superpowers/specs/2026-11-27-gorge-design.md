@@ -1,146 +1,145 @@
-# «Ущелье» (рабочее название) — дизайн-документ
+# "Gorge" (working title) — design document
 
-Дата: 2026-11-27. Статус: утверждён (2026-11-27).
+Date: 2026-11-27. Status: approved (2026-11-27).
 
-## Зачем
+## Why
 
-Игра для двоих с режимом соло по мотивам фильма «Ущелье» (2025).
-Команда: 2 разработчика + AI-агенты. IP фильма не используем:
-своё название, свои герои, своя предыстория ущелья — берём только
-жанровую рамку (двое у пропасти, твари из тумана, спуск).
+A game for two with a solo mode, inspired by the film "The Gorge" (2025).
+Team: 2 developers + AI agents. The film's IP is not used:
+own title, own heroes, own backstory of the gorge — we take only
+the genre frame (two people at a chasm, creatures from the fog, the descent).
 
-## Суть
+## Essence
 
-Двое оперативников охраняют противоположные стороны ущелья.
-FPS со свободным перемещением по своей стороне. Цикл:
+Two operatives guard opposite sides of the gorge.
+FPS with free movement within one's own side. The cycle:
 
-- **День** — разведка территории, сбор припасов, мины, ловушки,
-  починка турелей, обмен сигналами с напарником через пропасть.
-- **Ночь** — оборона: волны тварей лезут из тумана наверх по обеим
-  стенам. Стреляешь и по своей стороне вблизи, и по стене напарника
-  через пропасть в прицел — прикрываете друг друга.
+- **Day** — scouting the territory, gathering supplies, mines, traps,
+  turret repair, exchanging signals with the partner across the chasm.
+- **Night** — defence: creature waves climb out of the fog up both
+  walls. You shoot both at your own side up close and at the partner's
+  wall across the chasm through the scope — covering each other.
 
-Одна жизнь на забег: возрождения и поднятия нет.
+One life per run: no respawning or reviving.
 
-Кампания ~7 дневных циклов с событиями между днями и нарастающей
-сложностью. Финал — спуск в ущелье: полноценная глава (~час),
-в коопе оба игрока впервые в одном пространстве; в соло — один.
-Смена жанра: из обороны в хоррор-исследование.
+A campaign of ~7 day cycles with events between days and rising
+difficulty. The finale — the descent into the gorge: a full chapter (~hour),
+in co-op both players share one space for the first time; in solo — alone.
+A genre shift: from defence to horror exploration.
 
-## Цели
+## Goals
 
-- Кооп на 2 игрока, host-client через Unity Relay по коду.
-- Соло-режим: та же петля, вторая сторона скрыта туманом, напарника нет.
-- Изоляция сторон: пересечься нельзя до финала; напарник виден
-  только через пропасть в прицел.
-- Перекрёстное прикрытие: твари на стороне напарника симулируются,
-  видимы и убиваются твоими выстрелами — и наоборот.
-- Механика связи в коопе: сигналы и знаки как игровые действия;
-  «уровень связи» открывает синергию (пометка целей в прицеле,
-  совместные выстрелы, переброска припасов по грузовому зиплайну).
-- Финал-спуск как вторая глава и кульминация игры.
+- Co-op for 2 players, host-client through Unity Relay by code.
+- Solo mode: the same loop, the second side hidden by fog, no partner.
+- Isolation of sides: no crossing until the finale; the partner is visible
+  only across the chasm through the scope.
+- Cross-cover: creatures on the partner's side are simulated,
+  visible and killable by your shots — and vice versa.
+- Communication mechanics in co-op: signals and signs as gameplay actions;
+  a "connection level" unlocks synergy (target marking in the scope,
+  joint shots, supply transfer over a cargo zipline).
+- The descent finale as the second chapter and the game's climax.
 
-## Не-цели (пока)
+## Non-goals (for now)
 
-- Бесконечный режим, PvP, больше двух игроков.
-- ИИ-напарник в соло (решение команды — туман вместо него).
-- Возрождение, поднятие, реанимация — одна жизнь, точка.
-- Выделенные серверы, матчмейкинг.
+- Endless mode, PvP, more than two players.
+- AI partner in solo (team decision — fog instead).
+- Respawning, reviving, reanimation — one life, period.
+- Dedicated servers, matchmaking.
 
-## Анти-цели
+## Anti-goals
 
-- Ничего из IP фильма: ни названия, ни имён, ни сюжета один-в-один.
-- Неткод до рабочей соло-петли (но архитектура под него — сразу).
-- Открытый мир: сторона игрока — компактный огороженный участок
-  (вышка, минные поля, точки припасов).
+- Nothing from the film's IP: neither title, nor names, nor plot one-to-one.
+- Netcode before a working solo loop (but the architecture for it — from day one).
+- Open world: the player's side is a compact fenced plot
+  (tower, minefields, supply points).
 
-## Ограничения
+## Constraints
 
-- Unity 6.3 LTS, точная версия **6000.3.10f1** (под версию напарника).
-- Команда из двух человек; объём работ — под вертикальный срез сначала.
+- Unity 6.3 LTS, exact version **6000.3.10f1** (matching the partner's version).
+- A two-person team; work volume — for a vertical slice first.
 
-## Подходы (что рассматривали)
+## Approaches (what was considered)
 
-| Решение | Варианты | Выбрали | Почему |
+| Decision | Options | Chosen | Why |
 |---|---|---|---|
-| Точка зрения | прицел-only / свободный FPS / вид сверху | свободный FPS | фантазия фильма; цена выше — приняли осознанно |
-| Соло-режим | ИИ-напарник / туман скрывает вторую сторону | туман | ИИ-компаньон — самая дорогая система; туман бесплатен и атмосферен |
-| Структура | кампания со спуском / бесконечная оборона | кампания | спуск — обещание игры; бесконечность можно добавить потом |
-| Ядро стрельбы | только своя стена / только чужая / обе | **обе** | полная фантазия фильма: прикрываете друг друга через пропасть |
-| Смерть | рестарт ночи / одна жизнь на ночь / **одна жизнь на забег** | одна жизнь | решение команды; максимальные ставки |
-| Спуск | эпизод 20–30 мин / **полная глава ~час** | полная глава | решение команды; дороже — отдельная фаза |
-| Неткод | NGO + Relay / Mirror / Photon / dedicated | NGO + Relay | 2 игрока, без сервера, бесплатного лимита хватит |
+| Viewpoint | scope-only / free FPS / top-down | free FPS | the film's fantasy; higher cost — accepted knowingly |
+| Solo mode | AI partner / fog hides the second side | fog | an AI companion is the most expensive system; fog is free and atmospheric |
+| Structure | campaign with descent / endless defence | campaign | the descent is the game's promise; endless can be added later |
+| Shooting core | own wall only / other wall only / both | **both** | the full film fantasy: covering each other across the chasm |
+| Death | night restart / one life per night / **one life per run** | one life | team decision; maximum stakes |
+| Descent | 20-30 min episode / **full ~hour chapter** | full chapter | team decision; more expensive — a separate phase |
+| Netcode | NGO + Relay / Mirror / Photon / dedicated | NGO + Relay | 2 players, no server, free tier suffices |
 
-## Решённые части «как»
+## Resolved parts of the "how"
 
-- **Стек:** Unity 6000.3.10f1, URP, Netcode for GameObjects,
+- **Stack:** Unity 6000.3.10f1, URP, Netcode for GameObjects,
   Unity Relay/Lobby.
-- **Порядок разработки:**
-  1. Соло-вертикальный срез: одна сторона, один день/ночь цикл,
-     стрельба, ловушки/мины, один тип твари.
-  2. Неткод и кооп: вторая сторона, синхронизация, перекрёстное
-     прикрытие, сигналы.
-  3. Контент кампании: дни, события, кривая сложности.
-  4. Финал-спуск (отдельная полноценная глава).
-  5. Полировка, звук, баланс.
-- **Архитектура:** netcode-ready с первого дня — состояние мира
-  и события через слои, которые потом заворачиваются в
-  NetworkBehaviour без переделок; вся логика не привязана к
-  «одному игроку».
-- **Бой:** твари лезут по обеим стенам; игрок стреляет по своей
-  стороне вблизи и по стороне напарника через пропасть.
-  Симуляция чужой стороны — обязательная часть неткода, её и
-  проверяем в срезе (в соло — только своя стена).
-- **Смерть:** одна жизнь на забег, без возрождения. В соло смерть =
-  конец забега. В коопе — общая судьба: падение любого = провал
-  миссии для обоих (толкование агента — подтвердить). Запасной
-  клапан, если хардкор задушит: рестарт с утра текущего дня.
-- **Защищаем:** себя и пост (HP у вышки/объекта); прорыв тварей
-  к посту снижает HP. *(Решение агента.)*
-- **Стороны зеркальные на старте:** урон, вооружение, экипировка
-  и база одинаковые. Асимметрия рождается из прокачки: очки
-  распределяются поровну, ветка улучшений общая, но каждый игрок
-  тратит свои очки сам — кто-то в оружие, кто-то в базу.
-  *(Решение команды.)* Следствие при перекрёстном прикрытии:
-  билды создают взаимозависимость — «снайпер» и «инженер»
-  усиливают друг друга.
-- **База персистентна между днями:** урон, мины, ремонт и апгрейды
-  копятся всю кампанию; сохранение между днями. *(Решение агента:
-  иначе ремонт и дневная фаза теряют смысл.)*
-- **«Уровень связи» — бонус, не обязательный прогресс:** пара,
-  которая не сигналит, не упирается в стену; бонусы ускоряют.
-  *(Решение агента: обязательная связь враждебна к случайным
-  парам и не имеет аналога в соло.)*
-- **Зиплайн — только грузовой:** припасы и снаряжение через
-  пропасть; людей не возит — правило изоляции не ломаем.
-  *(Решение агента.)*
-- **События между днями:** в основном нарратив (рация, записи,
-  находки) + редкие скриптованные вставки в геймплей (ранняя
-  волна, сброс припасов). *(Решение агента.)*
-- **Соло = подмножество коопа:** нет второй стороны и напарника,
-  волны идут только на сторону игрока, история — через рацию,
-  записи и находки. Опционально: скриптованные «сигналы из тумана»
-  (звуки, вспышки) без симуляции напарника.
+- **Development order:**
+  1. Solo vertical slice: one side, one day/night cycle,
+     shooting, traps/mines, one creature type.
+  2. Netcode and co-op: second side, synchronization, cross-cover,
+     signals.
+  3. Campaign content: days, events, difficulty curve.
+  4. The descent finale (a separate full chapter).
+  5. Polish, sound, balance.
+- **Architecture:** netcode-ready from day one — world state
+  and events through layers that later wrap into
+  NetworkBehaviour without rework; no logic tied to
+  "one player".
+- **Combat:** creatures climb both walls; the player shoots at his own
+  side up close and at the partner's side across the chasm.
+  Simulation of the other side — a mandatory part of the netcode, and
+  it is what the slice verifies (in solo — only your own wall).
+- **Death:** one life per run, no respawn. In solo death =
+  end of run. In co-op — shared fate: anyone's fall = mission
+  failure for both (agent's interpretation — to be confirmed). Escape
+  valve if hardcore suffocates: restart from the current day's morning.
+- **What we defend:** oneself and the post (HP on the tower/object); creature
+  breakthroughs to the post reduce HP. *(Agent's decision.)*
+- **Sides mirrored at start:** damage, armament, equipment
+  and base identical. Asymmetry is born from upgrades: points
+  are distributed evenly, the upgrade tree is shared, but each player
+  spends his own points — one into weapons, another into the base.
+  *(Team decision.)* Consequence under cross-cover:
+  builds create interdependence — a "sniper" and an "engineer"
+  strengthen each other.
+- **The base persists between days:** damage, mines, repairs and upgrades
+  accumulate through the campaign; saving between days. *(Agent's decision:
+  otherwise repair and the day phase lose meaning.)*
+- **"Connection level" — a bonus, not mandatory progress:** a pair
+  that does not signal hits no wall; the bonuses accelerate.
+  *(Agent's decision: mandatory communication is hostile to random
+  pairs and has no solo analogue.)*
+- **Zipline — cargo only:** supplies and equipment across
+  the chasm; no people carried — the isolation rule stands.
+  *(Agent's decision.)*
+- **Events between days:** mostly narrative (radio, notes,
+  findings) + rare scripted gameplay inserts (early
+  wave, supply drop). *(Agent's decision.)*
+- **Solo = a subset of co-op:** no second side or partner,
+  waves come only to the player's side, the story — through radio,
+  notes and findings. Optional: scripted "signals from the fog"
+  (sounds, flashes) without simulating a partner.
 
-## Что оставлено строителю
+## What is left to the builder
 
-- Арт-стиль (рекомендация: стилизованный реализм на URP;
-  фотореализм не тянем).
-- Конкретный арсенал и бестиарий (старт: винтовка, дробовик,
-  2–3 типа тварей).
-- Нарратив: имена, предыстория ущелья, тексты записей.
-- Сохранения, настройки, UI-детали.
-- Точное число дней и кривая сложности — по ощущению от среза.
-- Звук и музыка — поздний этап.
+- Art style (recommendation: stylized realism on URP;
+  photorealism is beyond reach).
+- The concrete arsenal and bestiary (start: rifle, shotgun,
+  2-3 creature types).
+- Narrative: names, the gorge's backstory, note texts.
+- Saves, settings, UI details.
+- Exact number of days and difficulty curve — by feel from the slice.
+- Sound and music — a late stage.
 
-## Открытые риски
+## Open risks
 
-- Свободный FPS + неткод + симуляция чужой стороны — самая дорогая
-  комбинация из возможных; вертикальный срез покажет реальный масштаб.
-- «Одна жизнь» + кампания на несколько часов — хардкор; если
-  задушит, первый клапан — рестарт с утра дня.
-- Спуск как полная глава — отдельный производственный блок
-  (свои уровни, ближний бой, хоррор-системы); не начинать раньше
-  срока.
-- Глубина соло без механики отношений — проверить на срезе,
-  запасной вариант — «сигналы из тумана».
+- Free FPS + netcode + simulation of the other side — the most expensive
+  combination possible; the vertical slice will show the real scale.
+- "One life" + a hours-long campaign — hardcore; if it
+  suffocates, the first valve is restarting from the day's morning.
+- The descent as a full chapter — a separate production block
+  (own levels, melee, horror systems); do not start early.
+- Solo depth without relationship mechanics — verify on the slice;
+  fallback — "signals from the fog".

@@ -3,15 +3,15 @@ using Gorge.Combat;
 
 namespace Gorge.Traps
 {
-    // Ящик припасов: PlayerInteractor берёт патроны в оружие.
-    // Ящик хранит остаток: частично взятый ящик остаётся в мире.
+    // Supply crate: PlayerInteractor takes rounds into the weapon.
+    // The crate stores its remainder: a partially taken crate stays in the world.
     public class SupplyPickup : MonoBehaviour
     {
         [SerializeField] int ammoAmount = 10;
 
         public int AmmoLeft => ammoAmount;
 
-        // Забирает до `want` патронов, возвращает сколько отдал.
+        // Takes up to `want` rounds, returns how many it gave.
         public int TakeAmmo(int want)
         {
             int taken = Mathf.Min(want, ammoAmount);

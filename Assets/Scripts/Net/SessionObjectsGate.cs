@@ -2,16 +2,16 @@ using UnityEngine;
 
 namespace Gorge.Net
 {
-    // Включает/выключает объекты по типу сессии. Для тумана ущелья:
-    // coopOnly = стена тумана (нужна, когда живых сторон две),
-    // soloOnly — наоборот (если что-то надо прятать в коопе).
-    // Применяет текущее состояние при старте и слушает SessionTypeKnown.
+    // Enables/disables objects by session type. For the gorge fog:
+    // coopOnly = the fog wall (needed when two sides are live),
+    // soloOnly — the opposite (if something must hide in co-op).
+    // Applies current state at start and listens to SessionTypeKnown.
     public class SessionObjectsGate : MonoBehaviour
     {
         [SerializeField] GameObject[] coopOnly = null;
         [SerializeField] GameObject[] soloOnly = null;
-        // Туман: в соло сторона B прячется плотным туманом, в коопе её
-        // видно — плотность меньше. 0/0 = не трогаем RenderSettings.
+        // Fog: in solo side B hides behind dense fog; in co-op it is
+        // visible — lower density. 0/0 = leave RenderSettings untouched.
         [SerializeField] float fogDensitySolo = 0f;
         [SerializeField] float fogDensityCoop = 0f;
 

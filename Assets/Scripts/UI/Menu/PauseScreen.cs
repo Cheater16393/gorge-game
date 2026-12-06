@@ -5,8 +5,8 @@ using Gorge.Core;
 
 namespace Gorge.UI.Menu
 {
-    // Пауза — оверлей: игра НЕ останавливается (кооп). Esc открывает/закрывает.
-    // Пока открыта: курсор свободен, ввод игрока гасится через UiGate.
+    // Pause is an overlay: the game does NOT stop (co-op). Esc opens/closes.
+    // While open: cursor free, player input suppressed through UiGate.
     public class PauseScreen : MonoBehaviour
     {
         public static bool IsOpen { get; private set; }
@@ -19,18 +19,18 @@ namespace Gorge.UI.Menu
 
         void Start()
         {
-            SettingsApplier.Ensure(); // запуск прямо из Slice: меню не было
-            // Только прячем: курсор не трогаем — до старта сессии он нужен
-            // старому внутрисценовому меню.
+            SettingsApplier.Ensure(); // launching straight into Slice: there was no menu
+            // Only hide: do not touch the cursor — before session start the old
+            // in-scene menu needs it.
             Hide();
         }
 
         void Update()
         {
-            // Конец игры забирает экран; курсор и ввод теперь его.
+            // Game over takes over the screen; cursor and input are now its.
             if (IsOpen && IsGameOver()) { Hide(); return; }
 
-            // Настройки занимают экран: список паузы под ними не рисуем.
+            // Settings occupy the screen: do not draw the pause list under them.
             if (IsOpen && panel != null && settingsPanel != null)
                 panel.SetActive(!settingsPanel.activeSelf);
 
@@ -81,7 +81,7 @@ namespace Gorge.UI.Menu
             if (settingsPanel != null) settingsPanel.SetActive(false);
         }
 
-        // Esc поверх настроек не должен терять изменения.
+        // Esc over settings must not lose changes.
         void SaveShownSettings()
         {
             if (settingsPanel != null && settingsPanel.activeSelf && SettingsApplier.Instance != null)

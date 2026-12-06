@@ -3,9 +3,9 @@ using Gorge.Combat;
 
 namespace Gorge.Creatures
 {
-    // Одевает зомби-риг на тварь: Speed из дельты позиции (работает и у клиента
-    // — NetworkTransform реплицирует позицию), Attack по дистанции до цели,
-    // Death/Scream из локальных событий. Сетевого кода нет — не нужен.
+    // Dresses the zombie rig onto the creature: Speed from position delta (works for
+    // the client too — NetworkTransform replicates position), Attack by distance to target,
+    // Death/Scream from local events. No network code — none needed.
     public class CreatureAnimator : MonoBehaviour
     {
         [SerializeField] Animator animator = null;
@@ -32,8 +32,8 @@ namespace Gorge.Creatures
             _lastPos = transform.position;
         }
 
-        // Цели хост знает из Init; клиенту они не нужны для walk/run —
-        // только для attack-п proximity, находим лениво по тегам/имени.
+        // The host knows targets from Init; the client needs them not for walk/run —
+        // only for attack proximity, found lazily by tags/name.
         bool _dead;
 
         void Update()
@@ -47,14 +47,14 @@ namespace Gorge.Creatures
             _lastPos = pos;
             animator.SetFloat(Speed, _speed);
 
-            // Рёв один раз, когда тварь впервые пошла.
+            // The scream fires once, when the creature first starts moving.
             if (!_screamed && _speed > 0.5f)
             {
                 _screamed = true;
                 animator.SetTrigger(Scream);
             }
 
-            // Атака: тварь стоит и кто-то в радиусе — повторяем замах по интервалу.
+            // Attack: creature standing and someone within radius — repeat the swing on interval.
             if (_speed < 0.3f && Time.time >= _nextAttackAnim && AnyTargetInRange())
             {
                 _nextAttackAnim = Time.time + attackInterval;
@@ -62,15 +62,15 @@ namespace Gorge.Creatures
             }
         }
 
-        // Цели — игроки и посты: у обоих HealthBehaviour. Тварей исключаем
-        // (у них он тоже есть) — иначе толпа махала бы лапами беспричинно.
-        // Типы игрока/поста из других сборок недоступны — HealthBehaviour в Combat, общий для всех.
+        // Targets are players and posts: both have HealthBehaviour. Creatures are excluded
+        // (they have it too) — otherwise the crowd would flail for no reason.
+        // Player/post types from other assemblies are inaccessible — HealthBehaviour in Combat is shared by all.
         float _scanAt;
         bool _scanResult;
 
         bool AnyTargetInRange()
         {
-            // Кэш: скан раз в 0.3 с, не каждый кадр у каждой твари.
+            // Cache: scan once per 0.3 s, not every frame on every creature.
             if (Time.time < _scanAt) return _scanResult;
             _scanAt = Time.time + 0.3f;
             _scanResult = ScanTargets();
@@ -87,15 +87,15 @@ namespace Gorge.Creatures
                 float d;
                 if (fort != null)
                 {
-                    // Крепость: тварь внутри мерит до сердца, снаружи — до стен.
+                    // Fortress: a creature inside measures to the heart, outside — to the walls.
                     bool inside = fort.IsInside(transform.position);
                     var m = inside && fort.Heart != null ? fort.Heart : h.transform;
                     d = HitZones.DistanceTo(m, transform.position, out _);
                 }
                 else
                 {
-                    // Игрок по другую сторону стен — не цель. Дверь (цель с
-                    // зонами) сама и есть стена: это правило её не касается.
+                    // A player on the other side of walls is not a target. The door (a zoned
+                    // target) is itself a wall: this rule does not apply to it.
                     if (h.GetComponent<HitZones>() == null
                         && AcrossWalls(h.transform.position)) continue;
                     d = HitZones.DistanceTo(h.transform, transform.position, out _);
@@ -105,8 +105,8 @@ namespace Gorge.Creatures
             return false;
         }
 
-        // По разные стороны стен какой-либо крепости. Открытый проём не в
-        // счёт — то же правило, что для урона в Creature.
+        // Opposite sides of some fortress's walls. An open doorway does not
+        // count — the same rule as for damage in Creature.
         bool AcrossWalls(Vector3 targetPos)
         {
             foreach (var f in FindObjectsByType<Combat.Fortress>(FindObjectsSortMode.None))
@@ -119,8 +119,8 @@ namespace Gorge.Creatures
 
         void OnDied()
         {
-            // Флаг — Update перестаёт шевелить параметрами: труп не «атакует»
-            // от близости игрока и не рёвом отзывается на толчки толпы.
+            // The flag stops Update from touching parameters: the corpse does not 'attack'
+            // from player proximity nor answer crowd shoves with a scream.
             _dead = true;
             if (animator != null) animator.SetTrigger(Death);
         }

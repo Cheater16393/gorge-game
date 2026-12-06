@@ -4,8 +4,8 @@ using TMPro;
 
 namespace Gorge.UI.Menu
 {
-    // Настройки: громкость, чувствительность, полный экран, тени.
-    // Применение сразу, сохранение при закрытии экрана (кнопка назад).
+    // Settings: volume, sensitivity, fullscreen, shadows.
+    // Applied at once, saved when the screen closes (back button).
     public class SettingsScreen : MonoBehaviour
     {
         [SerializeField] ScreenManager screens = null;

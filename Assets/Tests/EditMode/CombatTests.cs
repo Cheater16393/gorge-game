@@ -21,7 +21,7 @@ namespace Gorge.Tests {
             int died = 0;
             h.Died += () => died++;
             h.Damage(10f);
-            h.Damage(50f); // уже мёртв — не считается
+            h.Damage(50f); // already dead — not counted
             Assert.That(h.Dead, Is.True);
             Assert.That(h.Current, Is.EqualTo(0f));
             Assert.That(died, Is.EqualTo(1));

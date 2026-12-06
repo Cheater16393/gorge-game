@@ -1,17 +1,17 @@
-# «Крепость», этап 1: план реализации
+# "Fortress", stage 1: implementation plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> Исполнители в этом проекте: задачи **1–3 — Devin** (код и тесты), задачи
-> **4–5 — Claude** (сцена и проверка). Связь через журнал Obsidian.
+> Implementers in this project: tasks **1-3 — Devin** (code and tests), tasks
+> **4-5 — Claude** (scene and verification). Communication through the journal.
 
-**Goal:** круглая башня в центре площадки становится постом: твари бьют по
-её стенам с любой стороны, обе стороны перестроены под неё.
+**Goal:** the round tower in the centre of the plateau becomes the post: creatures hit
+its walls from any side, both sides rebuilt around it.
 
-**Architecture:** объект `Post` остаётся носителем прочности и сети, а
-контур крепости задают триггер-«зоны удара» на его дочерних объектах. Все
-расстояния «до поста» считаются одной функцией `HitZones.DistanceTo`; без
-зон она ведёт себя как раньше, поэтому код вливается до изменения сцены.
+**Architecture:** the `Post` object remains the carrier of integrity and networking, while
+the fortress outline is defined by trigger "hit zones" on its child objects. All
+distances "to the post" are computed by one function `HitZones.DistanceTo`; without
+zones it behaves as before, so the code merges before the scene changes.
 
 **Tech Stack:** Unity 6000.3.10f1, URP, C#, AI Navigation
 (`NavMeshSurface`), Netcode for GameObjects, Unity Test Framework.
@@ -20,51 +20,51 @@
 
 ## Global Constraints
 
-- Unity **6000.3.10f1**, версию не менять.
-- Прочность крепости = прочность поста, **300**. Правило «смерть игрока
-  или поста = конец забега» не меняется.
-- Мина не ближе **2 м от стены**.
-- HUD: **`Крепость N/300`**.
-- Объекты `Post` и `PostB` не пересоздавать и не двигать: на них сетевой
-  объект сцены (`NetworkObject`).
-- Зоны удара: триггеры, слой **`Ignore Raycast`** (2), на **дочерних**
-  объектах поста без своего `HealthBehaviour`.
-- **Рабочая папка общая.** В ней лежат незакоммиченные изменения сцены,
-  префабов, материалов и навмеша (Claude). Devin добавляет в коммит только
-  свои файлы по именам: без `git add -A`, `git stash`, `git checkout` и
-  `git reset`.
-- Claude коммитит и пушит только по просьбе пользователя.
+- Unity **6000.3.10f1**, version unchanged.
+- Fortress integrity = post integrity, **300**. The rule "death of player
+  or post = end of run" is unchanged.
+- Mine no closer than **2 m from the wall**.
+- HUD: **`Fortress N/300`**.
+- Objects `Post` and `PostB` not recreated and not moved: they carry the
+  scene network object (`NetworkObject`).
+- Hit zones: triggers, layer **`Ignore Raycast`** (2), on **child**
+  objects of the post without their own `HealthBehaviour`.
+- **Shared working folder.** It holds uncommitted scene,
+  prefab, material and navmesh changes (Claude). Devin adds only
+  his own files to commits by name: no `git add -A`, `git stash`, `git checkout`
+  or `git reset`.
+- Claude commits and pushes only at the user's request.
 
 ## Review Focus
 
-1. Тварь подходит сзади, к выступу входа и стенке перед ступенями:
-   ожидается атака, а не стояние у стены. Проверка: задача 4, шаг 9.
-2. Тварь бьёт крепость, стоя **внутри** зоны, игрок стреляет в неё: выстрел
-   попадает в тварь, зона его не останавливает. Задача 4, шаг 10.
-3. Поста без зон (старая сцена): поведение прежнее. Задача 1, два теста.
-4. Игрок стоит у стены чуть дальше от твари, чем сама стена: тварь бьёт
-   то, что ближе, а не выбирает по центру башни. Задача 1, последний тест.
-5. Кооп: у клиента анимация замаха считается по тем же зонам, а мину
-   проверяет хост. Только живая проверка вдвоём, задача 5.
+1. Creature approaches from behind, at the entrance protrusion and the wall
+   in front of the steps: attack expected, not standing at the wall. Check: task 4, step 9.
+2. Creature hits the fortress standing **inside** the zone, player shoots it: the shot
+   hits the creature, the zone does not stop it. Task 4, step 10.
+3. A post without zones (old scene): behaviour unchanged. Task 1, two tests.
+4. Player stands at the wall slightly farther from the creature than the wall itself: the creature hits
+   what is closer, not choosing by the tower centre. Task 1, last test.
+5. Co-op: on the client the swing animation is computed by the same zones, while the mine
+   is checked by the host. Only a live two-player check, task 5.
 
-## Файлы
+## Files
 
-| Файл | Что делает | Кто |
+| File | What it does | Who |
 |---|---|---|
-| `Assets/Scripts/Combat/HitZones.cs` (новый) | расстояние и точка удара по зонам | Devin |
-| `Assets/Tests/EditMode/HitZonesTests.cs` (новый) | тесты расчёта | Devin |
-| `Assets/Scripts/Creatures/Creature.cs`, `CreatureAnimator.cs` | цель и замах по зонам | Devin |
-| `Assets/Scripts/Player/PlayerInteractor.cs`, `Assets/Scripts/UI/HudBinder.cs` | мина от стены, подпись | Devin |
-| `Slice.unity`, `Env/EnvSide.prefab`, `PlayerRig.prefab`, два `NavMesh-*.asset` | перестройка площадки | Claude |
+| `Assets/Scripts/Combat/HitZones.cs` (new) | distance and hit point by zones | Devin |
+| `Assets/Tests/EditMode/HitZonesTests.cs` (new) | calculation tests | Devin |
+| `Assets/Scripts/Creatures/Creature.cs`, `CreatureAnimator.cs` | target and swing by zones | Devin |
+| `Assets/Scripts/Player/PlayerInteractor.cs`, `Assets/Scripts/UI/HudBinder.cs` | mine from wall, label | Devin |
+| `Slice.unity`, `Env/EnvSide.prefab`, `PlayerRig.prefab`, two `NavMesh-*.asset` | plateau rebuild | Claude |
 
 ---
 
-### Task 1 [Devin]: зоны удара
+### Task 1 [Devin]: hit zones
 
 **Files:** Create `Assets/Scripts/Combat/HitZones.cs`,
 `Assets/Tests/EditMode/HitZonesTests.cs`
 
-**Interfaces — Produces:** в сборке `Gorge.Combat`:
+**Interfaces — Produces:** in assembly `Gorge.Combat`:
 
 ```csharp
 public sealed class HitZones : MonoBehaviour
@@ -73,18 +73,18 @@ public sealed class HitZones : MonoBehaviour
 }
 ```
 
-- Зоны — включённые **триггер**-коллайдеры на дочерних объектах (Box,
-  Sphere, Capsule, выпуклый Mesh). Коллайдеры на самом `target` и твёрдые
-  дочерние зонами не считаются. Собирать лениво при первом вызове
-  (в EditMode `Awake` не вызывается).
-- Если на `target` есть `HitZones` и хотя бы одна зона: для каждой взять
-  `ClosestPoint` от `(from.x, zone.bounds.center.y, from.z)`; результат —
-  наименьшее **горизонтальное** расстояние; `aimPoint` — эта точка с
+- Zones are enabled **trigger** colliders on child objects (Box,
+  Sphere, Capsule, convex Mesh). Colliders on the `target` itself and solid
+  children do not count as zones. Collected lazily at first call
+  (`Awake` is not called in EditMode).
+- If `target` has `HitZones` and at least one zone: for each take
+  `ClosestPoint` from `(from.x, zone.bounds.center.y, from.z)`; the result is
+  the smallest **horizontal** distance; `aimPoint` — that point with
   `y = from.y`.
-- Иначе: `aimPoint = target.position`,
-  результат `Vector3.Distance(from, target.position)`.
+- Otherwise: `aimPoint = target.position`,
+  result `Vector3.Distance(from, target.position)`.
 
-- [ ] **Step 1: тесты**
+- [ ] **Step 1: tests**
 
 ```csharp
 using NUnit.Framework;
@@ -174,117 +174,113 @@ namespace Gorge.Tests {
         public void WallCloserThanPlayer_FortressIsChosen()
         {
             Fortress();
-            var wall = Distance(new Vector3(0, 0, 12), out _); // 2.4 м до стены, 12 м до оси
+            var wall = Distance(new Vector3(0, 0, 12), out _); // 2.4 m to the wall, 12 m to the axis
             Assert.That(Targeting.Nearest(wall, 4f), Is.EqualTo(CreatureTarget.Post));
         }
     }
 }
 ```
 
-- [ ] **Step 2:** запустить EditMode — новые тесты не компилируются
-  (`HitZones` не существует).
-- [ ] **Step 3:** реализовать по Interfaces.
+- [ ] **Step 2:** run EditMode — the new tests do not compile
+  (`HitZones` does not exist).
+- [ ] **Step 3:** implement per Interfaces.
 - [ ] **Step 4:** EditMode — **38/38**.
-- [ ] **Step 5:** коммит только этих двух файлов с их `.meta`.
+- [ ] **Step 5:** commit only these two files with their `.meta`.
 
-### Task 2 [Devin]: тварь атакует крепость
+### Task 2 [Devin]: creature attacks the fortress
 
-**Files:** Modify `Assets/Scripts/Creatures/Creature.cs` (метод `Update`),
-`CreatureAnimator.cs` (метод `ScanTargets`)
+**Files:** Modify `Assets/Scripts/Creatures/Creature.cs` (method `Update`),
+`CreatureAnimator.cs` (method `ScanTargets`)
 
-**Interfaces — Consumes:** `HitZones.DistanceTo` из задачи 1.
+**Interfaces — Consumes:** `HitZones.DistanceTo` from task 1.
 
-- [ ] **Step 1:** в `Creature.Update` расстояние до поста (`dp`) брать из
-  `HitZones.DistanceTo(_postT, transform.position, out var postAim)`; оно
-  же идёт в `Targeting.Nearest` и в проверку `attackRange` (2 м).
-- [ ] **Step 2:** когда цель — пост, `SetDestination(postAim)`, а не
-  `_postT.position`: центр крепости лежит в дыре навмеша. Для игрока без
-  изменений.
-- [ ] **Step 3:** в `ScanTargets` заменить `Vector3.Distance(...)` на
-  `HitZones.DistanceTo(h.transform, transform.position, out _)`; порог
-  `attackRange + 0.5f` прежний.
-- [ ] **Step 4:** EditMode 38/38, PlayMode **3/3** на нынешней сцене
-  (зон на посту ещё нет, поведение прежнее).
-- [ ] **Step 5:** коммит этих двух файлов.
+- [ ] **Step 1:** in `Creature.Update` take the distance to the post (`dp`) from
+  `HitZones.DistanceTo(_postT, transform.position, out var postAim)`; it
+  also feeds `Targeting.Nearest` and the `attackRange` check (2 m).
+- [ ] **Step 2:** when the target is the post, `SetDestination(postAim)`, not
+  `_postT.position`: the fortress centre lies in a navmesh hole. Player unchanged.
+- [ ] **Step 3:** in `ScanTargets` replace `Vector3.Distance(...)` with
+  `HitZones.DistanceTo(h.transform, transform.position, out _)`; the
+  `attackRange + 0.5f` threshold unchanged.
+- [ ] **Step 4:** EditMode 38/38, PlayMode **3/3** on the current scene
+  (no zones on the post yet, behaviour unchanged).
+- [ ] **Step 5:** commit these two files.
 
-### Task 3 [Devin]: мины и подпись на HUD
+### Task 3 [Devin]: mines and the HUD label
 
 **Files:** Modify `Assets/Scripts/Player/PlayerInteractor.cs`
-(`TryPlaceAt`), `Assets/Scripts/UI/HudBinder.cs` (строка с `postHpText`)
+(`TryPlaceAt`), `Assets/Scripts/UI/HudBinder.cs` (the `postHpText` line)
 
 **Interfaces — Consumes:** `HitZones.DistanceTo`.
 
 - [ ] **Step 1:** `distToPost = HitZones.DistanceTo(post, point, out _)`.
-  Значение `minPostDist` в коде поставить 2; в `PlayerRig.prefab` его
-  меняет Claude в задаче 4 (в префабе сейчас 5).
-- [ ] **Step 2:** текст HUD:
-  `$"Крепость {postHealth.Current:0}/{postHealth.Max:0}"`.
+  Set `minPostDist` in code to 2; Claude changes it in `PlayerRig.prefab`
+  in task 4 (currently 5 in the prefab).
+- [ ] **Step 2:** HUD text:
+  `$"Fortress {postHealth.Current:0}/{postHealth.Max:0}"`.
 - [ ] **Step 3:** EditMode 38/38, PlayMode 3/3.
-- [ ] **Step 4:** коммит этих двух файлов. В журнале Obsidian написать,
-  что задачи 1–3 готовы.
+- [ ] **Step 4:** commit these two files. Write in the journal
+  that tasks 1-3 are ready.
 
-### Task 4 [Claude]: перестроить площадку
+### Task 4 [Claude]: rebuild the plateau
 
 **Files:** Modify `Assets/Scenes/Slice.unity`,
 `Assets/Prefabs/Env/EnvSide.prefab`, `Assets/Prefabs/PlayerRig.prefab`,
 `Assets/Scenes/Slice/NavMesh-Slice.asset`, `NavMesh-SliceB.asset`
 
-**Interfaces — Consumes:** компонент `HitZones` из задачи 1.
+**Interfaces — Consumes:** the `HitZones` component from task 1.
 
-Перед началом: задачи 1–3 в репозитории, тесты зелёные. Нынешняя
-незакоммиченная работа (ели, башня в углу) должна быть закоммичена как
-точка отката — для этого нужна просьба пользователя.
+Before starting: tasks 1-3 in the repo, tests green. The current
+uncommitted work (spruces, corner tower) must be committed as a
+rollback point — that needs the user's request.
 
-- [ ] **Step 1:** перепечка без изменений даёт прежнюю карту (сейчас 243
-  треугольника, 1994 м² на сторону). Иначе остановиться и разобраться.
-- [ ] **Step 2:** `StoneTower` под `Level` и `LevelB`: локально (0, 0, −5),
-  yaw −90 (как сейчас).
-- [ ] **Step 3:** удалить `Level/Watchtower` и `LevelB/Watchtower`.
-- [ ] **Step 4:** маркеры, мировые координаты:
+- [ ] **Step 1:** re-baking without changes yields the previous map (currently 243
+  triangles, 1994 m2 per side). Otherwise stop and investigate.
+- [ ] **Step 2:** `StoneTower` under `Level` and `LevelB`: local (0, 0, -5),
+  yaw -90 (as now).
+- [ ] **Step 3:** delete `Level/Watchtower` and `LevelB/Watchtower`.
+- [ ] **Step 4:** markers, world coordinates:
 
-| Маркер | Сторона A | Сторона B |
+| Marker | Side A | Side B |
 |---|---|---|
-| спавн игрока | (0, 0.1, 7), yaw 0 | (0, 0.1, 83), yaw 180 |
-| ящик 0 | (13, 0, −3) | (−13, 0, 93) |
-| ящик 1 | (−13, 0, −3) | (13, 0, 93) |
-| ящик 5 | (0, 0, −21.5) | (0, 0, 111.5) |
+| player spawn | (0, 0.1, 7), yaw 0 | (0, 0.1, 83), yaw 180 |
+| crate 0 | (13, 0, -3) | (-13, 0, 93) |
+| crate 1 | (-13, 0, -3) | (13, 0, 93) |
+| crate 5 | (0, 0, -21.5) | (0, 0, 111.5) |
 
-- [ ] **Step 5:** на `Post` и `PostB`: убрать их `CapsuleCollider`,
-  выключить `Generator`, `Mast`, `Beacon`; `DamageFlash` перенести локально
-  в (0, 3.5, 10.5), чтобы вспышка урона была видна перед стеной.
-- [ ] **Step 6:** на `Post` и `PostB` добавить `HitZones` и два дочерних
-  триггера на слое 2, локально: `HitZoneBase` — Capsule, radius 9.6,
+- [ ] **Step 5:** on `Post` and `PostB`: remove their `CapsuleCollider`,
+  disable `Generator`, `Mast`, `Beacon`; move `DamageFlash` locally
+  to (0, 3.5, 10.5) so the damage flash is visible in front of the wall.
+- [ ] **Step 6:** on `Post` and `PostB` add `HitZones` and two child
+  triggers on layer 2, locally: `HitZoneBase` — Capsule, radius 9.6,
   height 30, center (0, 1, 0); `HitZoneEntrance` — Box, center
-  (0, 1, −11.15), size (8, 6, 4.3). Проверить, что `GlobalObjectIdHash`
-  постов в диффе сцены не изменился.
-- [ ] **Step 7:** `PostLight` (есть только на стороне A) перенести к двери
-  в (0, 3.3, −14.8); из
-  `EnvSide` убрать фонарь в (−2.4, 0, −3.6). `minPostDist` в
-  `PlayerRig.prefab`: 5 → 2. `PostHpText`: «Крепость 300/300» помещается и
-  не наезжает на соседние надписи.
-- [ ] **Step 8:** перепечь оба навмеша в те же ассеты.
-- [ ] **Step 9:** на обеих сторонах пути от всех 4 спавнов до точек
-  спереди, с боков, сзади и у входа полные. В Play переставить тварей в
-  каждую из этих точек: прочность крепости убывает от каждой. При нуле
-  прочности появляется «Игра окончена».
-- [ ] **Step 10:** в Play луч камеры в стену не меняет прочность; луч в
-  тварь у стены попадает в тварь. Мина в 1.5 м от стены не ставится, в 3 м
-  ставится.
-- [ ] **Step 11:** капсула игрока обходит крепость полным кругом; спавн не
-  внутри коллайдера; все 6 точек ящиков достижимы.
-- [ ] **Step 12:** EditMode 38/38, PlayMode 3/3, ошибок в консоли нет,
-  `Time.timeScale` = 1. Итог в журнал Obsidian.
+  (0, 1, -11.15), size (8, 6, 4.3). Verify the posts' `GlobalObjectIdHash`
+  in the scene diff has not changed.
+- [ ] **Step 7:** move `PostLight` (exists only on side A) to the door
+  at (0, 3.3, -14.8); remove the lantern at (-2.4, 0, -3.6) from
+  `EnvSide`. `minPostDist` in `PlayerRig.prefab`: 5 -> 2. `PostHpText`:
+  "Fortress 300/300" fits and does not overlap neighbouring labels.
+- [ ] **Step 8:** re-bake both navmeshes into the same assets.
+- [ ] **Step 9:** on both sides paths from all 4 spawns to points
+  in front, at the sides, behind and at the entrance are complete. In Play
+  move creatures into each of these points: fortress integrity decreases
+  from each. At zero integrity "Game over" appears.
+- [ ] **Step 10:** in Play the camera ray into the wall does not change
+  integrity; the ray into a creature at the wall hits the creature. A mine
+  at 1.5 m from the wall does not place, at 3 m it does.
+- [ ] **Step 11:** the player capsule circles the fortress fully; spawn not
+  inside a collider; all 6 crate points reachable.
+- [ ] **Step 12:** EditMode 38/38, PlayMode 3/3, no console errors,
+  `Time.timeScale` = 1. Outcome into the journal.
 
-### Task 5 [Claude и пользователь]: сложность первой ночи
+### Task 5 [Claude and user]: first night difficulty
 
-- [ ] **Step 1:** замерить для каждого спавна время от появления твари до
-  первого удара по крепости. До перестановки по расчёту было 6–8 с.
-- [ ] **Step 2:** пользователь играет первую ночь в соло и говорит, тяжело
-  ли.
-- [ ] **Step 3:** если тяжело, менять по одной вещи и играть снова:
-  скорость твари (`Creature.prefab`, сейчас 3), волна (сейчас 5 тварей,
-  интервал 6 с), прочность крепости (сейчас 300). Цифры выбирает
-  пользователь по ощущениям.
-- [ ] **Step 4:** живая проверка вдвоём: замах тварей у клиента, мины,
-  урон крепости на обеих сторонах. Пока не проведена, так и писать в
-  журнале.
+- [ ] **Step 1:** measure for each spawn the time from creature appearance to
+  the first hit on the fortress. Before the rearrangement it was calculated at 6-8 s.
+- [ ] **Step 2:** the user plays the first night solo and says whether it is hard.
+- [ ] **Step 3:** if hard, change one thing at a time and play again:
+  creature speed (`Creature.prefab`, currently 3), wave (currently 5 creatures,
+  6 s interval), fortress integrity (currently 300). Numbers chosen
+  by the user by feel.
+- [ ] **Step 4:** live two-player check: creature swings at the client, mines,
+  fortress damage on both sides. Until done, write as much in the journal.

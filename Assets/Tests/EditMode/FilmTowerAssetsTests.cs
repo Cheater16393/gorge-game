@@ -7,8 +7,8 @@ using UnityEngine;
 
 namespace Gorge.Tests
 {
-    // Модель башни должна носить материалы проекта: свои материалы внутри
-    // FBX приезжают белыми и без текстур.
+    // The tower model must wear project materials: materials inside the FBX
+    // arrive white and textureless.
     public class FilmTowerAssetsTests
     {
         const string Fbx = "Assets/Models/WatchtowerFilm.fbx";
@@ -25,10 +25,10 @@ namespace Gorge.Tests
         public void Tower_UsesProjectMaterials()
         {
             var materials = Materials();
-            Assert.IsFalse(materials.Any(m => m == null), "у части модели нет материала");
+            Assert.IsFalse(materials.Any(m => m == null), "part of the model has no material");
             var foreign = materials.Select(AssetDatabase.GetAssetPath)
                 .Where(p => !p.StartsWith(Folder)).ToArray();
-            Assert.IsEmpty(foreign, "материалы не из " + Folder);
+            Assert.IsEmpty(foreign, "materials not from " + Folder);
         }
 
         [Test]
@@ -38,14 +38,14 @@ namespace Gorge.Tests
                 .Cast<Match>()
                 .ToDictionary(m => m.Groups[1].Value, m => Path.GetFileNameWithoutExtension(m.Groups[2].Value));
             var used = Materials().Where(m => textures.ContainsKey(m.name)).ToArray();
-            Assert.Greater(used.Length, 10, "в модели не нашлись материалы из манифеста");
+            Assert.Greater(used.Length, 10, "no manifest materials found in the model");
 
             var wrong = used.Where(m => m.GetTexture("_BaseMap") == null || m.GetTexture("_BaseMap").name != textures[m.name])
                 .Select(m => m.name).ToArray();
-            Assert.IsEmpty(wrong, "нет текстуры из манифеста");
+            Assert.IsEmpty(wrong, "missing a texture from the manifest");
         }
 
-        // Палитра из журнала (3 декабря): в FBX эти материалы приезжают белыми.
+        // Palette from the journal (December 3): in the FBX these materials arrive white.
         [TestCase("MAT_Concrete_stylized", "C2B79F")]
         [TestCase("MAT_MetalPaintDark_stylized", "204A50")]
         [TestCase("MAT_CheckerPlate_stylized", "2C3B50")]
@@ -58,21 +58,21 @@ namespace Gorge.Tests
             Assert.AreEqual(hex, ColorUtility.ToHtmlStringRGB(material.GetColor("_BaseColor")));
         }
 
-        // «Material» и «material» — разные материалы модели, а для Windows это
-        // один файл: один из предметов молча получает чужой вид.
+        // 'Material' and 'material' are distinct model materials, but on Windows they
+        // are one file: one of the items silently gets the other's look.
         [Test]
         public void EveryModelMaterial_HasItsOwnAsset()
         {
             var map = ((ModelImporter)AssetImporter.GetAtPath(Fbx)).GetExternalObjectMap();
             var shared = map.GroupBy(p => AssetDatabase.GetAssetPath(p.Value))
                 .Where(g => g.Count() > 1)
-                .Select(g => string.Join(" и ", g.Select(p => p.Key.name)) + " -> " + g.Key)
+                .Select(g => string.Join(" and ", g.Select(p => p.Key.name)) + " -> " + g.Key)
                 .ToArray();
-            Assert.IsEmpty(shared, "разные материалы модели делят один файл");
+            Assert.IsEmpty(shared, "different model materials share one file");
         }
 
-        // Замкнутый кусок сетки с вывернутыми гранями игра рисует изнанкой:
-        // дверь без глазка, рама пустая, перила как жестянки.
+        // A closed mesh piece with flipped faces is drawn inside-out by the game:
+        // a door without a peephole, an empty frame, rails like tin sheets.
         [Test]
         public void Tower_HasNoInsideOutPieces()
         {
@@ -84,10 +84,10 @@ namespace Gorge.Tests
             foreach (var filter in AssetDatabase.LoadAssetAtPath<GameObject>(Fbx).GetComponentsInChildren<MeshFilter>(true))
                 foreach (var volume in SignedVolumes(filter.sharedMesh, filter.transform.localToWorldMatrix))
                     if (Mathf.Sign(volume) != outwardSign) bad.Add(filter.name);
-            Assert.IsEmpty(bad, "вывернутых кусков: " + bad.Count + ", в мешах " + string.Join(", ", bad.Distinct()));
+            Assert.IsEmpty(bad, "flipped pieces: " + bad.Count + ", in meshes " + string.Join(", ", bad.Distinct()));
         }
 
-        // Объёмы замкнутых кусков сетки (вершины склеены по положению).
+        // Volumes of closed mesh pieces (vertices welded by position).
         static System.Collections.Generic.List<float> SignedVolumes(Mesh mesh, Matrix4x4 toWorld)
         {
             var vertices = mesh.vertices;
@@ -101,8 +101,8 @@ namespace Gorge.Tests
                 if (!ids.TryGetValue(key, out var id)) ids[key] = id = ids.Count;
                 welded[i] = id;
             }
-            // куски связаны только общими рёбрами, на которых сходятся ровно две грани:
-            // коробки, соприкасающиеся углами или плоскостью, остаются отдельными
+            // pieces are linked only by shared edges where exactly two faces meet:
+            // boxes touching at corners or a plane stay separate
             var count = triangles.Length / 3;
             var parent = Enumerable.Range(0, count).ToArray();
             int Find(int a) { while (parent[a] != a) a = parent[a] = parent[parent[a]]; return a; }
@@ -131,11 +131,11 @@ namespace Gorge.Tests
                 var c = toWorld.MultiplyPoint3x4(vertices[triangles[t + 2]]);
                 volume[root] = (volume.TryGetValue(root, out var v) ? v : 0f) + Vector3.Dot(a, Vector3.Cross(b, c)) / 6f;
             }
-            // болты, линзы и заклёпки объёмом меньше 500 см³ не считаем: их не видно
+            // bolts, lenses and rivets under 500 cc are not counted: invisible
             return volume.Values.Where(v => Mathf.Abs(v) > 5e-4f).ToList();
         }
 
-        // Тарелка и антенна стоят на крыше, а не лежат на полу ствола.
+        // The dish and antenna stand on the roof, not lie on the trunk floor.
         [Test]
         public void RoofKit_IsOnTheRoof()
         {
@@ -143,26 +143,26 @@ namespace Gorge.Tests
                 .Where(f => f.name.StartsWith("WT_"))
                 .SelectMany(f => f.sharedMesh.vertices.Select(v => f.transform.TransformPoint(v)))
                 .ToArray();
-            Assert.IsTrue(points.Any(p => Vector3.Distance(p, new Vector3(4.6f, 28.21f, -4.9f)) < 0.3f), "тарелки нет на крыше");
-            Assert.IsTrue(points.Any(p => Vector3.Distance(p, new Vector3(-3.78f, 31.79f, -5.4f)) < 0.3f), "антенны нет на крыше");
+            Assert.IsTrue(points.Any(p => Vector3.Distance(p, new Vector3(4.6f, 28.21f, -4.9f)) < 0.3f), "no dish on the roof");
+            Assert.IsTrue(points.Any(p => Vector3.Distance(p, new Vector3(-3.78f, 31.79f, -5.4f)) < 0.3f), "no antenna on the roof");
             var onFloor = points.Count(p => new Vector2(p.x, p.z).magnitude < 0.7f && p.y < 0.25f);
-            // у пола в центре есть один законный узел сетки; тарелка давала сотни точек
-            Assert.Less(onFloor, 5, "в центре пола лежит что-то лишнее");
+            // at the floor centre there is one legitimate mesh node; the dish produced hundreds of points
+            Assert.Less(onFloor, 5, "something extra lies at the floor centre");
         }
 
         [Test]
         public void Shadows_AreSoftAndCascaded()
         {
             var asset = new SerializedObject(AssetDatabase.LoadAssetAtPath<Object>("Assets/Settings/PC_RPAsset.asset"));
-            Assert.GreaterOrEqual(asset.FindProperty("m_ShadowCascadeCount").intValue, 2, "тени в один каскад: ступенчатые края");
-            Assert.IsTrue(asset.FindProperty("m_SoftShadowsSupported").boolValue, "мягкие тени выключены");
+            Assert.GreaterOrEqual(asset.FindProperty("m_ShadowCascadeCount").intValue, 2, "single-cascade shadows: stepped edges");
+            Assert.IsTrue(asset.FindProperty("m_SoftShadowsSupported").boolValue, "soft shadows disabled");
         }
 
         [Test]
         public void Glass_IsTransparent()
         {
             var glass = Materials().Single(m => m.name == "MAT_Glass_stylized");
-            Assert.GreaterOrEqual(glass.renderQueue, 3000, "стекло непрозрачное");
+            Assert.GreaterOrEqual(glass.renderQueue, 3000, "glass is opaque");
             Assert.Less(glass.GetColor("_BaseColor").a, 0.5f);
         }
     }

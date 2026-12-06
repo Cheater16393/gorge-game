@@ -1,8 +1,8 @@
 using System;
 namespace Gorge.Traps {
 
-    // Склад припасов на день: ресток каждое утро, гарантированно >0
-    // (защита от soft-lock, когда патроны и припасы кончились).
+    // Supply stockpile for the day: restocks every morning, guaranteed >0
+    // (soft-lock protection when ammo and supplies run out).
     public class SupplyPile
     {
         readonly int _perDay;
@@ -17,7 +17,7 @@ namespace Gorge.Traps {
 
         public void Restock() => Available = _perDay;
 
-        // Забрать до amount; возвращает сколько реально выдано.
+        // Take up to amount; returns how much was actually given.
         public int Take(int amount)
         {
             int taken = Math.Min(amount, Available);

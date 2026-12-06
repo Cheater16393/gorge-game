@@ -10,7 +10,7 @@ namespace Gorge.Tests
         [Test]
         public void RenderPipeline_IsUrp()
         {
-            // По имени типа: тестовой сборке не нужна ссылка на URP.
+            // By type name: the test assembly needs no URP reference.
             var pipeline = GraphicsSettings.defaultRenderPipeline;
             Assert.IsNotNull(pipeline);
             Assert.AreEqual("UniversalRenderPipelineAsset", pipeline.GetType().Name);

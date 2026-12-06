@@ -8,7 +8,7 @@ namespace Gorge.Creatures {
 
     public static class Targeting
     {
-        // Тварь идёт к ближайшему из двух целей: пост или игрок.
+        // The creature walks to the nearest of two targets: post or player.
         public static CreatureTarget Nearest(float distToPost, float distToPlayer)
             => distToPlayer < distToPost ? CreatureTarget.Player : CreatureTarget.Post;
     }

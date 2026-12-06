@@ -6,12 +6,12 @@ using Gorge.Player;
 
 namespace Gorge.Net
 {
-    // Вешается на корень player-префаба. При спавне:
-    // - владелец телепортирует себя на SideMarker своей стороны
-    //   (transform owner-authoritative — сервер ставить не может;
-    //   CharacterController на телепорт глушим, иначе отменит);
-    // - не-владельцу глушит камеру/звук/ввод (его риг — чужая марионетка).
-    // Стороны: clientId хоста = 0 → сторона A, клиента = 1 → сторона B.
+    // Attached to the player prefab root. On spawn:
+    // - the owner teleports himself to his side's SideMarker
+    //   (transform is owner-authoritative — the server cannot place him;
+    //   CharacterController is suppressed for the teleport, else it undoes it);
+    // - non-owner has camera/audio/input muted (his rig is someone else's puppet).
+    // Sides: host clientId = 0 -> side A, client = 1 -> side B.
     public class RigOwnership : NetworkBehaviour
     {
         [SerializeField] GameObject cameraObject = null;

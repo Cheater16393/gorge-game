@@ -4,9 +4,9 @@ using TMPro;
 
 namespace Gorge.UI.Menu
 {
-    // Главное меню: ИГРАТЬ/МУЛЬТИПЛЕЕР/НАСТРОЙКИ/ВЫХОД. Текстовые кнопки
-    // в стиле TLOU; строка описания меняется при наведении (EventTrigger
-    // навешан билдером, сюда приходят готовые события).
+    // Main menu: PLAY/MULTIPLAYER/SETTINGS/QUIT. Text buttons
+    // in TLOU style; the description line changes on hover (EventTrigger
+    // attached by the builder, ready-made events arrive here).
     public class MainMenuScreen : MonoBehaviour
     {
         [SerializeField] ScreenManager screens = null;
@@ -24,11 +24,11 @@ namespace Gorge.UI.Menu
         public void OnSettings() => screens.Show("Settings");
         public void OnQuit() => Application.Quit();
 
-        // Описания под пунктом — вызываются EventTrigger'ами наведения.
-        public void DescribePlay() => SetDesc("Соло-вылазка");
-        public void DescribeMultiplayer() => SetDesc("Дуо: создать или принять игру");
-        public void DescribeSettings() => SetDesc("Звук, мышь, экран");
-        public void DescribeQuit() => SetDesc("Покинуть ущелье");
+        // Descriptions under the item — invoked by hover EventTriggers.
+        public void DescribePlay() => SetDesc("Solo outing");
+        public void DescribeMultiplayer() => SetDesc("Duo: create or join a game");
+        public void DescribeSettings() => SetDesc("Sound, mouse, screen");
+        public void DescribeQuit() => SetDesc("Leave the gorge");
         public void DescribeClear() => SetDesc("");
 
         void SetDesc(string s)

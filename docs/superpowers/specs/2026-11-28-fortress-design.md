@@ -1,174 +1,176 @@
-# «Крепость»: башня — дом и объект обороны
+# "Fortress": the tower as home and defence objective
 
-Дата: 2026-11-28. Статус: **одобрен пользователем (2026-11-28)**.
-Код, модели и сцена по этому документу ещё не менялись.
+Date: 2026-11-28. Status: **approved by the user (2026-11-28)**.
+Code, models and scene have not yet been changed per this document.
 
-## Зачем
+## Why
 
-Слова пользователя: «башня это дом, крепость которую нужно защищать».
-Башня стоит в центре площадки на месте поста. Внутри, по его словам:
-в середине лестница и, «допустим», хранилище; наверху, где остекление,
-жилая зона, зона для обстрела (балкон) и оружейка. На вопрос, смогут ли
-твари врываться внутрь, ответ: «и то и другое».
+The user's words: "the tower is a home, a fortress you must defend".
+The tower stands in the centre of the plateau at the post's place. Inside, in his words:
+in the middle a staircase and, "say", a storage; upstairs, where the glazing is,
+the living zone, the firing zone (balcony) and the armoury. To the question whether
+creatures could break inside, the answer: "both".
 
-**Как это понято** (поправить, если не так): твари бьют крепость снаружи
-и, кроме того, могут выломать дверь и ворваться внутрь.
+**How this is understood** (correct if wrong): creatures hit the fortress from outside
+and, in addition, can break the door and burst inside.
 
 ```
-ВЕРХ (остекление)  жилая зона · оружейка · балкон (зона обстрела)
-СЕРЕДИНА           лестница · хранилище (идея)
-НИЗ                входная дверь (добавлено мной)
+TOP (glazing)    living zone · armoury · balcony (firing zone)
+MIDDLE           staircase · storage (idea)
+BOTTOM           entrance door (added by me)
 ```
 
-## Этапы
+## Stages
 
-Это несколько самостоятельных работ. Порядок предложен мной,
-пользователь не возражал. После каждого этапа игру можно играть.
+This is several independent pieces of work. The order proposed by me,
+the user did not object. After each stage the game is playable.
 
-| Этап | Что появляется | Дизайн |
+| Stage | What appears | Design |
 |---|---|---|
-| 1. Крепость | круглая башня в центре — это пост; твари бьют по стенам | этот документ |
-| 2. Дом | дверь с прочностью, вторжение, лестница, этажи, балкон, вторая башня | отдельно, после этапа 1 |
-| 3. Комнаты | что дают хранилище, оружейка, жилая зона | отдельно |
+| 1. Fortress | the round tower in the centre is the post; creatures hit the walls | this document |
+| 2. House | door with integrity, intrusion, staircase, floors, balcony, second tower | separately, after stage 1 |
+| 3. Rooms | what the storage, armoury and living zone give | separately |
 
-## Подходы
+## Approaches
 
-| Вариант | Плюсы | Минусы |
+| Option | Pros | Cons |
 |---|---|---|
-| Крепость только снаружи | меньше всего работы | не ощущается домом |
-| Дом с лифтом на балкон | не нужны лестница и новый интерьер | комнат нет |
-| **Настоящий дом** | больше всего похоже на дом | самая большая работа, переделка модели |
+| Fortress exterior only | least work | does not feel like a home |
+| House with a lift to the balcony | no staircase or new interior needed | no rooms |
+| **A real house** | most like a home | the biggest job, model rework |
 
-Я советовал лифт. Пользователь описал комнаты и лестницу, то есть выбрал
-**настоящий дом**. Этап 1 нужен для любого варианта.
+I advised the lift. The user described rooms and a staircase, that is, chose
+**the real house**. Stage 1 is needed for any option.
 
-## Этап 1. Крепость
+## Stage 1. Fortress
 
-### Цели
-- Крепость и есть пост: у неё прочность поста (300), при нуле забег
-  проигран. Правило «смерть игрока или поста = конец» не меняется.
-- Твари наносят урон, подойдя к крепости **с любой стороны**, включая
-  выступающий вход сзади.
-- Игрок обходит крепость по кругу; ящики и спавн доступны.
-- Одинаково на обеих сторонах, соло и кооп.
+### Goals
+- The fortress IS the post: it has the post's integrity (300), at zero the run
+  is lost. The rule "death of player or post = the end" is unchanged.
+- Creatures deal damage by reaching the fortress **from any side**, including
+  the protruding entrance at the back.
+- The player circles the fortress; crates and spawn remain reachable.
+- Identical on both sides, solo and co-op.
 
-### Не-цели этапа
-- Вход внутрь, дверь с прочностью, лестница, балкон, комнаты.
-- Ремонт крепости, новые виды тварей и оружия.
-- Квадратная башня на втором посту (этап 2).
+### Stage non-goals
+- Going inside, door with integrity, staircase, balcony, rooms.
+- Fortress repair, new creature and weapon types.
+- Square tower on the second post (stage 2).
 
-### Анти-цели
-- Крепость, которую твари не могут повредить.
-- Тварь, застрявшая у стены и не атакующая.
-- Свой выстрел по стене отнимает прочность крепости.
+### Anti-goals
+- A fortress creatures cannot damage.
+- A creature stuck at the wall not attacking.
+- One's own shot at the wall subtracting fortress integrity.
 
-### Что есть сейчас (замеры в Unity, позиции стороны A)
-- Площадка внутри стен x ±30, z −25…15. Пост в (0, 0, −5), это центр.
-- Круглая башня (`Env/TowerFilm.prefab`) стоит в восточном углу,
-  инстансы `StoneTower` под `Level` и `SideB/LevelB`; у неё 36 mesh
-  collider на основании и входе.
-- Основание: радиус около 8.9 м по граням и 9.6 м по углам. Вход
-  выступает назад до 13.2 м от оси.
-- `Creature` меряет расстояние до `transform.position` поста,
-  `attackRange` 2 м, и ведёт агента в эту точку. `Targeting` сравнивает
-  это расстояние с расстоянием до игрока.
-- `CreatureAnimator.ScanTargets` меряет до `transform` любого
-  `HealthBehaviour`. `PlayerInteractor` запрещает мину ближе
-  `minPostDist` 5 м от центра поста. `HudBinder` пишет «Пост N/300».
-- `WeaponShooter` бьёт только по слоям `damageMask`, но его луч
-  останавливает любой коллайдер.
-- Волна: 5 тварей, интервал 6 с; скорость твари 3 м/с.
-- PlayMode-тест требует наличия `PostObjective`.
+### What exists now (measurements in Unity, side A positions)
+- The plateau inside the walls x +/-30, z -25...15. The post at (0, 0, -5), that is the centre.
+- The round tower (`Env/TowerFilm.prefab`) stands in the east corner,
+  instances `StoneTower` under `Level` and `SideB/LevelB`; it has 36 mesh
+  colliders on the base and entrance.
+- Base: radius about 8.9 m at faces and 9.6 m at corners. The entrance
+  protrudes backward up to 13.2 m from the axis.
+- `Creature` measures distance to the post's `transform.position`,
+  `attackRange` 2 m, and drives the agent into that point. `Targeting` compares
+  this distance with the distance to the player.
+- `CreatureAnimator.ScanTargets` measures to the `transform` of any
+  `HealthBehaviour`. `PlayerInteractor` forbids a mine closer than
+  `minPostDist` 5 m from the post centre. `HudBinder` writes "Post N/300".
+- `WeaponShooter` hits only the `damageMask` layers, but its ray
+  is stopped by any collider.
+- Wave: 5 creatures, 6 s interval; creature speed 3 m/s.
+- The PlayMode test requires a `PostObjective`.
 
-### Решение
+### The decision
 
-Объект `Post` остаётся тем же (в нём `HealthBehaviour`, `PostObjective`,
-`NetworkObject`, `SideMarker`, `EffectPlayer`): сетевой объект сцены не
-пересоздаётся, его позиция не меняется. Ось башни ставится в эту точку.
-Маяк (видимый цилиндр и его коллайдер) убирается.
+The `Post` object stays the same (it holds `HealthBehaviour`, `PostObjective`,
+`NetworkObject`, `SideMarker`, `EffectPlayer`): the scene network object is not
+recreated, its position unchanged. The tower axis is placed at this point.
+The beacon (visible cylinder and its collider) is removed.
 
-**Зоны удара.** У поста появляется набор простых коллайдеров по контуру
-крепости (основание и отдельно вход). Расстояние от твари или мины до
-крепости — **горизонтальное расстояние до ближайшей из зон**.
-- Зоны — триггеры на слое `Ignore Raycast`: не мешают выстрелам, подбору
-  ящиков, установке мин, ходьбе и перепечке навмеша. Проверить это по
-  факту.
-- Зоны лежат на **дочерних объектах** поста без своего `HealthBehaviour`:
-  мина (`Trap`) и оружие ищут цель на объекте самого коллайдера, и зона
-  на объекте поста получала бы их урон.
-- `Collider.ClosestPoint` работает только с Box, Sphere, Capsule и
-  выпуклым MeshCollider. Меши башни для него не годятся.
-- Если зон у поста нет, поведение прежнее: расстояние до `transform`.
-  Так код можно влить раньше изменения сцены.
+**Hit zones.** The post gains a set of simple colliders along the fortress
+outline (the base and separately the entrance). The distance from a creature or mine
+to the fortress is the **horizontal distance to the nearest zone**.
+- Zones are triggers on the `Ignore Raycast` layer: they do not interfere with
+  shots, crate pickup, mine placement, walking and navmesh re-baking. Verify
+  this in fact.
+- Zones sit on **child objects** of the post without their own `HealthBehaviour`:
+  the mine (`Trap`) and the weapon look for the target on the collider's own
+  object, and a zone on the post's object would take their damage.
+- `Collider.ClosestPoint` works only with Box, Sphere, Capsule and
+  convex MeshCollider. The tower meshes are unsuitable for it.
+- If the post has no zones, behaviour is unchanged: distance to `transform`.
+  This way the code can merge before the scene change.
 
-**Код (Devin):**
-1. `Creature`: для поста брать расстояние до ближайшей зоны, и в выборе
-   цели тоже; вести агента в ближайшую точку зоны, а не в центр (центр
-   внутри дыры навмеша).
-2. `CreatureAnimator`: замах по тому же расстоянию.
-3. `PlayerInteractor`: мину нельзя ставить ближе **2 м от стены**
-   (моё решение: смысл правила «не вплотную» сохраняется).
-4. `HudBinder`: «Крепость N/300» вместо «Пост».
-5. Тест на расчёт расстояния до зон. Общий компонент зон положить туда,
-   где его видят `Gorge.Creatures` и `Gorge.Player` (например,
+**Code (Devin):**
+1. `Creature`: for the post take the distance to the nearest zone, in target
+   selection too; drive the agent to the nearest zone point, not the centre
+   (the centre is inside a navmesh hole).
+2. `CreatureAnimator`: swing by the same distance.
+3. `PlayerInteractor`: no mine closer than **2 m from the wall**
+   (my decision: the meaning of the "not flush" rule is preserved).
+4. `HudBinder`: "Fortress N/300" instead of "Post".
+5. A test for the zone distance calculation. Put the shared zones component
+   where `Gorge.Creatures` and `Gorge.Player` can see it (e.g.
    `Gorge.Combat`).
 
-**Сцена (Claude), обе стороны:**
-1. `StoneTower` в точку поста, балкон к ущелью, вход назад. Расчётные
-   зазоры: впереди до кромки около 10 м, сзади за входом около 7 м,
-   по бокам около 20 м.
-2. Деревянную вышку (`Level/Watchtower` и копию на B) убрать: крепость её
-   заменяет, и они пересекаются *(моё решение, проверьте)*.
-3. Игрок появляется перед крепостью лицом к ущелью, примерно z = 7
-   *(моё решение, проверьте)*.
-4. Точки ящиков `SupplyPoint0`, `1`, `5` и их пары на B перенести на
-   свободные места вокруг; остальные три не трогать.
-5. Убрать из пятна крепости фонарь и `PostLight`; свет перенести к двери.
-6. Добавить зоны удара, перепечь оба навмеша. Перед этим убедиться, что
-   перепечка без изменений даёт прежнюю карту.
+**Scene (Claude), both sides:**
+1. `StoneTower` to the post point, balcony toward the gorge, entrance backward.
+   Calculated gaps: ahead to the edge about 10 m, behind past the entrance
+   about 7 m, at the sides about 20 m.
+2. Remove the wooden watchtower (`Level/Watchtower` and its copy on B): the
+   fortress replaces it and they intersect *(my decision, verify)*.
+3. The player spawns in front of the fortress facing the gorge, about z = 7
+   *(my decision, verify)*.
+4. Move the crate points `SupplyPoint0`, `1`, `5` and their pairs on B to
+   free places around; leave the other three untouched.
+5. Remove the lantern and `PostLight` from the fortress footprint; move the
+   light to the door.
+6. Add hit zones, re-bake both navmeshes. Before that make sure a re-bake
+   without changes yields the previous map.
 
-### Сложность ночи
+### Night difficulty
 
-Тварям идти до крепости ближе. Сейчас от спавна до удара по посту 6–8 с
-(путь 20–26 м минус 2 м дальности). С крепостью в центре по прикидке
-2.5–5 с. После перестановки время замеряется по факту, затем пользователь
-играет первую ночь. Если слишком тяжело, настраиваются скорость твари,
-интервал и размер волны или прочность крепости. Заранее цифры не
-меняются.
+Creatures have a shorter walk to the fortress. Now from spawn to the first
+hit on the post it is 6-8 s (path 20-26 m minus 2 m range). With the fortress
+in the centre, estimate 2.5-5 s. After the rearrangement the time is measured
+in fact, then the user plays the first night. If too hard, tune creature speed,
+wave interval and size or fortress integrity. Numbers are not
+changed in advance.
 
-### Готово, когда
-- От всех 4 спавнов обеих сторон твари доходят до крепости и отнимают
-  прочность; отдельно проверен удар спереди, с боков, сзади и у входа.
-- Игрок обходит крепость кругом, не появляется внутри коллайдеров и
-  достаёт все 6 точек ящиков.
-- Выстрел по стене не отнимает прочность; мину нельзя поставить ближе
-  2 м от стены и можно дальше.
-- HUD пишет «Крепость»; при нуле прочности игра окончена.
-- EditMode и PlayMode проходят, в консоли нет ошибок.
-- Игра вдвоём проверена вживую. Пока это не сделано, так и писать.
+### Done when
+- From all 4 spawns of both sides creatures reach the fortress and subtract
+  integrity; the hit verified separately in front, at the sides, behind and at the entrance.
+- The player circles the fortress, does not spawn inside colliders and
+  reaches all 6 crate points.
+- A shot at the wall does not subtract integrity; a mine cannot be placed closer
+  than 2 m from the wall and can be placed farther.
+- The HUD writes "Fortress"; at zero integrity the game is over.
+- EditMode and PlayMode pass, no console errors.
+- Two-player game verified live. Until done, write as much.
 
-### Порядок
-Сначала код Devin (со старой сценой поведение прежнее), потом сцена.
+### Order
+First Devin's code (with the old scene behaviour unchanged), then the scene.
 
-### На усмотрение исполнителя
-Форма и число зон удара, точные места ящиков и спавна, куда повесить
-свет у двери, имя компонента зон.
+### At the implementer's discretion
+Shape and number of hit zones, exact crate and spawn places, where to hang
+the door light, the zone component name.
 
-## Этап 2 и 3: что уже известно
+## Stages 2 and 3: what is already known
 
-Обсуждаются отдельно; здесь только то, что нельзя потерять.
-- Твари и бьют снаружи, и врываются через дверь.
-- **Требования к модели, чтобы не переделывать** *(мои цифры, уточнить на
-  дизайне этапа 2)*: лестница не уже 2 м и не круче 35°, гладкий пандус
-  для коллайдера (у игрока `stepOffset` 0.3, уклон до 45°; у твари радиус
-  0.5, высота 2); проёмы не уже 1.4 м и не ниже 2.2 м; потолки от 2.4 м;
-  стёкла рубки — тонкие стенки, а не сплошной блок; нормали наружу;
-  корень модели в (0,0,0); имена объектов не менять.
-- Замер по круглой башне: с балкона не видно землю ближе примерно 14 м от
-  оси, то есть тварей у стен оттуда не достать.
-- Предложение (не подтверждено): круглая башня на нашем посту, квадратная
-  `WestTower` из `_ref_scene.glb` на втором, балконы друг к другу;
-  комнаты и возможности одинаковые, как требует равенство сторон из
-  общего дизайна. Квадратная башня не измерялась и в проект не
-  экспортирована.
-- Что дают хранилище, оружейка и жилая зона — не решено.
+Discussed separately; here only what must not be lost.
+- Creatures both hit from outside and burst in through the door.
+- **Model requirements to avoid rework** *(my numbers, refine at
+  stage 2 design)*: staircase no narrower than 2 m and no steeper than 35 deg,
+  a smooth ramp for the collider (player `stepOffset` 0.3, slope up to 45 deg;
+  creature radius 0.5, height 2); openings no narrower than 1.4 m and no lower
+  than 2.2 m; ceilings from 2.4 m; cabin glazing — thin walls, not a solid
+  block; normals outward; model root at (0,0,0); object names unchanged.
+- Measurement on the round tower: from the balcony the ground closer than
+  about 14 m from the axis is not visible, so creatures at the walls cannot
+  be reached from there.
+- Proposal (unconfirmed): the round tower on our post, the square
+  `WestTower` from `_ref_scene.glb` on the second, balconies facing each other;
+  rooms and capabilities identical, as the side equality of the general
+  design requires. The square tower was neither measured nor exported
+  into the project.
+- What the storage, armoury and living zone give — undecided.

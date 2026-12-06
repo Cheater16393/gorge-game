@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Gorge.Combat
 {
-    // Контур крепости для «расстояния до поста»: триггер-коллайдеры на
-    // дочерних объектах. Без зон ведёт себя как прежнее расстояние до центра.
+    // Fortress outline for 'distance to post': trigger colliders on child
+    // objects. Without zones behaves like the former distance-to-centre.
     public sealed class HitZones : MonoBehaviour
     {
         Collider[] _zones;
@@ -15,8 +15,8 @@ namespace Gorge.Combat
             foreach (var c in all)
             {
                 if (!c.isTrigger) continue;
-                if (c.transform == root) continue; // коллайдер на самом target — не зона
-                // чужая зона: ближайший HitZones вверх по иерархии — не этот объект
+                if (c.transform == root) continue; // a collider on the target itself is not a zone
+                // foreign zone: the nearest HitZones up the hierarchy is not this object
                 var owner = c.GetComponentInParent<HitZones>();
                 if (owner != null && owner.transform != root) continue;
                 list.Add(c);
@@ -36,7 +36,7 @@ namespace Gorge.Combat
                     Vector3 bestPt = target.position;
                     foreach (var z in hz._zones)
                     {
-                        // горизонтальное расстояние: запрос на высоте зоны
+                        // horizontal distance: the query at zone height
                         var probe = new Vector3(from.x, z.bounds.center.y, from.z);
                         Vector3 cp = z.ClosestPoint(probe);
                         float dx = cp.x - from.x, dz = cp.z - from.z;

@@ -1,175 +1,178 @@
-# «Крепость», этап 2: дом (черновик из блоков)
+# "Fortress", stage 2: the house (block draft)
 
-Дата: 2026-11-28. Статус: **одобрен пользователем (2026-11-28)**.
-Код, модели и сцена по этому документу не менялись.
-Основа: `2026-11-28-fortress-design.md` (этап 1 сделан, `203a59c`).
+Date: 2026-11-28. Status: **approved by the user (2026-11-28)**.
+Code, models and scene unchanged per this document.
+Base: `2026-11-28-fortress-design.md` (stage 1 done, `203a59c`).
 
-## Зачем
+## Why
 
-Пользователь: «башня это дом, крепость которую нужно защищать». После
-этапа 1: «ночи лёгкие, но в башню не войти, дверь не открывается».
-Нужно, чтобы в башню можно было войти и защищать её изнутри, а твари
-могли выломать дверь и ворваться.
+User: "the tower is a home, a fortress you must defend". After
+stage 1: "the nights are easy, but you cannot enter the tower, the door
+does not open". Needed: the tower can be entered and defended from inside,
+and creatures can break the door and burst in.
 
-## Что есть сейчас
+## What exists now
 
-- `TowerFilm.fbx` — стопка **замкнутых сплошных тел**: основание 0–2.8 м
-  (радиус 9.6) и 2.8–5.2 м (7.6), ствол 5.1–17.7 м (5.4), рубка до 23 м.
-  Дверь `Mesh_298` приклеена к сплошному блоку `Mesh_296`. Пустого места
-  внутри нет, кода двери нет.
-- `Creature` выбирает ближайшее из «крепость / игрок» по расстоянию, **без
-  учёта стен**; бьёт с 2 м, 10 урона в секунду, скорость 3 м/с.
-- Зоны удара накрывают и всё нутро башни: изнутри расстояние до них 0.
-- `HealthBehaviour` синхронизируется по сети; между днями прочность не
-  восстанавливается.
-- Твари спавнятся спереди (у ущелья), дверь сзади: по навмешу до неё
-  37–38 м, около 12–13 с.
+- `TowerFilm.fbx` — a stack of **closed solid bodies**: base 0-2.8 m
+  (radius 9.6) and 2.8-5.2 m (7.6), trunk 5.1-17.7 m (5.4), cabin up to 23 m.
+  Door `Mesh_298` is glued to the solid block `Mesh_296`. No empty space
+  inside, no door code.
+- `Creature` picks the nearest of "fortress / player" by distance, **ignoring
+  walls**; hits from 2 m, 10 damage per second, speed 3 m/s.
+- Hit zones cover all the tower's insides too: from inside the distance to
+  them is 0.
+- `HealthBehaviour` synchronizes over the network; integrity does not
+  regenerate between days.
+- Creatures spawn in front (at the gorge), the door is at the back: by navmesh
+  37-38 m to it, about 12-13 s.
 
-## Цели
-- Игрок открывает дверь, заходит, поднимается по лестнице на балкон.
-- Из нижнего этажа через бойницы видно и можно убить тварь у стены и у двери.
-- Часть волны ломает дверь; ворвавшись, ломает сердце крепости или идёт
-  за игроком.
-- Часть волны по-прежнему бьёт стены.
-- Размеры двери, лестницы и бойниц проверены игрой **до** красивой модели.
+## Goals
+- The player opens the door, enters, climbs the staircase to the balcony.
+- From the lower floor through the firing slits a creature at the wall and at
+  the door is visible and killable.
+- Part of the wave breaks the door; once inside, breaks the fortress heart or
+  goes for the player.
+- Part of the wave keeps hitting the walls.
+- The sizes of door, staircase and slits are verified by play **before** the
+  pretty model.
 
-## Не-цели
-- Красивая модель (следующая работа Devin, по проверенным размерам).
-- Что дают хранилище, оружейка, жилая зона (этап 3): этажи пока пустые.
-- Квадратная башня на втором посту: на обеих сторонах одна и та же.
-- Ремонт крепости, новые виды тварей и оружия.
+## Non-goals
+- The pretty model (Devin's next job, to the verified sizes).
+- What the storage, armoury and living zone give (stage 3): floors empty for now.
+- Square tower on the second post: both sides have the same one.
+- Fortress repair, new creature and weapon types.
 
-## Анти-цели
-- Тварь, застрявшая у закрытой двери или стены и ничего не атакующая.
-- Урон сквозь стену или закрытую дверь (в обе стороны).
-- Игрок застревает, проваливается или оказывается запертым без выхода.
-- Дверь, которую выгоднее никогда не защищать.
-- Свой выстрел или мина отнимают прочность двери, сердца или стен.
+## Anti-goals
+- A creature stuck at the closed door or wall attacking nothing.
+- Damage through a wall or closed door (either direction).
+- The player gets stuck, falls through or ends up trapped with no exit.
+- A door that is never worth defending.
+- Own shot or mine subtracting integrity of door, heart or walls.
 
-## Подходы
+## Approaches
 
-| Вариант | Плюсы | Минусы |
+| Option | Pros | Cons |
 |---|---|---|
-| **Черновик из блоков, потом модель** | размеры меняются быстро, игра проверяется рано | какое-то время башня серая |
-| Сразу красивая модель по этажам | всегда красиво | неудобство → переделка модели |
+| **Block draft, then the model** | sizes change fast, play verified early | the tower is gray for a while |
+| Pretty model by floors right away | always pretty | inconvenience -> model rework |
 
-Всю модель разом, без проверок по ходу, отброшено: ошибки всплыли бы в
-конце. **Пользователь выбрал черновик** (советовал его и я).
+The whole model at once, without in-between checks, was rejected: mistakes
+would surface at the end. **The user chose the draft** (I advised it too).
 
-## Решения пользователя
-- Ворвавшиеся твари и ломают сердце внизу, и идут за игроком, в том числе
-  по лестнице.
-- Дверь ломает часть волны, остальные бьют стены.
-- По ближним стреляют через бойницы на нижнем этаже; балкон — для дальних.
-- В середине лестница (и, «допустим», хранилище — этап 3), наверху
-  остекление: жилая зона, балкон для стрельбы, оружейка.
-- Из тех, кто идёт ломать дверь, **половина после взлома бьёт сердце, а
-  половина охотится за игроком, где бы он ни был**: балкон не убежище.
-  (По одному правилу «бей ближнее» тварь от сердца до балкона, около
-  21 м, не пошла бы никогда.)
+## User decisions
+- Burst-in creatures both break the heart below and go after the player,
+  including up the staircase.
+- Part of the wave breaks the door, the rest hit the walls.
+- Close targets are shot through the slits on the lower floor; the balcony is
+  for far ones.
+- In the middle the staircase (and, "say", storage — stage 3); upstairs the
+  glazing: living zone, firing balcony, armoury.
+- Of those going to break the door, **half after the break-in hit the heart,
+  and half hunt the player wherever he is**: the balcony is no refuge.
+  (By the single rule "hit the nearest", a creature would never walk from the
+  heart to the balcony, about 21 m.)
 
-**Как это работает** (подробности мои): из двух «дверных» тварей в каждой
-пятёрке вторая по счёту идёт к сердцу, четвёртая — охотник. До взлома обе
-ломают дверь. Охотник, оказавшись внутри, идёт к игроку по пути, как бы
-далеко тот ни был; пока до игрока не добраться (он снаружи за закрытой
-дверью), охотник бьёт сердце. Тварь, забежавшая внутрь в погоне, но не
-охотник, выбирает ближнее: сердце или игрока.
+**How this works** (details mine): of the two "door" creatures in each
+five, the second goes to the heart, the fourth is the hunter. Until the break-in
+both break the door. The hunter, once inside, walks to the player however far
+he is; while the player cannot be reached (he is outside behind a closed door),
+the hunter hits the heart. A creature that ran inside in pursuit but is not
+a hunter picks the nearer: heart or player.
 
-## Правила (мои предложения, пользователь может поправить)
+## Rules (my proposals, the user may correct)
 
-**Прочность.** «Крепость 300» — общий запас, это и есть сердце на первом
-этаже (объект `Post` остаётся носителем). Удары по стенам снаружи
-отнимают его как сейчас. Удар по сердцу изнутри — **вдвое сильнее**
-(20 в секунду): иначе ломать дверь тварям незачем.
+**Integrity.** "Fortress 300" is the shared pool, and it IS the heart on the first
+floor (the `Post` object remains the carrier). Hits on the walls from outside
+subtract it as now. A hit on the heart from inside is **twice as strong**
+(20 per second): otherwise breaking the door is pointless for creatures.
 
-**Дверь.** Своя прочность **200** (две твари ломают за 10 с). Игрок
-открывает и закрывает клавишей E; закрыть нельзя, пока в проёме кто-то
-стоит. Твари открывать не умеют. Сломанная дверь остаётся проёмом до
-начала следующего дня, тогда восстанавливается. На HUD видна прочность
-двери.
+**Door.** Its own integrity **200** (two creatures break it in 10 s). The player
+opens and closes with the E key; it cannot close while someone stands in the
+doorway. Creatures cannot open. A broken door stays an opening until the start
+of the next day, then it is restored. The HUD shows door integrity.
 
-**Кто идёт к двери.** Каждая вторая и четвёртая тварь из каждых пяти.
-Если дверь открыта или сломана, они сразу заходят. По дороге они, как и
-все, переключаются на игрока, если он ближе их цели.
+**Who goes for the door.** Every second and fourth creature of each five.
+If the door is open or broken, they walk in at once. On the way they, like
+everyone, switch to the player if he is closer than their target.
 
-**Внутри.** Ворвавшаяся тварь меряет расстояние до сердца, а не до зон
-стен (изнутри расстояние до них 0).
+**Inside.** A burst-in creature measures distance to the heart, not to the wall
+zones (from inside the distance to them is 0).
 
-**Стены разделяют.** Пока проём закрыт, тварь снаружи не бьёт и не
-преследует игрока внутри, и наоборот; замах в анимации тоже по этому
-правилу. Открытый или сломанный проём соединяет стороны: любая тварь,
-которая гонится за игроком внутри, может войти. Балкон считается
-«внутри».
+**Walls separate.** While the doorway is closed, a creature outside neither hits
+nor chases the player inside, and vice versa; the animation swing follows the
+same rule. An open or broken doorway joins the sides: any creature chasing the
+player inside may enter. The balcony counts as "inside".
 
-**Дверь в начале дня** стоит целой и закрытой; если в проёме стоит игрок,
-открытой.
+**The door at day start** stands intact and closed; if a player stands in the
+doorway — open.
 
-**Бойницы.** Настоящие отверстия по кругу нижнего этажа, уже тела твари
-(тварь не пролезет и через них не бьёт). Выстрел проходит.
+**Firing slits.** Real holes around the lower floor, narrower than a creature's
+body (a creature cannot climb through nor hit through them). Shots pass.
 
-**Мины** — только снаружи, как сейчас (не ближе 2 м от стены).
-**Ящики** — снаружи на прежних местах: за патронами надо выходить.
-**Игрок появляется** внутри, на первом этаже.
+**Mines** — outside only, as now (no closer than 2 m from the wall).
+**Crates** — outside in their former places: for ammo one must go out.
+**The player spawns** inside, on the first floor.
 
-## Черновая башня
+## The draft tower
 
-Строится в Unity из простых форм; нынешний `StoneTower` выключается, не
-удаляется. Силуэт и крупные размеры — как у модели, чтобы красивая модель
-легла на те же коллайдеры. Зоны удара подгоняются под черновик: крыльца в
-нём нет, значит, и зоны крыльца нет.
+Built in Unity from simple shapes; the current `StoneTower` is disabled, not
+deleted. Silhouette and large sizes — as the model's, so the pretty model
+lies onto the same colliders. Hit zones are fitted to the draft: there is no
+porch in it, hence no porch zone.
 
-| Что | Требование |
+| What | Requirement |
 |---|---|
-| нижний этаж | пол на уровне земли, внутри около 8 м от центра, потолок от 3 м, свет внутри |
-| дверь | сзади, в стене основания, без выступающего крыльца; проём не уже 2 м и не ниже 2.8 м |
-| бойницы | по кругу, минимум 8, две — по бокам двери |
-| лестница | вокруг центра внутри ствола (внутренний радиус около 4.8), не уже 2 м, не круче 35° по внутреннему краю, гладкий пандус-коллайдер, над головой от 2.4 м |
-| верх | пол около 20.9 м, комната с остеклением (тонкие стенки) и балкон к ущелью |
-| сердце | в центре первого этажа, заметный объект, обойти можно со всех сторон |
+| lower floor | floor at ground level, inside about 8 m from centre, ceiling from 3 m, light inside |
+| door | at the back, in the base wall, no protruding porch; opening no narrower than 2 m and no lower than 2.8 m |
+| firing slits | around, at least 8, two beside the door |
+| staircase | around the centre inside the trunk (inner radius about 4.8), no narrower than 2 m, no steeper than 35 deg at the inner edge, smooth ramp collider, headroom from 2.4 m |
+| top | floor at about 20.9 m, glazed room (thin walls) and balcony toward the gorge |
+| heart | centre of the first floor, a noticeable object, walk-around from all sides |
 
-**Расчёт, не замер:** лестница получается около двух витков и 50 м.
-Игроку подняться или спуститься — около 10 с, твари — около 17 с. Это
-главное, что должен проверить черновик: не слишком ли долго бегать между
-балконом и бойницами.
+**Calculation, not measurement:** the staircase comes out about two turns and 50 m.
+Player ascent or descent — about 10 s, creature — about 17 s. This
+is the main thing the draft must verify: whether running between
+balcony and slits takes too long.
 
-## Ограничения
+## Constraints
 - Unity 6000.3.10f1.
-- `Post` и `PostB` не пересоздавать и не двигать (`NetworkObject`).
-- Состояние двери и её прочность решает хост; оба игрока видят одно и то
-  же, клиент открывает дверь через запрос хосту.
-- Обе стороны одинаковы.
-- Навмеш: агент радиуса 0.5 и высоты 2; пути должны идти через открытый
-  проём, по первому этажу и по лестнице. Закрытая дверь не пускает.
-- Без компонентов этапа 2 на сцене код ведёт себя как сейчас, чтобы его
-  можно было влить раньше сцены.
-- Рабочая папка общая; коммит и пуш — по просьбе пользователя.
+- `Post` and `PostB` not recreated and not moved (`NetworkObject`).
+- Door state and integrity decided by the host; both players see the same,
+  the client opens the door through a host request.
+- Both sides identical.
+- Navmesh: agent radius 0.5, height 2; paths must go through the open
+  doorway, across the first floor and up the staircase. A closed door blocks.
+- Without stage 2 components in the scene the code behaves as now, so it
+  can merge before the scene.
+- Shared working folder; commit and push — at the user's request.
 
-## Кто что делает и в каком порядке
-Код и тесты — Devin; черновая башня, сцена, навмеш, проверка — Claude.
-Две контрольные точки, после каждой пользователь играет:
-1. **Первый этаж:** дверь, бойницы, сердце, вторжение.
-2. **Лестница и верх:** подъём, балкон, преследование наверх.
+## Who does what and in what order
+Code and tests — Devin; draft tower, scene, navmesh, verification — Claude.
+Two checkpoints, after each the user plays:
+1. **First floor:** door, slits, heart, intrusion.
+2. **Staircase and top:** ascent, balcony, pursuit upstairs.
 
-## Готово, когда
-- Дверь открывается и закрывается по E; закрытая не пускает ни игрока, ни
-  тварей.
-- Часть волны доходит до двери от всех спавнов, ломает её, заходит и бьёт
-  сердце; остальные бьют стены. Ни одна тварь не стоит без дела.
-- Тварь у стены и у двери видна и убивается хотя бы из одной бойницы
-  (проверено лучами по кругу).
-- Урона сквозь стену и закрытую дверь нет.
-- Игрок проходит от входа до балкона и обратно; тварь проходит тот же путь.
-- Охотник после взлома доходит до игрока на балконе.
-- Свои выстрелы и мины не отнимают прочность двери и крепости.
-- При нуле «Крепости» игра окончена.
-- EditMode и PlayMode проходят, ошибок в консоли нет.
-- Игра вдвоём проверена вживую; пока нет — так и писать.
+## Done when
+- The door opens and closes on E; closed admits neither player nor
+  creatures.
+- Part of the wave reaches the door from all spawns, breaks it, enters and
+  hits the heart; the rest hit the walls. No creature stands idle.
+- A creature at the wall and at the door is visible and killable through at
+  least one slit (verified by rays around).
+- No damage through wall and closed door.
+- The player walks from entrance to balcony and back; a creature walks the
+  same path.
+- The hunter after break-in reaches the player on the balcony.
+- Own shots and mines do not subtract door and fortress integrity.
+- At zero "Fortress" the game is over.
+- EditMode and PlayMode pass, no console errors.
+- Two-player game verified live; until then — write as much.
 
-## Сложность ночи
-Ночи сейчас лёгкие (слова пользователя). Числа волны не меняем до первой
-контрольной точки: вторжение само меняет бой. Потом по одной настройке.
+## Night difficulty
+Nights are easy now (user's words). Wave numbers unchanged until the first
+checkpoint: the intrusion itself changes the fight. Then one tuning at a time.
 
-## На усмотрение исполнителя
-Из чего собрать черновик, число и точный размер бойниц (при соблюдении
-«Готово, когда»), как навмеш узнаёт о двери, как определять «внутри /
-снаружи», имена компонентов, вид сердца и подписи двери на HUD.
+## At the implementer's discretion
+What the draft is assembled from, number and exact size of slits (within
+"Done when"), how the navmesh learns about the door, how inside/outside is
+determined, component names, the look of the heart and the door label on the HUD.

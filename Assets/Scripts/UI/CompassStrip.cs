@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace Gorge.UI
 {
-    // Компас-лента: двигает RectTransform со шкалой по горизонтали против
-    // поворота камеры. Шкала — длинная текстура/тексты 0..360 внутри маски;
-    // stripWidth — ширина шкалы в пикселях на полные 360°.
+    // Compass strip: moves the RectTransform with the scale horizontally against
+    // camera rotation. The scale is a long texture/0..360 texts inside a mask;
+    // stripWidth — scale width in pixels per full 360 degrees.
     public class CompassStrip : MonoBehaviour
     {
         [SerializeField] RectTransform strip = null;
@@ -21,7 +21,7 @@ namespace Gorge.UI
                 cameraTransform = cam.transform;
             }
             float yaw = cameraTransform.eulerAngles.y;
-            // Нормированное смещение: 0° = шкала по центру.
+            // Normalized offset: 0 degrees = scale centred.
             float x = -(yaw / 360f) * stripWidthFor360;
             strip.anchoredPosition = new Vector2(x, strip.anchoredPosition.y);
         }

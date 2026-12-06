@@ -4,8 +4,8 @@ using Gorge.Core;
 
 namespace Gorge.UI.Menu
 {
-    // Экран конца игры: исход + статистика забега + заново/в меню.
-    // Показывается извне (кто следит за концом игры — тот и зовёт Show).
+    // Game over screen: outcome + run stats + restart/to-menu.
+    // Shown from outside (whoever watches for game over calls Show).
     public class GameOverScreen : MonoBehaviour
     {
         [SerializeField] GameObject panel = null;
@@ -20,7 +20,7 @@ namespace Gorge.UI.Menu
             if (statsText != null)
             {
                 var r = RunStatsTracker.Current;
-                statsText.text = $"Продержались дней: {r.DaysSurvived}\nТварей уничтожено: {r.CreaturesKilled}";
+                statsText.text = $"Days survived: {r.DaysSurvived}\nCreatures killed: {r.CreaturesKilled}";
             }
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

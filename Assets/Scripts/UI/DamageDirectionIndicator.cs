@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Gorge.UI
 {
-    // Дуга направления урона: поворачивает Image-дугу вокруг прицела
-    // в сторону источника и гасит за fadeTime. Вызывается из кода урона.
+    // Damage direction arc: rotates an Image arc around the crosshair
+    // toward the source and fades within fadeTime. Called from damage code.
     public class DamageDirectionIndicator : MonoBehaviour
     {
         [SerializeField] RectTransform arc = null;
@@ -13,7 +13,7 @@ namespace Gorge.UI
         float _shownAt = -10f;
         Transform _cam;
 
-        // worldDir — направление ОТ игрока К источнику урона (мировое).
+        // worldDir — direction FROM the player TOWARD the damage source (world space).
         public void ShowFrom(Vector3 worldDir)
         {
             if (_cam == null)
@@ -22,7 +22,7 @@ namespace Gorge.UI
                 if (c == null) return;
                 _cam = c.transform;
             }
-            // Угол источника относительно взгляда в горизонтальной плоскости.
+            // Source angle relative to view in the horizontal plane.
             Vector3 flat = Vector3.ProjectOnPlane(worldDir, Vector3.up).normalized;
             Vector3 fwd = Vector3.ProjectOnPlane(_cam.forward, Vector3.up).normalized;
             float ang = Vector3.SignedAngle(fwd, flat, Vector3.up);

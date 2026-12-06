@@ -14,8 +14,8 @@ using Gorge.Player;
 
 namespace Gorge.Tests
 {
-    // Task 8: смоук — сцена Slice грузится, ключевые компоненты на месте,
-    // смерть игрока и гибель поста завершают забег.
+    // Task 8: smoke — the Slice scene loads, key components in place,
+    // player death and post death end the run.
     public class SliceSmokeTest
     {
         const string ScenePath = "Assets/Scenes/Slice.unity";
@@ -24,8 +24,8 @@ namespace Gorge.Tests
         public void TearDown()
         {
             Time.timeScale = 1f;
-            // NM уходит в DontDestroyOnLoad и переживает тест — гасим,
-            // иначе следующая загрузка сцены получит второй менеджер.
+            // NM goes to DontDestroyOnLoad and outlives the test — shut it down,
+            // otherwise the next scene load gets a second manager.
             var nm = Unity.Netcode.NetworkManager.Singleton;
             if (nm != null)
             {
@@ -40,14 +40,14 @@ namespace Gorge.Tests
             GameLoopRunner runner = null;
             yield return LoadSlice(r => runner = r);
 
-            Assert.NotNull(Object.FindAnyObjectByType<WaveRunner>(), "WaveRunner не найден");
-            Assert.NotNull(Object.FindAnyObjectByType<PostObjective>(), "PostObjective не найден");
-            Assert.NotNull(Object.FindAnyObjectByType<FirstPersonController>(), "FirstPersonController не найден");
+            Assert.NotNull(Object.FindAnyObjectByType<WaveRunner>(), "WaveRunner not found");
+            Assert.NotNull(Object.FindAnyObjectByType<PostObjective>(), "PostObjective not found");
+            Assert.NotNull(Object.FindAnyObjectByType<FirstPersonController>(), "FirstPersonController not found");
             Assert.AreEqual(GamePhase.Prep, runner.Loop.Phase);
 
             runner.Loop.NotifyPlayerDied();
             Assert.AreEqual(GamePhase.GameOver, runner.Loop.Phase);
-            Assert.AreEqual(0f, Time.timeScale, "Симуляция должна стоять после GameOver");
+            Assert.AreEqual(0f, Time.timeScale, "Simulation must be halted after GameOver");
         }
 
         [UnityTest]
@@ -61,28 +61,28 @@ namespace Gorge.Tests
             Assert.AreEqual(0f, Time.timeScale);
         }
 
-        // Полная ночь изолированно: ускоряем время, убиваем тварей скриптом,
-        // ждём DayEnd и откат в Prep следующего дня.
+        // A full night in isolation: speed up time, kill creatures by script,
+        // await DayEnd and rollback into next day's Prep.
         [UnityTest]
         public IEnumerator Slice_FullNight_Spawns_Clears_And_Rolls_Day()
         {
             GameLoopRunner runner = null;
             yield return LoadSlice(r => runner = r);
 
-            // Prep 60с -> ~3с реального времени при x20.
+            // Prep 60s -> ~3s real time at x20.
             Time.timeScale = 20f;
 
             float deadline = Time.realtimeSinceStartup + 60f;
             while (runner.Loop.Phase != GamePhase.Night)
             {
-                Assert.Less(Time.realtimeSinceStartup, deadline, "Ночь не наступила");
+                Assert.Less(Time.realtimeSinceStartup, deadline, "Night never came");
                 yield return null;
             }
 
             int killed = 0;
             while (runner.Loop.Phase == GamePhase.Night)
             {
-                Assert.Less(Time.realtimeSinceStartup, deadline, "Ночь не закончилась");
+                Assert.Less(Time.realtimeSinceStartup, deadline, "Night never ended");
                 foreach (var c in Object.FindObjectsByType<Creature>(FindObjectsSortMode.None))
                 {
                     if (!c.GetComponent<IDamageable>().Dead)
@@ -94,13 +94,13 @@ namespace Gorge.Tests
                 yield return null;
             }
 
-            Assert.Greater(killed, 0, "Твари не спавнились за ночь");
+            Assert.Greater(killed, 0, "No creatures spawned during the night");
             Assert.AreEqual(GamePhase.DayEnd, runner.Loop.Phase);
 
-            // Авто-откат в Prep дня 2 (dayEndSeconds в раннере).
+            // Auto-rollback into day 2 Prep (dayEndSeconds in the runner).
             while (runner.Loop.Phase == GamePhase.DayEnd)
             {
-                Assert.Less(Time.realtimeSinceStartup, deadline, "День 2 не начался");
+                Assert.Less(Time.realtimeSinceStartup, deadline, "Day 2 never started");
                 yield return null;
             }
             Assert.AreEqual(GamePhase.Prep, runner.Loop.Phase);
@@ -119,22 +119,22 @@ namespace Gorge.Tests
             yield return null;
 
             var runner = Object.FindAnyObjectByType<GameLoopRunner>();
-            Assert.NotNull(runner, "GameLoopRunner не найден в сцене");
+            Assert.NotNull(runner, "GameLoopRunner not found in the scene");
 
-            // В сцене есть меню: цикл ждёт старта сессии. Solo() =
-            // StartHost без Relay — тест ходит как локальный хост.
-            // NetworkBootstrap лежит в Assembly-CSharp: сборка тестов не может
-            // на неё ссылаться, поэтому берём компонент по имени.
+            // The scene has a menu: the loop waits for session start. Solo() =
+            // StartHost without Relay — the test runs as a local host.
+            // NetworkBootstrap lives in Assembly-CSharp: the test assembly cannot
+            // reference it, so the component is fetched by name.
             var boot = runner.GetComponent("NetworkBootstrap");
             if (boot != null)
             {
                 boot.SendMessage("Solo");
-                // Риг спавнится после StartHost — даём кадры.
+                // The rig spawns after StartHost — give it frames.
                 float deadline = Time.realtimeSinceStartup + 10f;
                 while (Object.FindAnyObjectByType<FirstPersonController>() == null)
                 {
                     Assert.Less(Time.realtimeSinceStartup, deadline,
-                        "Игрок не заспавнился после Solo()");
+                        "Player did not spawn after Solo()");
                     yield return null;
                 }
             }

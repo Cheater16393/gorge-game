@@ -5,10 +5,10 @@ using Gorge.Core;
 
 namespace Gorge.Traps
 {
-    // Дневной ресток припасов: каждое утро (фаза Prep) заново раскидывает
-    // ящики по точкам — защита от soft-lock, когда патроны кончились.
-    // Первый Prep не шлёт PhaseChanged (фаза ставится до подписки),
-    // поэтому ресток делается и в Start, если уже Prep.
+    // Daytime supply restock: every morning (Prep phase) scatters crates
+    // over the points again — protection against soft-lock when ammo runs out.
+    // The first Prep does not fire PhaseChanged (the phase is set before subscription),
+    // so restock also runs in Start if already Prep.
     public class SupplyRunner : MonoBehaviour
     {
         [SerializeField] SupplyPickup cratePrefab = null;
@@ -26,8 +26,8 @@ namespace Gorge.Traps
         void Start()
         {
             runner.Events.PhaseChanged += OnPhase;
-            // Первый ресток: оффлайн — сразу; в сети — только когда
-            // сессия поднялась, иначе ящики не станут сетевыми.
+            // First restock: offline — at once; in network — only once the
+            // session is up, otherwise the crates do not become networked.
             var nm = NetworkManager.Singleton;
             if (nm == null)
             {
@@ -43,8 +43,8 @@ namespace Gorge.Traps
             }
         }
 
-        // NetworkManager переживает перезагрузку сцены — отписываемся,
-        // иначе рестарт накопит дубли подписок.
+        // NetworkManager survives scene reload — unsubscribe,
+        // otherwise restarts accumulate duplicate subscriptions.
         void OnDestroy()
         {
             var nm = NetworkManager.Singleton;

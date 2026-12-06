@@ -4,10 +4,10 @@ using Gorge.Core;
 
 namespace Gorge.Combat
 {
-    // Компонент-обёртка над чистым Health: даёт IDamageable на коллайдерах.
-    // Сеть: урон применяет только хост (прямой вызов или ServerRpc с
-    // клиентского рейкаста); Current/Dead — NetworkVariable, у клиента
-    // Damaged/Died поднимаются из репликации — вспышки/звуки работают сами.
+    // Component wrapper over the pure Health: exposes IDamageable on colliders.
+    // Net: damage applies only on the host (direct call or ServerRpc from a
+    // client raycast); Current/Dead are NetworkVariables, on the client
+    // Damaged/Died rise from replication — flashes/sounds work by themselves.
     public class HealthBehaviour : NetworkBehaviour, IDamageable
     {
         [SerializeField] float maxHealth = 100f;
@@ -20,8 +20,8 @@ namespace Gorge.Combat
         public float Current => NetGuard.HostLike ? Inner.Current : _hpNet.Value;
         public bool Dead => NetGuard.HostLike ? Inner.Dead : _deadNet.Value;
         public event System.Action Died;
-        // Для эффектов: аргумент — величина урона (0 не вызывает).
-        // На клиенте вызывается из репликации hpNet (old-new).
+        // For effects: the argument is the damage amount (0 does not fire).
+        // On the client invoked from hpNet replication (old-new).
         public event System.Action<float> Damaged;
 
         void Awake()
@@ -48,8 +48,8 @@ namespace Gorge.Combat
             };
         }
 
-        // Новый день: целиком и снова уязвимо. Только хост — клиенты
-        // получат через NetworkVariable.
+        // New day: fully healed and vulnerable again. Host only — clients
+        // receive it through the NetworkVariable.
         public void Restore()
         {
             if (!NetGuard.HostLike) return;

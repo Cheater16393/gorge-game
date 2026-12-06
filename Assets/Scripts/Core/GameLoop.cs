@@ -22,7 +22,7 @@ namespace Gorge.Core {
         public GamePhase Phase { get; private set; }
         public int Day { get; private set; }
         public float SecondsInPhase => _clock.Now - _phaseStart;
-        // Обратный отсчёт подготовки для HUD; вне Prep — 0.
+        // Preparation countdown for the HUD; outside Prep — 0.
         public float PrepTimeLeft => Phase == GamePhase.Prep
             ? Math.Max(0f, _prepSeconds - SecondsInPhase) : 0f;
 

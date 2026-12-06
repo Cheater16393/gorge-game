@@ -3,10 +3,10 @@ using Gorge.Combat;
 
 namespace Gorge.UI
 {
-    // Подписчик на события эффектов: играет клипы и мигает flashObject.
-    // Все ссылки опциональны — вешай на источник, который нужен:
-    // на игрока (weapon + playerHealth → звук выстрела/пустого/урон + красная вспышка),
-    // на пост (postHealth → звук и вспышка урона посту).
+    // Subscriber to effect events: plays clips and blinks flashObject.
+    // All references optional — attach to whichever source is needed:
+    // the player (weapon + playerHealth -> shot/empty/damage sound + red flash),
+    // the post (postHealth -> post damage sound and flash).
     public class EffectPlayer : MonoBehaviour
     {
         [SerializeField] WeaponShooter weapon = null;
@@ -18,17 +18,17 @@ namespace Gorge.UI
         [SerializeField] AudioClip damagedClip = null;
         [SerializeField] GameObject flashObject = null;
         [SerializeField] float flashSeconds = 0.12f;
-        // Риг — network-префаб, спавнится в рантайме: сериализованные
-        // ссылки на него не живут. Включаем — и компонент сам найдёт
-        // локального игрока (IsOwner) и подпишется на его weapon/health.
+        // The rig is a network prefab spawning at runtime: serialized references
+        // to it do not survive. When enabled the component finds the local
+        // player (IsOwner) itself and subscribes to his weapon/health.
         [SerializeField] bool bindLocalPlayer = false;
 
         float _flashUntil;
         Unity.Netcode.NetworkObject _netObj;
 
-        // Гейт только для ИГРОКОВ: на реплике чужого рига вспышки не
-        // играем — иначе чужой урон покрасит ваш экран. Объекты мира
-        // (пост и пр.) — не-игроковые NetworkObject — слышны всем.
+        // The gate applies only to PLAYERS: on someone else's rig replica no
+        // flashes play — otherwise their damage would redden your screen. World
+        // objects (the post etc.) — non-player NetworkObjects — are heard by all.
         bool Mine => _netObj == null || !_netObj.IsSpawned
                      || !_netObj.IsPlayerObject || _netObj.IsOwner;
 
@@ -65,7 +65,7 @@ namespace Gorge.UI
         void Update()
         {
             ResolveLocalPlayer();
-            // unscaledTime: на GameOver timeScale=0, вспышка должна гаснуть.
+            // unscaledTime: on GameOver timeScale=0, the flash must still fade.
             if (flashObject != null && flashObject.activeSelf && Time.unscaledTime >= _flashUntil)
                 flashObject.SetActive(false);
         }

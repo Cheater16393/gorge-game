@@ -2,13 +2,13 @@ using UnityEngine;
 
 namespace Gorge.Creatures
 {
-    // Подвижка твари по фильму: рывками, зигзагом, роем. Чистые функции —
-    // покрыты тестами, Unity-клей в Creature.cs.
+    // Film-style creature motion: bursts, zigzag, swarm. Pure functions —
+    // covered by tests; the Unity glue lives in Creature.cs.
     public static class CreatureMotion
     {
-        // A1. Темп рывками: цикл «бег — замер». У каждой твари своя фаза,
-        // стая не идёт в ногу. В паузе не стоит, а еле тащится (pauseFactor
-        // маленький, но не ноль — застывшая тварь читается сломанной).
+        // A1. Burst pacing: a run-freeze cycle. Each creature has its own phase,
+        // the swarm does not march in step. During the pause it does not stand still
+        // but barely crawls (pauseFactor small but non-zero — a frozen creature reads as broken).
         public static float PaceMultiplier(float t, float phase,
             float burstTime, float pauseTime, float pauseFactor)
         {
@@ -18,9 +18,9 @@ namespace Gorge.Creatures
             return local < burstTime ? 1f : pauseFactor;
         }
 
-        // A2. Зигзаг: боковое смещение точки назначения, затухающее у цели —
-        // в упоре тварь не виляет, а бьёт. fadeStart/fadeEnd — дистанции,
-        // между ними амплитуда гасится линейно до нуля.
+        // A2. Zigzag: lateral offset of the destination, decaying near the target —
+        // point blank the creature does not weave, it hits. fadeStart/fadeEnd are distances;
+        // between them the amplitude decays linearly to zero.
         public static float LateralOffset(float t, float phase,
             float frequency, float amplitude, float dist, float fadeStart, float fadeEnd)
         {
@@ -30,9 +30,9 @@ namespace Gorge.Creatures
             return Mathf.Sin((t + phase) * frequency * Mathf.PI * 2f) * amplitude * fade;
         }
 
-        // A3. Стягивание к соседям: смещение к центроиду тех, кто в радиусе.
-        // Волна накатывает плотными группами, а не равномерной цепочкой.
-        // Раздвижку делает сам навмеш-агент — тут только тяга, без отталкивания.
+        // A3. Pull toward neighbours: offset toward the centroid of those within radius.
+        // The wave rolls in dense packs instead of an even chain.
+        // Separation is the navmesh agent's own job — here only attraction, no repulsion.
         public static Vector3 CohesionOffset(Vector3 self, Vector3[] neighbors, int count,
             float radius, float strength, float cap)
         {
@@ -57,18 +57,18 @@ namespace Gorge.Creatures
             return Vector3.ClampMagnitude(pull, cap);
         }
 
-        // A4. Решение о броске: дистанция в коридоре (lungeMin..lungeMax),
-        // чистая прямая, кулдаун прошёл. Ближе lungeMin уже обычный удар —
-        // прыгать в упор незачем.
+        // A4. Lunge decision: distance within the corridor (lungeMin..lungeMax),
+        // clear line, cooldown elapsed. Closer than lungeMin the plain hit already applies —
+        // no point leaping point blank.
         public static bool ShouldLunge(float dist, float lungeMin, float lungeMax,
             bool clearShot, float now, float cooldownEnd)
         {
             return clearShot && dist > lungeMin && dist <= lungeMax && now >= cooldownEnd;
         }
 
-        // A5. Сторож застревания: тварь не бьёт и не сдвинулась за окно —
-        // пора принудительно перепрокладывать путь. Само окно копит вызывающий:
-        // порог в кадре зависит от fps, порог смещения за секунды — нет.
+        // A5. Stuck watchdog: creature not hitting and not displaced over the window —
+        // time to force a re-path. The window itself is accumulated by the caller:
+        // a per-frame threshold depends on fps, a displacement-over-seconds threshold does not.
         public static bool Stuck(float idleTime, bool engaged, float timeout)
         {
             if (engaged) return false;

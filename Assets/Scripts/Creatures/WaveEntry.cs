@@ -2,9 +2,9 @@ using System;
 
 namespace Gorge.Creatures {
 
-    // Одна строка расписания волны: count тварей с интервалом interval секунд.
-    // Поля публичные и структура не readonly — иначе не сериализуется
-    // в инспекторе (Count/Interval — удобные алиасы для кода и тестов).
+    // One row of the wave schedule: count creatures at interval seconds.
+    // Fields public and the struct not readonly — otherwise it does not serialize
+    // in the inspector (Count/Interval are convenient aliases for code and tests).
     [Serializable]
     public struct WaveEntry
     {

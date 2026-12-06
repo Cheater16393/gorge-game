@@ -1,247 +1,249 @@
-# «Крепость», этап 3: Западная башня (черновик из блоков)
+# "Fortress", stage 3: the West tower (block draft)
 
-Дата: 2026-11-29. Статус: **одобрен пользователем (2026-11-29)**. Ничего по
-этому документу ещё не строилось. Две поправки, найденные при составлении
-плана, отмечены словом «поправка». Заменяет черновую круглую башню из
-`2026-11-28-fortress-stage2-house-design.md` (она сохранена в `58ded0b`).
+Date: 2026-11-29. Status: **approved by the user (2026-11-29)**. Nothing per
+this document has been built yet. Two corrections found while writing the
+plan are marked with the word "correction". Replaces the draft round tower
+from `2026-11-28-fortress-stage2-house-design.md` (saved in `58ded0b`).
 
-Пометки: **[П]** решил пользователь; **[М]** моё предложение, можно
-поправить.
+Tags: **[U]** decided by the user; **[M]** my proposal, open to correction.
 
-## Зачем
+## Why
 
-**[П]** Винтовая лестница не оставляет места под оружейку, кухню и спальню;
-лестница нужна прямая. **[П]** Делаем Западную башню.
+**[U]** The spiral staircase leaves no room for armoury, kitchen and bedroom;
+the staircase must be straight. **[U]** We build the West tower.
 
-**[П]** Как должна играться оборона (задумка из фильма):
-1. Твари идут от обрыва. На обрыве вешаются мины.
-2. От обрыва до башни хватает расстояния, чтобы начать стрелять с балкона.
-3. Если на своей базе кончились патроны, напарник помогает огнём с другой
-   башни.
+**[U]** How the defence should play (the film's idea):
+1. Creatures come from the cliff. Mines are hung on the cliff.
+2. From cliff to tower there is enough distance to start shooting from the balcony.
+3. If ammo runs out at your own base, the partner helps with fire from the
+   other tower.
 
-Референсы: 8 картинок в `TowerReferefnc/` (сгенерированы нейросетью,
-местами не сходятся друг с другом) и описание башен, присланное
-пользователем. Картинки в git не кладём.
+References: 8 pictures in `TowerReferefnc/` (neural-net generated,
+inconsistent in places) and a description of the towers sent by
+the user. The pictures do not go into git.
 
-## Что есть сейчас (замеры в сцене 2026-11-29)
+## What exists now (scene measurements 2026-11-29)
 
-| Что | Значение |
+| What | Value |
 |---|---|
-| Оси башен A и B | z = −5 и z = 95, между ними 100 м |
-| Край обрыва своей стороны | z = 15 (у стороны B — 75), провал 60 м |
-| Точки появления тварей | z = 13, в 2 м от края |
-| Площадка | z от −25 до 15 |
-| Волна | 5 тварей, по одной раз в 6 с; прочность 50, скорость 3 м/с |
-| Оружие | урон 25 (два попадания на тварь), магазин 30, дальность 500 м |
-| Ящики | 6 на сторону по 10 патронов, раскладываются каждое утро |
-| Мины | 2 в день, урон 80, радиус 3 м, ставятся на клавишу Q |
+| Tower axes A and B | z = -5 and z = 95, 100 m apart |
+| Own side's cliff edge | z = 15 (side B — 75), a 60 m drop |
+| Creature spawn points | z = 13, 2 m from the edge |
+| Plateau | z from -25 to 15 |
+| Wave | 5 creatures, one every 6 s; integrity 50, speed 3 m/s |
+| Weapon | damage 25 (two hits per creature), magazine 30, range 500 m |
+| Crates | 6 per side with 10 rounds, laid out every morning |
+| Mines | 2 per day, damage 80, radius 3 m, placed with the Q key |
 
-**Времени на стрельбу сейчас мало** (расчёт по прямой, тварь бьёт с 2 м):
-от появления до стены нынешней башни около **3 с**.
+**Time to shoot is short now** (straight-line calculation, creature hits from 2 m):
+from appearance to the current tower's wall about **3 s**.
 
-## Цели
-- Башня по силуэту и планировке как Западная на картинках.
-- Прямые пролёты зигзагом от входа до зала; в зале спальный угол, кухня,
-  пост наблюдения и оружейный угол.
-- С балкона можно начать стрелять, как только твари вышли из обрыва, и у
-  стрелка есть на это время.
-- Подъём заметно быстрее нынешних 19 с.
-- Все правила крепости из этапа 2 и два сегодняшних исправления тварей
-  продолжают работать.
+## Goals
+- Tower silhouette and layout like the West one in the pictures.
+- Straight zigzag flights from entrance to hall; in the hall a sleeping corner,
+  kitchen, observation post and weapon corner.
+- From the balcony one can start shooting as soon as creatures leave the
+  cliff, and the shooter has time for it.
+- The climb noticeably faster than the current 19 s.
+- All fortress rules from stage 2 and both of today's creature fixes
+  keep working.
 
-## Не-цели (отдельные этапы, порядок **[М]**)
-1. Мины, подвешенные на обрыве, как в фильме. Пока мину можно ставить
-   клавишей Q у самого края: ходить там можно до z = 14.5.
-2. Помощь напарника: прицел с увеличением и, если понадобится, передача
-   патронов. Стрельба через ущелье по тварям чужой стороны в коде уже
-   есть (урон наносится любой твари; вживую вдвоём не проверено).
-3. Пулемёты и прожекторы на балконе.
-4. Восточная башня на второй стороне.
-5. Бункер снаружи, рация, крыша, генераторы, баня и прочее из описания.
+## Non-goals (separate stages, order **[M]**)
+1. Mines hung on the cliff as in the film. For now a mine can be placed
+   with Q at the very edge: one can walk there up to z = 14.5.
+2. Partner assistance: magnifying scope and, if needed, ammo transfer.
+   Shooting across the gorge at the other side's creatures already exists
+   in code (damage applies to any creature; untested live in duo).
+3. Machine guns and spotlights on the balcony.
+4. The East tower on the second side.
+5. Outside bunker, radio, roof, generators, bathhouse and the rest of
+   the description.
 
-Тоже не сейчас: действия в уголках (спать, есть, брать патроны со стойки),
-рабочий лифт, красивая модель.
+Also not now: actions in the corners (sleep, eat, take ammo from the rack),
+working lift, the pretty model.
 
-## Анти-цели
-- Тварь, застрявшая на пролёте, площадке или в углу и ничего не атакующая.
-- Урон сквозь стену, пол или закрытую дверь.
-- Игрок застревает, падает с лестницы или балкона, оказывается заперт.
-- С балкона не видно, откуда идут твари.
+## Anti-goals
+- A creature stuck on a flight, landing or corner attacking nothing.
+- Damage through wall, floor or closed door.
+- Player gets stuck, falls off the staircase or balcony, ends up trapped.
+- The balcony does not show where creatures come from.
 
-## Подходы
+## Approaches
 
-| Вопрос | Варианты | Выбрано |
+| Question | Options | Chosen |
 |---|---|---|
-| Планировка | один зал наверху с уголками; комнаты по этажам; один зал и оружейная внизу | **один зал** — так на картинках и в описании; выбор пользователя я понял из «делаем Западную башню» **[М: подтвердить]** |
-| Какая башня первой | Западная (квадрат); Восточная (круг) | **Западная [П]**, на обеих сторонах **[М]** |
-| Оружейная | бункер снаружи (описание); угол в зале (картинки) | угол в зале для вида; бункер позже **[М]** |
-| Как дать время на стрельбу | отодвинуть башню от обрыва; расширить площадку к ущелью; твари долго лезут из обрыва | **отодвинуть на 7 м [М]**: не меняет ущелье и не требует новой анимации |
-| Чем строить черновик | простые формы в Unity; сразу модель в Blender | **Unity [М]**: размеры меняются быстро, коллайдеры точные |
+| Layout | one hall upstairs with corners; rooms by floors; one hall and armoury below | **one hall** — as in the pictures and the description; I understood the user's choice from "we build the West tower" **[M: confirm]** |
+| Which tower first | West (square); East (round) | **West [U]**, on both sides **[M]** |
+| Armoury | outside bunker (description); corner in the hall (pictures) | corner in the hall for now; bunker later **[M]** |
+| How to give shooting time | move the tower away from the cliff; extend the plateau toward the gorge; creatures climb the cliff for a long time | **move it 7 m [M]**: does not change the gorge, needs no new animation |
+| What to build the draft with | simple shapes in Unity; straight to a Blender model | **Unity [M]**: sizes change fast, colliders exact |
 
-**[П]** Blender использовать можно. **[М]** Он понадобится для красивой
-модели, после того как размеры проверены игрой. Кто её делает (Devin или
-Claude), решим тогда; вдвоём одну модель не делать.
+**[U]** Blender may be used. **[M]** It will be needed for the pretty
+model, after the sizes are verified by play. Who makes it (Devin or
+Claude) we decide then; one model is not built by two.
 
-## Размеры
+## Dimensions
 
-Всё это **начальные значения [М]**: прикинуты по видам сбоку (за мерку взята
-дверь 2.2 м, точность низкая) и подогнаны под игрока и тварь. Проверяются
-игрой. Координаты относительно оси башни, +z — к обрыву.
+All of these are **initial values [M]**: estimated from side views (measured
+against a 2.2 m door, low accuracy) and fitted to player and creature. Verified
+by play. Coordinates relative to the tower axis, +z toward the cliff.
 
-| Что | Значение |
+| What | Value |
 |---|---|
-| Ось башни | A: z = −12, B: z = 102 (было −5 и 95) |
-| Ствол | квадрат **10 × 10** снаружи, стена 0.3, внутри 9.4 × 9.4 (расширен, было 8 × 8) |
-| Дверь | сзади, в сторону леса, 2.0 × 3.0 (на картинках уже; так проходят игрок и тварь), смещена от середины вправо, чтобы не упираться в лестницу |
-| Контрфорс | два наклонных клина по бокам от двери, твёрдые |
-| Пол балкона и зала | 12.0 |
-| Зал | квадрат **12 × 12** снаружи, высота 3.0, нависает над стволом (было 10 × 10) |
-| Балкон | спереди и с двух боков, шириной 1.8; сзади нет. Край до ±7.8 |
-| Перила | тонкий поручень на стойках (проверено на круглой башне: сплошные закрывают обзор) |
+| Tower axis | A: z = -12, B: z = 102 (was -5 and 95) |
+| Trunk | square **10 x 10** outside, wall 0.3, inside 9.4 x 9.4 (widened, was 8 x 8) |
+| Door | at the back, toward the forest, 2.0 x 3.0 (narrower in the pictures; this admits player and creature), shifted right of centre so as not to hit the staircase |
+| Buttress | two sloped wedges flanking the door, solid |
+| Balcony and hall floor | 12.0 |
+| Hall | square **12 x 12** outside, height 3.0, overhangs the trunk (was 10 x 10) |
+| Balcony | front and both sides, 1.8 wide; none at the back. Edge out to +/-7.8 |
+| Rails | thin handrail on posts (verified on the round tower: solid ones block the view) |
 
-Расчётное время от появления тварей до стены: при нынешней оси и такой
-башне около **4 с**, с отодвинутой башней **6–8 с**. Это расчёт по прямой.
-Плата за это: напарник будет дальше, примерно 83–108 м вместо 78–101.
+Calculated time from creature appearance to the wall: with the current axis and this
+tower about **4 s**, with the tower moved back **6-8 s**. Straight-line calculation.
+The price: the partner will be farther, about 83-108 m instead of 78-101.
 
-## Расширение (2026-11-29)
+## Expansion (2026-11-29)
 
-**[П]** «Всю башню»: после первой постройки проём лестницы вместе с
-бесполезной полоской рядом занимал почти половину ширины зала. Башня
-расширена на 2 м; **лестница осталась прежней** и стоит в заднем левом углу
-(пролёты z −3.1…1.1, передние площадки z 1.1…2.8 с ограждением спереди).
-Щиты у правой стены x 4.1…4.7. Передняя стена стала на 1 м ближе к обрыву;
-башни не двигались. Размеры в таблице и ниже читать с этой поправкой.
+**[U]** "The whole tower": after the first build the staircase opening together with
+the useless strip beside it occupied almost half the hall width. The tower
+was widened by 2 m; **the staircase stayed the same** and stands in the rear-left
+corner (flights z -3.1...1.1, front landings z 1.1...2.8 with railing in front).
+Shields at the right wall x 4.1...4.7. The front wall came 1 m closer to the cliff;
+the towers were not moved. Read the table sizes and below with this correction.
 
-**Полоска слева от проёма (2026-11-30, поправка по проверке в игре).**
-Полоска 0.9 м между проёмом лестницы и левой стеной зала закрыта перилами
-с обоих концов. Игрок в ней стоял дальше 1 м от пола, по которому ходят
-твари: 15 из 24 пробных тварей метались, остальные били сквозь простенок с
-левого балкона.
+**The strip left of the opening (2026-11-30, correction per in-game verification).**
+The 0.9 m strip between the staircase opening and the hall's left wall was closed
+with rails at both ends. A player standing there was more than 1 m from the floor
+the creatures walk on: 15 of 24 probe creatures dithered, the rest hit through
+the partition from the left balcony.
 
-## Планировка
+## Layout
 
 ```
-Вид сбоку                       Зал, вид сверху (верх = лес, низ = обрыв)
+Side view                       Hall, top view (top = forest, bottom = cliff)
 
-   крыша (вид)                   +--------------------------------+
- ______________                  |           | кровати    шкафы   |
-|     зал      |___ балкон       | проём     |                    |
-|______   _____|___| → обрыв     | лестницы  |    свободный       | дверь
-      |  / |                     | с оградой |    пол      кухня  | на балкон
-      |  \ |  пролёты            |           |             стол   |
-      |  / |                     |           |            стойка  |
- _____|  \ |                     |   пост: стол, рация, экраны    |
-|дверь  щиты|                    +----====== окна к обрыву =====--+
-                                    балкон спереди и с боков
+   roof (visual)                 +--------------------------------+
+ ______________                  |           | beds       cabinets|
+|     hall     |___ balcony      | opening   |                    |
+|______   _____|___| -> cliff    | staircase |    free            | door
+      |  / |                     | railed    |    floor    kitchen| to balcony
+      |  \ |  flights            |           |             table   |
+      |  / |                     |           |            rack     |
+ _____|  \ |                     |   post: table, radio, screens   |
+|door shields|                   +----====== windows to cliff ==--+
+                                    balcony front and sides
 ```
 
-**Внизу.** Дверь сзади. **[М]** Сердце крепости — электрощиты у правой
-стены (прочность 300 и двойной урон по сердцу не меняются). Тварь должна
-подходить к ним с трёх сторон. Шкафчики для вида.
+**Below.** Door at the back. **[M]** The fortress heart — power shields at the
+right wall (integrity 300 and double heart damage unchanged). A creature must
+be able to reach them from three sides. Small cabinets for looks.
 
-**Бойницы [М].** На картинках их нет, но под балконом и у двери тварей
-сверху не видно (расчёт). Оставляем узкие щели (0.8 × 0.7, низ 1.2), как
-раньше, спереди и справа и одна у двери справа (поправка: было «две у
-двери», но слева от двери изнутри стоит заполненный низ лестницы). Точное
-число — по проверке лучами. Раньше пользователь выбрал «бойницы внизу»; на
-вопрос про картинки прямого ответа пока нет. Слева, за пролётами, бойниц не
-будет.
+**Firing slits [M].** The pictures have none, but creatures under the balcony
+and at the door are not visible from above (calculation). We keep narrow slits
+(0.8 x 0.7, bottom 1.2) as before, front and right, plus one right of the door
+(correction: was "two at the door", but left of the door inside stands the
+filled staircase bottom). Exact number — by ray verification. Earlier the user
+chose "slits below"; the question about the pictures has no direct answer yet.
+On the left, behind the flights, there will be no slits.
 
-**Лестница.** 5 прямых пролётов по 2.4 м подъёма вдоль левой стены, двумя
-полосами по 1.6 м; на концах площадки глубиной 1.6 м (уже тварь не
-развернётся: на площадке должен остаться проход в навмеше). Длина пролёта
-4.2 м, уклон 30°. Коллайдер — гладкий наклонный настил, ступени только видом. Низ первого
-пролёта, где под настилом ниже 2.4 м, заполнен. Над головой не меньше
-2.4 м. С обеих сторон пролётов и площадок ограждение 1.1 м. Расчётный путь
-от входа до балкона около 40 м, **10–12 с**.
+**Staircase.** 5 straight flights of 2.4 m rise along the left wall, in two
+1.6 m strips; landings 1.6 m deep at the ends (narrower and a creature cannot
+turn: a navmesh passage must remain on the landing). Flight length
+4.2 m, slope 30 deg. Collider — a smooth sloped deck, steps are visual only. The bottom
+of the first flight, wherever under-deck headroom is below 2.4 m, is filled.
+Headroom at least 2.4 m. Railings 1.1 m on both sides of flights and landings.
+Calculated path from entrance to balcony about 40 m, **10-12 s**.
 
-**Зал.** Один зал. Колодец больше не нужен: удар сквозь этажи исправлен в
-коде. Пол сплошной, кроме проёма лестницы вдоль левой стороны (примерно
-треть зала, с ограждением; размер — по правилу «над головой 2.4 м»). Мебель
-по картинкам, перенесена в свободные две трети: двухъярусная кровать и
-шкафы сзади, кухня и стол, стойка с оружием и ящики справа, пост
-наблюдения у наклонных окон. На балкон — проём в правой стене (всегда
-открыт); вторая дверь слева, как на картинке, только если мимо проёма
-лестницы остаётся проход. Окна спереди — вид, без стекла в коллайдерах.
+**Hall.** One hall. The well is no longer needed: the through-floor hit was
+fixed in code. Floor solid except the staircase opening along the left side
+(about a third of the hall, railed; size per the "2.4 m headroom" rule). Furniture
+per the pictures, moved into the free two thirds: bunk bed and cabinets at the
+back, kitchen and table, weapon rack and crates on the right, observation post
+at the sloped windows. To the balcony — an opening in the right wall (always
+open); a second door on the left, as in the picture, only if a passage remains
+past the staircase opening. Front windows — visual, no glass in colliders.
 
-**Мебель.** Крупная — твёрдая, чтобы сквозь неё не ходить; между предметами
-проход не меньше 1.4 м. Мелкая — без коллайдеров.
+**Furniture.** Large — solid, so nothing walks through it; passages between
+items at least 1.4 m. Small — no colliders.
 
-**Только для вида:** сетчатая клетка у лестницы, пулемёты, крыша с
-прожекторами, сиреной и антенной, рёбра на фасаде.
+**Visual only:** mesh cage by the staircase, machine guns, roof with
+spotlights, siren and antenna, facade ribs.
 
-## Что вокруг переезжает [М]
-- `Post` и `PostB` сдвигаются на 7 м от обрыва. Объекты не пересоздаются, их
-  `GlobalObjectIdHash` не меняется. Это отменяет правило этапа 2 «не
-  двигать».
-- Спавн игрока — внутри, внизу. Ящики остаются снаружи; те, что попали под
-  башню, переносятся. Точки появления тварей не двигаются.
-- Дверь, сердце, зоны ударов, надписи HUD — на новые места.
-- `FortDraft` заменяется новым префабом `FortWest`; старый остаётся в
-  истории git. `StoneTower` остаётся выключенным.
-- Оба навмеша перепекаются.
+## What moves around it [M]
+- `Post` and `PostB` shift 7 m away from the cliff. The objects are not
+  recreated, their `GlobalObjectIdHash` does not change. This cancels the
+  stage 2 rule "do not move".
+- Player spawn — inside, below. Crates stay outside; those caught under
+  the tower are moved. Creature spawn points do not move.
+- Door, heart, hit zones, HUD labels — to new places.
+- `FortDraft` is replaced by the new `FortWest` prefab; the old one stays in
+  git history. `StoneTower` stays disabled.
+- Both navmeshes are re-baked.
 
-## Что меняется в коде
-- `Fortress` сейчас понимает «внутри» только как **круг**. Квадратной башне
-  нужен прямоугольник: отдельно для ствола и для верха с балконом. Круг не
-  подходит: он либо не накрывает углы комнаты (тогда там можно бить сквозь
-  стену), либо захватывает улицу у середины стен. Нужны новые тесты.
-- Поправка: щиты стоят у стены, и тварь снаружи оказывается в 0.8 м от них.
-  Сердце можно бить **только изнутри**, а идти к нему тварь должна в точку
-  перед щитами внутри (`Fortress.HeartApproach`), иначе она встанет под
-  стеной снаружи.
-- Запрет ставить мину **внутри крепости**. Сейчас запрет держится только на
-  расстоянии по горизонтали до стен: у круглой башни он накрывал балкон, а у
-  новой край балкона выступает дальше 2 м от стены.
-- Проверить на квадрате: точку, куда тварь идёт бить стену (сейчас
-  отодвигается от оси на 0.6 м), и замах анимации.
-- Остальное (роли тварей, дверь, охотник, расстояние до сердца по высоте)
-  не меняется.
+## What changes in code
+- `Fortress` currently understands "inside" only as a **circle**. The square
+  tower needs a rectangle: separately for the trunk and for the top with the
+  balcony. A circle does not fit: it either fails to cover the room corners
+  (then one can hit through the wall there), or captures the street at
+  mid-walls. New tests needed.
+- Correction: the shields stand at the wall, and a creature outside ends up
+  0.8 m from them. The heart can be hit **only from inside**, and the creature
+  must walk to a point in front of the shields inside (`Fortress.HeartApproach`),
+  otherwise it will stop under the wall outside.
+- Ban on placing a mine **inside the fortress**. Currently the ban rests only
+  on horizontal distance to the walls: at the round tower it covered the
+  balcony, but the new balcony edge protrudes farther than 2 m from the wall.
+- Verify on the square: the point where a creature goes to hit the wall
+  (currently pushed 0.6 m off the axis), and the animation swing.
+- Everything else (creature roles, door, hunter, heart distance by height)
+  unchanged.
 
-## Ограничения
-- Unity 6000.3.10f1. Обе стороны одинаковы.
-- Состояние двери и крепости решает хост.
-- Навмеш: агент радиуса 0.5 и высоты 2; пути через дверь, по всем пролётам,
-  по залу и балкону.
-- До 4 дополнительных источников света на один объект: крупные поверхности
-  делить на части.
-- Мины не ставятся ближе 2 м от стены и не ставятся наверху.
-- Коммит и пуш — по просьбе пользователя.
+## Constraints
+- Unity 6000.3.10f1. Both sides identical.
+- Door and fortress state decided by the host.
+- Navmesh: agent radius 0.5, height 2; paths through the door, along all
+  flights, through hall and balcony.
+- Up to 4 additional light sources per object: large surfaces are split
+  into parts.
+- Mines do not place closer than 2 m from the wall and do not place upstairs.
+- Commit and push — at the user's request.
 
-## Кто что делает и в каком порядке [М]
-1. Код `Fortress` и запрет мин, с тестами (Devin; или Claude, если
-   пользователь поручит).
-2. Черновая башня, перенос постов, навмеш, проверки (Claude).
-3. **Контрольная точка 1:** пользователь играет и говорит про время на
-   стрельбу, тесноту внизу, лестницу и балкон. Настраиваем по одной вещи.
-4. Живая игра вдвоём, включая стрельбу по тварям напарника.
+## Who does what and in what order [M]
+1. `Fortress` code and the mine ban, with tests (Devin; or Claude if the
+   user assigns).
+2. Draft tower, moving the posts, navmesh, checks (Claude).
+3. **Checkpoint 1:** the user plays and reports shooting time, crampedness
+   below, staircase and balcony. Tune one thing at a time.
+4. Live two-player game, including shooting the partner's creatures.
 
-## Готово, когда
-- С балкона у перил видны все точки появления тварей; выстрел по твари там
-  попадает.
-- Измерено в игре время от появления твари до первого удара по стене; на
-  расчётных 6–8 с или объяснено, почему нет.
-- Игрок проходит от входа до балкона и обратно, толчки у краёв не дают
-  падений; замерено время подъёма.
-- Тварь проходит тот же путь; из любого места лестницы, зала и балкона
-  доходит до цели; охотник не мечется.
-- Урона сквозь стены (включая углы), пол и закрытую дверь нет.
-- Дверь открывается по E, выламывается, восстанавливается утром.
-- Тварь у стены и у двери видна хотя бы из одной бойницы (лучами).
-- С балкона B видны точки появления стороны A.
-- EditMode и PlayMode проходят, ошибок в консоли нет.
-- Пока игра вдвоём не проверена вживую, так и пишем.
+## Done when
+- From the balcony at the rails all creature spawn points visible; a shot at
+  a creature there hits.
+- In-game measured time from creature appearance to first wall hit; at the
+  calculated 6-8 s or explained why not.
+- The player walks from entrance to balcony and back, pushes at edges cause
+  no falls; climb time measured.
+- A creature walks the same path; from any spot of the staircase, hall and
+  balcony reaches its target; the hunter does not dither.
+- No damage through walls (including corners), floor and closed door.
+- The door opens on E, breaks, restores in the morning.
+- A creature at the wall and at the door visible through at least one slit
+  (by rays).
+- Side A spawn points visible from balcony B.
+- EditMode and PlayMode pass, no console errors.
+- Until the two-player game is verified live, write as much.
 
-## На усмотрение исполнителя
-Из чего собрать черновик, точное число и места бойниц, расстановка мебели в
-пределах планировки, материалы и временный свет, имена объектов, как
-`Fortress` задаёт прямоугольники.
+## At the implementer's discretion
+What the draft is assembled from, exact number and placement of slits,
+furniture arrangement within the layout, materials and temporary light,
+object names, how `Fortress` defines the rectangles.
 
-## Открытые риски
-- Внизу 7.4 × 7.4 м с лестницей и щитами: может оказаться тесно для боя.
-- 6–8 с может быть всё равно мало на 5 тварей; тогда менять расстояние или
-  волну после игры.
-- На 100 м тварь на экране около 7 × 14 точек (на 1080p): без прицела
-  напарнику попасть трудно.
-- Площадка за башней: от двери до края ходимой земли остаётся около 8 м
-  минус вынос контрфорса.
+## Open risks
+- Below 7.4 x 7.4 m with staircase and shields: may turn out cramped for combat.
+- 6-8 s may still be too little for 5 creatures; then change distance or
+  wave after play.
+- At 100 m a creature on screen is about 7 x 14 pixels (at 1080p): without a
+  scope the partner will struggle to hit.
+- The plateau behind the tower: from the door to the edge of walkable ground
+  about 8 m minus the buttress overhang.

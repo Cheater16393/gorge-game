@@ -9,9 +9,9 @@ namespace Gorge.Core
         public float Now => Time.time;
     }
 
-    // HostLike: истинна на хосте, в офлайне (без NetworkManager) и пока
-    // сессия не поднята (NM есть, но IsListening=false — Play до коннекта).
-    // Тогда всё ведёт себя как старое соло, симуляция локальная.
+    // HostLike: true on the host, offline (no NetworkManager) and while the
+    // session is not up yet (NM exists but IsListening=false — Play before connect).
+    // Then everything behaves like the old solo, simulation local.
     public static class NetGuard
     {
         public static bool HostLike =>
@@ -20,32 +20,32 @@ namespace Gorge.Core
             || NetworkManager.Singleton.IsServer;
     }
 
-    // Вешается на сцену один раз (GameSystems + NetworkObject).
-    // Хост: создаёт GameLoop и гоняет Tick; фаза/день — NetworkVariable.
-    // Клиент: Loop не тикает; фаза/день приходят из netvar'ов, локальные
-    // GameEvents поднимаются из OnValueChanged — HUD/эффекты работают
-    // без изменений.
+    // Placed on the scene once (GameSystems + NetworkObject).
+    // Host: creates the GameLoop and ticks it; phase/day are NetworkVariables.
+    // Client: Loop does not tick; phase/day arrive from netvars, local
+    // GameEvents are raised from OnValueChanged — HUD/effects work
+    // unchanged.
     public class GameLoopRunner : NetworkBehaviour
     {
         [SerializeField] float prepSeconds = 60f;
-        // Пауза на экране «утро» перед авто-стартом следующего дня;
-        // 0 = цикл не крутится сам, BeginNextDay зовут извне.
+        // Pause on the 'morning' screen before the next day auto-starts;
+        // 0 = the loop does not run by itself, BeginNextDay is called externally.
         [SerializeField] float dayEndSeconds = 5f;
 
         readonly NetworkVariable<int> _phaseNet = new();
         readonly NetworkVariable<int> _dayNet = new();
-        // Стороны, у которых ночь ещё идёт: волна отбита глобально,
-        // когда отбились все активные стороны (не первая попавшаяся).
+        // Sides whose night is still ongoing: the wave is repelled globally
+        // when all active sides have repelled (not the first one done).
         readonly HashSet<int> _expectedSides = new();
         float _clientPhaseStart;
-        // В сцене с NetworkManager цикл ждёт Solo()/Host()/Join() — иначе
-        // день отсчитывался бы в меню. Без NM — стартуем сразу (старый оффлайн).
+        // In a scene with NetworkManager the loop waits for Solo()/Host()/Join() —
+        // otherwise the day would count down in the menu. Without NM — start at once (legacy offline).
         bool _sessionStarted;
 
         public GameEvents Events { get; private set; } = null;
         public GameLoop Loop { get; private set; } = null;
 
-        // Единые точки чтения для HUD — работают на хосте и клиенте.
+        // Single read points for the HUD — work on host and client.
         public GamePhase Phase => NetGuard.HostLike ? Loop.Phase : (GamePhase)_phaseNet.Value;
         public int Day => NetGuard.HostLike ? Loop.Day : _dayNet.Value;
         public float SecondsInPhase => NetGuard.HostLike
@@ -56,7 +56,7 @@ namespace Gorge.Core
 
         void Awake()
         {
-            Time.timeScale = 1f; // после GameOver+перезагрузки сцены время заморожено
+            Time.timeScale = 1f; // after GameOver+scene reload time is frozen
             Events = new GameEvents();
             Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
             _clientPhaseStart = Time.time;
@@ -65,7 +65,7 @@ namespace Gorge.Core
                 if (p != GamePhase.GameOver) return;
                 Time.timeScale = 0f;
                 Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true; // иначе кнопку рестарта не нажать
+                Cursor.visible = true; // otherwise the restart button cannot be clicked
             };
         }
 
@@ -93,16 +93,16 @@ namespace Gorge.Core
             if (!_sessionStarted)
             {
                 var nm = NetworkManager.Singleton;
-                if (nm != null && !nm.IsListening) return; // меню: время ещё не пошло
+                if (nm != null && !nm.IsListening) return; // menu: time has not started yet
                 _sessionStarted = true;
-                // Часовой старт Loop — Awake; пересоздаём, чтобы Prep
-                // отсчитывал 60с от выбора режима, а не от загрузки сцены.
+                // Loop's clock start is Awake; recreate so Prep counts
+                // its 60s from mode selection, not from scene load.
                 Loop = new GameLoop(Events, new UnityClock(), prepSeconds);
             }
             Loop.Tick();
-            // Проверка сторон ПОСЛЕ Tick: подписки WaveRunner на PhaseChanged
-            // срабатывают внутри Tick — к этой строке все стороны уже
-            // зарегистрированы, гонки порядка подписки нет.
+            // Side check AFTER Tick: WaveRunner's PhaseChanged subscriptions
+            // fire inside Tick — by this line all sides are already
+            // registered, no subscription-order race.
             if (Loop.Phase == GamePhase.Night && _expectedSides.Count == 0)
                 Loop.NotifyWaveCleared();
             if (Loop.Day != _dayNet.Value && IsSpawned)
@@ -115,13 +115,13 @@ namespace Gorge.Core
             }
         }
 
-        // Уведомления вызывают только HostLike-стороны (смерти и волны
-        // всегда случаются на хосте) — но метод публичный для всех.
+        // Notifications are invoked only by HostLike sides (deaths and waves
+        // always happen on the host) — but the method is public for all.
         public void NotifyPlayerDied() => Loop.NotifyPlayerDied();
         public void NotifyPostDestroyed() => Loop.NotifyPostDestroyed();
 
-        // WaveRunner сообщает о своей стороне в начале ночи:
-        // active=false — сторона без игрока не блокирует конец ночи.
+        // WaveRunner reports its side at nightfall:
+        // active=false — a side without a player does not block the night's end.
         public void ExpectWaveSide(int side, bool active)
         {
             if (active) _expectedSides.Add(side);

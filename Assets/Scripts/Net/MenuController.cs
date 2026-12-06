@@ -4,11 +4,11 @@ using TMPro;
 
 namespace Gorge.Net
 {
-// Кнопки меню: Соло / Хост / Войти + поле кода + текст кода хоста.
-// Кнопки принимают только void — async-методы bootstrap'а заворачиваем
-// в async void-хендлеры с try/catch (ошибки — в statusText).
-// hostCodeText должен лежать ВНЕ menuPanel — код нужен всю сессию,
-// а панель скрывается после старта.
+// Menu buttons: Solo / Host / Join + code field + host code text.
+// Buttons accept only void — the bootstrap's async methods are wrapped
+// in async void handlers with try/catch (errors go to statusText).
+// hostCodeText must live OUTSIDE menuPanel — the code is needed all session,
+// while the panel hides after start.
 public class MenuController : MonoBehaviour
 {
     [SerializeField] NetworkBootstrap bootstrap = null;
@@ -39,38 +39,38 @@ public class MenuController : MonoBehaviour
         EnterGame();
     }
 
-    // Для автостарта из главного меню: он ведёт сеть сам, а меню сцены
-    // прячет тем же путём, что и кнопки (панель вместе с камерой меню).
+    // For autostart from the main menu: it drives the network itself and hides
+    // the scene menu the same way the buttons do (panel together with menu camera).
     public void ShowConnecting(string status) => SetBusy(true, status);
 
     public void ShowFailure(string status) => SetBusy(false, status);
 
     public void EnterGameStartedOutside(string hostCode)
     {
-        if (hostCode != null && hostCodeText != null) hostCodeText.text = $"Код: {hostCode}";
+        if (hostCode != null && hostCodeText != null) hostCodeText.text = $"Code: {hostCode}";
         EnterGame();
     }
 
     async void OnHost()
     {
-        SetBusy(true, "Создаю комнату…");
+        SetBusy(true, "Creating room...");
         try
         {
             string code = await bootstrap.HostRelay();
-            if (hostCodeText != null) hostCodeText.text = $"Код: {code}";
+            if (hostCodeText != null) hostCodeText.text = $"Code: {code}";
             EnterGame();
         }
         catch (System.Exception e)
         {
-            SetBusy(false, $"Ошибка: {e.Message}");
+            SetBusy(false, $"Error: {e.Message}");
         }
     }
 
     async void OnJoin()
     {
         string code = joinCodeInput != null ? joinCodeInput.text.Trim().ToUpper() : "";
-        if (code.Length == 0) { SetBusy(false, "Введи код комнаты"); return; }
-        SetBusy(true, "Подключаюсь…");
+        if (code.Length == 0) { SetBusy(false, "Enter the room code"); return; }
+        SetBusy(true, "Connecting...");
         try
         {
             await bootstrap.JoinRelay(code);
@@ -78,7 +78,7 @@ public class MenuController : MonoBehaviour
         }
         catch (System.Exception e)
         {
-            SetBusy(false, $"Ошибка: {e.Message}");
+            SetBusy(false, $"Error: {e.Message}");
         }
     }
 

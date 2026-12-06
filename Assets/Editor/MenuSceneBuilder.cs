@@ -11,8 +11,8 @@ using UnityEditor.SceneManagement;
 using TMPro;
 using Gorge.UI.Menu;
 
-// Строит MenuScene программно: камера, канвас, экраны, кнопки в стиле TLOU.
-// Пересоздаёт с нуля — идемпотентно, можно гонять при правках.
+// Builds MenuScene programmatically: camera, canvas, screens, TLOU-style buttons.
+// Recreates from scratch — idempotent, safe to run after edits.
 public static class MenuSceneBuilder
 {
     const string ScenePath = "Assets/Scenes/MenuScene.unity";
@@ -21,7 +21,7 @@ public static class MenuSceneBuilder
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-        // Камера и свет-заглушка (постановка — задача Claude после мира)
+        // Camera and placeholder light (staging is Claude's task after the world)
         var camGo = new GameObject("MenuCamera");
         var cam = camGo.AddComponent<Camera>();
         cam.clearFlags = CameraClearFlags.SolidColor;
@@ -34,7 +34,7 @@ public static class MenuSceneBuilder
         lt.intensity = 0.5f;
         lightGo.transform.rotation = Quaternion.Euler(50, -30, 0);
 
-        // Настройки приложения
+        // Application settings
         new GameObject("SettingsApplier").AddComponent<SettingsApplier>();
 
         // EventSystem
@@ -52,7 +52,7 @@ public static class MenuSceneBuilder
         canvasGo.AddComponent<GraphicRaycaster>();
         var screens = canvasGo.AddComponent<ScreenManager>();
 
-        // Затемнение поверх всего
+        // Fade overlay above everything
         var fadeGo = MakeUIObject("FadeImage", canvasGo.transform);
         Stretch(fadeGo.GetComponent<RectTransform>());
         var fadeImg = fadeGo.AddComponent<Image>();
@@ -63,7 +63,7 @@ public static class MenuSceneBuilder
         var loader = loaderGo.AddComponent<MenuLoader>();
         SetField(loader, "fadeImage", fadeImg);
 
-        // Шрифт Inter если есть, иначе дефолт TMP
+        // Inter font if present, otherwise TMP default
         TMP_FontAsset font = null;
         foreach (var guid in AssetDatabase.FindAssets("t:TMP_FontAsset Inter"))
         {
@@ -71,7 +71,7 @@ public static class MenuSceneBuilder
             if (font != null) break;
         }
 
-        // === Главное меню ===
+        // === Main menu ===
         var main = MakeUIObject("MainMenu", canvasGo.transform);
         Stretch(main.GetComponent<RectTransform>());
         var mainScreen = main.AddComponent<MainMenuScreen>();
@@ -85,22 +85,22 @@ public static class MenuSceneBuilder
         desc.color = new Color(1, 1, 1, 0.55f);
         SetField(mainScreen, "descriptionText", desc);
 
-        MakeMenuButton(main.transform, "BtnPlay", "ИГРАТЬ", font, new Vector2(160, -300),
+        MakeMenuButton(main.transform, "BtnPlay", "PLAY", font, new Vector2(160, -300),
             mainScreen.OnPlay, mainScreen.DescribePlay, mainScreen.DescribeClear);
-        MakeMenuButton(main.transform, "BtnMultiplayer", "МУЛЬТИПЛЕЕР", font, new Vector2(160, -380),
+        MakeMenuButton(main.transform, "BtnMultiplayer", "MULTIPLAYER", font, new Vector2(160, -380),
             mainScreen.OnMultiplayer, mainScreen.DescribeMultiplayer, mainScreen.DescribeClear);
-        MakeMenuButton(main.transform, "BtnSettings", "НАСТРОЙКИ", font, new Vector2(160, -460),
+        MakeMenuButton(main.transform, "BtnSettings", "SETTINGS", font, new Vector2(160, -460),
             mainScreen.OnSettings, mainScreen.DescribeSettings, mainScreen.DescribeClear);
-        MakeMenuButton(main.transform, "BtnQuit", "ВЫХОД", font, new Vector2(160, -820),
+        MakeMenuButton(main.transform, "BtnQuit", "QUIT", font, new Vector2(160, -820),
             mainScreen.OnQuit, mainScreen.DescribeQuit, mainScreen.DescribeClear);
 
-        // === Мультиплеер ===
+        // === Multiplayer ===
         var mp = MakeUIObject("Multiplayer", canvasGo.transform);
         Stretch(mp.GetComponent<RectTransform>());
         var mpScreen = mp.AddComponent<MultiplayerScreen>();
         SetField(mpScreen, "screens", screens);
         SetField(mpScreen, "loader", loader);
-        MakeText("MpTitle", mp.transform, "МУЛЬТИПЛЕЕР", font, 48, new Vector2(160, -120), TextAlignmentOptions.Left);
+        MakeText("MpTitle", mp.transform, "MULTIPLAYER", font, 48, new Vector2(160, -120), TextAlignmentOptions.Left);
 
         var inputGo = MakeUIObject("JoinCodeInput", mp.transform);
         var inputRect = inputGo.GetComponent<RectTransform>();
@@ -114,7 +114,7 @@ public static class MenuSceneBuilder
         var inputText = MakeText("Text", inputGo.transform, "", font, 26, Vector2.zero, TextAlignmentOptions.Left);
         var itr = inputText.GetComponent<RectTransform>();
         Stretch(itr); itr.offsetMin = new Vector2(16, 0); itr.offsetMax = new Vector2(-16, 0);
-        var ph = MakeText("Placeholder", inputGo.transform, "код комнаты", font, 26, Vector2.zero, TextAlignmentOptions.Left);
+        var ph = MakeText("Placeholder", inputGo.transform, "room code", font, 26, Vector2.zero, TextAlignmentOptions.Left);
         ph.color = new Color(1, 1, 1, 0.3f);
         var phr = ph.GetComponent<RectTransform>();
         Stretch(phr); phr.offsetMin = new Vector2(16, 0); phr.offsetMax = new Vector2(-16, 0);
@@ -126,39 +126,39 @@ public static class MenuSceneBuilder
         status.color = new Color(1f, 0.6f, 0.5f, 0.9f);
         SetField(mpScreen, "statusText", status);
 
-        MakeMenuButton(mp.transform, "BtnHost", "СОЗДАТЬ ИГРУ", font, new Vector2(160, -240),
+        MakeMenuButton(mp.transform, "BtnHost", "CREATE GAME", font, new Vector2(160, -240),
             mpScreen.OnHost, null, null);
-        MakeMenuButton(mp.transform, "BtnJoin", "ПОДКЛЮЧИТЬСЯ", font, new Vector2(160, -540),
+        MakeMenuButton(mp.transform, "BtnJoin", "JOIN", font, new Vector2(160, -540),
             mpScreen.OnJoin, null, null);
-        MakeMenuButton(mp.transform, "BtnMpBack", "НАЗАД", font, new Vector2(160, -820),
+        MakeMenuButton(mp.transform, "BtnMpBack", "BACK", font, new Vector2(160, -820),
             mpScreen.OnBack, null, null);
         mp.SetActive(false);
 
-        // === Настройки ===
+        // === Settings ===
         var st = MakeUIObject("Settings", canvasGo.transform);
         Stretch(st.GetComponent<RectTransform>());
         var stScreen = st.AddComponent<SettingsScreen>();
         SetField(stScreen, "screens", screens);
-        MakeText("StTitle", st.transform, "НАСТРОЙКИ", font, 48, new Vector2(160, -120), TextAlignmentOptions.Left);
+        MakeText("StTitle", st.transform, "SETTINGS", font, 48, new Vector2(160, -120), TextAlignmentOptions.Left);
 
-        var volSlider = MakeSliderRow(st.transform, "Volume", "ГРОМКОСТЬ", font, new Vector2(160, -240), 0f, 1f);
+        var volSlider = MakeSliderRow(st.transform, "Volume", "VOLUME", font, new Vector2(160, -240), 0f, 1f);
         UnityEventTools.AddPersistentListener(volSlider.onValueChanged, stScreen.OnVolumeChanged);
         SetField(stScreen, "volumeSlider", volSlider);
-        var sensSlider = MakeSliderRow(st.transform, "Sensitivity", "ЧУВСТВИТЕЛЬНОСТЬ МЫШИ", font, new Vector2(160, -340), 0.2f, 3f);
+        var sensSlider = MakeSliderRow(st.transform, "Sensitivity", "MOUSE SENSITIVITY", font, new Vector2(160, -340), 0.2f, 3f);
         UnityEventTools.AddPersistentListener(sensSlider.onValueChanged, stScreen.OnSensitivityChanged);
         SetField(stScreen, "sensitivitySlider", sensSlider);
-        var fsToggle = MakeToggleRow(st.transform, "Fullscreen", "ПОЛНЫЙ ЭКРАН", font, new Vector2(160, -440));
+        var fsToggle = MakeToggleRow(st.transform, "Fullscreen", "FULLSCREEN", font, new Vector2(160, -440));
         UnityEventTools.AddPersistentListener(fsToggle.onValueChanged, stScreen.OnFullscreenChanged);
         SetField(stScreen, "fullscreenToggle", fsToggle);
-        var shToggle = MakeToggleRow(st.transform, "Shadows", "ТЕНИ", font, new Vector2(160, -520));
+        var shToggle = MakeToggleRow(st.transform, "Shadows", "SHADOWS", font, new Vector2(160, -520));
         UnityEventTools.AddPersistentListener(shToggle.onValueChanged, stScreen.OnShadowsChanged);
         SetField(stScreen, "shadowsToggle", shToggle);
 
-        MakeMenuButton(st.transform, "BtnStBack", "НАЗАД", font, new Vector2(160, -820),
+        MakeMenuButton(st.transform, "BtnStBack", "BACK", font, new Vector2(160, -820),
             stScreen.OnBack, null, null);
         st.SetActive(false);
 
-        // Переупорядочить: затемнение последним в канвасе
+        // Reorder: fade last in the canvas
         fadeGo.transform.SetAsLastSibling();
 
         EditorSceneManager.SaveScene(scene, ScenePath);
@@ -167,8 +167,8 @@ public static class MenuSceneBuilder
 
     // --- helpers ---
 
-    // Проект только на Input System: StandaloneInputModule бросает
-    // исключения. Действия — тот же стандартный набор пакета, что в Slice.
+    // The project is Input System only: StandaloneInputModule throws
+    // exceptions. Actions — the same standard package set as in Slice.
     static void AddInputModule(GameObject es)
     {
         var module = es.AddComponent<InputSystemUIInputModule>();
@@ -220,7 +220,7 @@ public static class MenuSceneBuilder
         return t;
     }
 
-    // Текстовая кнопка в стиле TLOU: без фона, hover — яркость.
+    // TLOU-style text button: no background, hover brightens.
     static void MakeMenuButton(Transform parent, string name, string label, TMP_FontAsset font,
         Vector2 pos, UnityEngine.Events.UnityAction onClick,
         UnityEngine.Events.UnityAction onEnter, UnityEngine.Events.UnityAction onExit)
@@ -244,7 +244,7 @@ public static class MenuSceneBuilder
         colors.selectedColor = Color.white;
         colors.fadeDuration = 0.08f;
         btn.colors = colors;
-        // AddListener из редактора в файл не сохраняется — только persistent.
+        // AddListener from the editor does not persist to file — persistent only.
         if (onClick != null) UnityEventTools.AddPersistentListener(btn.onClick, onClick);
         if (onEnter != null)
         {

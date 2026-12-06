@@ -6,17 +6,17 @@ using Gorge.Core;
 
 namespace Gorge.Combat
 {
-    // Делает рейкаст от камеры и наносит Damage по IDamageable.
-    // Хост/оффлайн: урон напрямую. Клиент: рейкаст локальный, урон —
-    // ServerRpc по NetworkObjectId (кооп-доверие, валидация — фаза 5).
-    // Ввод — только у владельца рига (IsOwner).
+    // Raycasts from the camera and applies Damage to IDamageable.
+    // Host/offline: damage directly. Client: raycast is local, damage goes
+    // by ServerRpc with NetworkObjectId (co-op trust; validation is phase 5).
+    // Input only on the rig owner (IsOwner).
     public class WeaponShooter : NetworkBehaviour
     {
         [SerializeField] float damage = 25f;
         [SerializeField] int magazine = 5;
         [SerializeField] float range = 500f;
-        // По кому урон наносится: слой тварей в сцене — иначе свой выстрел
-        // ранит пост и игрока. Стены рейкаст всё равно останавливает.
+        // What the damage applies to: the creature layer in the scene — otherwise
+        // one's own shot wounds the post and the player. Walls stop the raycast anyway.
         [SerializeField] LayerMask damageMask = ~0;
         [SerializeField] Camera cam = null;
 
@@ -26,36 +26,36 @@ namespace Gorge.Combat
         public int Ammo => NetGuard.HostLike ? Weapon.Ammo : _ammoNet.Value;
         public int FreeSpace => NetGuard.HostLike ? Weapon.FreeSpace : magazine - _ammoNet.Value;
 
-        // Для эффектов: Fired — выстрел (true = попал в IDamageable),
-        // EmptyFire — клик при пустом магазине. Локальные на стреляющем.
+        // For effects: Fired — a shot (true = hit an IDamageable),
+        // EmptyFire — a click on an empty magazine. Local on the shooter.
         public event System.Action<bool> Fired;
         public event System.Action EmptyFire;
 
-        // Ввод разрешён оффлайне/незаспавненному и у владельца рига.
+        // Input allowed offline/unspawned and on the rig owner.
         bool InputAllowed => NetworkManager.Singleton == null || !IsSpawned || IsOwner;
 
         void Awake()
         {
             Weapon = new HitscanWeapon(damage, magazine);
-            Weapon.Reload(magazine); // старт с полным магазином
+            Weapon.Reload(magazine); // start with a full magazine
             if (cam == null) cam = Camera.main;
         }
 
         public override void OnNetworkSpawn()
         {
-            // Клиент видит ammoNet — без инициализации у него 0 патронов.
+            // The client sees ammoNet — without initialization it has 0 rounds.
             if (IsServer) _ammoNet.Value = Weapon.Ammo;
         }
 
         void Update()
         {
             if (!InputAllowed || UiGate.InputBlocked) return;
-            if (Time.timeScale <= 0f) return; // GameOver — симуляция стоит
+            if (Time.timeScale <= 0f) return; // GameOver — simulation halted
             if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-                return; // клик по UI (кнопка «Заново») — не выстрел
+                return; // a UI click (the Restart button) — not a shot
 
-            // Патрон списывается ПЕРЕД выяснением попадания — промахи тоже стоят.
+            // The round is spent BEFORE the hit is resolved — misses cost too.
             if (Ammo <= 0)
             {
                 EmptyFire?.Invoke();
@@ -78,7 +78,7 @@ namespace Gorge.Combat
                 else if (hit.collider.TryGetComponent<NetworkObject>(out var netObj))
                     FireHitServerRpc(netObj.NetworkObjectId);
                 else
-                    // damageable без NetworkObject — сети не виден, считаем промахом
+                    // a damageable without NetworkObject is invisible to the net — count as a miss
                     FireMissServerRpc();
             }
             else if (!NetGuard.HostLike)
@@ -88,7 +88,7 @@ namespace Gorge.Combat
             Fired?.Invoke(hitTarget);
         }
 
-        // Сервер списывает патрон и наносит урон своим значением damage.
+        // The server spends the round and applies damage with its own damage value.
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         void FireHitServerRpc(ulong targetNetId)
         {
@@ -99,15 +99,15 @@ namespace Gorge.Combat
                 target.Damage(Weapon.Damage);
         }
 
-        // Промах: патрон тратится без урона.
+        // Miss: the round is spent without damage.
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         void FireMissServerRpc()
         {
             if (Weapon.TryFire()) _ammoNet.Value = Weapon.Ammo;
         }
 
-        // Для SupplyPickup-рестока: патроны приходят с сервера (ящик
-        // обрабатывает PlayerInteractor), клиент только читает ammoNet.
+        // For SupplyPickup restock: rounds arrive from the server (the crate
+        // is handled by PlayerInteractor); the client only reads ammoNet.
         public void Reload(int amount)
         {
             if (!NetGuard.HostLike) return;

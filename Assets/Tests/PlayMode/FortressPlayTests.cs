@@ -10,9 +10,9 @@ using Gorge.Creatures;
 
 namespace Gorge.Tests
 {
-    // Крепость в живой игре: то, что не видно тестам чистых функций.
-    // Сцена не нужна: дверь, крепость и кусок навмеша создаются здесь же,
-    // далеко от начала координат.
+    // The fortress in a live game: what pure-function tests cannot see.
+    // No scene needed: door, fortress and a piece of navmesh are created right
+    // here, far from the origin.
     public class FortressPlayTests
     {
         static readonly Vector3 Origin = new Vector3(1000f, 0f, 1000f);
@@ -42,7 +42,7 @@ namespace Gorge.Tests
                 .GetField(field, BindingFlags.NonPublic | BindingFlags.Instance)
                 .SetValue(target, value);
 
-        // Поля двери задаются до Awake: объект включается после настройки.
+        // Door fields are set before Awake: the object is enabled after setup.
         FortDoor Door(Vector3 at, out GameObject leaf, out NavMeshObstacle obstacle)
         {
             var go = Make("door", at);
@@ -73,19 +73,19 @@ namespace Gorge.Tests
         {
             var door = Door(Origin, out var leaf, out var obstacle);
             yield return null;
-            Assert.IsTrue(leaf.activeSelf && obstacle.enabled, "целая закрытая дверь должна стоять");
+            Assert.IsTrue(leaf.activeSelf && obstacle.enabled, "an intact closed door must stand");
 
             door.Health.Damage(100000f);
             yield return null;
             Assert.IsTrue(door.Passable);
-            Assert.IsFalse(leaf.activeSelf, "створка выломанной двери осталась на месте");
-            Assert.IsFalse(obstacle.enabled, "выломанная дверь всё ещё режет навмеш");
+            Assert.IsFalse(leaf.activeSelf, "the broken door leaf stayed in place");
+            Assert.IsFalse(obstacle.enabled, "the broken door still carves the navmesh");
 
             door.ResetForNewDay();
             yield return null;
             Assert.IsFalse(door.Passable);
-            Assert.IsTrue(leaf.activeSelf, "новый день: створка не вернулась");
-            Assert.IsTrue(obstacle.enabled, "новый день: проход не перекрыт");
+            Assert.IsTrue(leaf.activeSelf, "new day: the leaf did not return");
+            Assert.IsTrue(obstacle.enabled, "new day: the passage is not blocked");
         }
 
         class Victim : IDamageable
@@ -100,8 +100,8 @@ namespace Gorge.Tests
             }
         }
 
-        // Проход открыт, но между тварью и игроком стена: снаружи бить нельзя,
-        // тварь должна идти дальше и ударить только оказавшись внутри.
+        // Passage open, but a wall between creature and player: no hitting from
+        // outside; the creature must walk in and hit only once inside.
         [UnityTest]
         public IEnumerator OpenPassage_CreatureHitsOnlyFromTheSameSide()
         {
@@ -116,7 +116,7 @@ namespace Gorge.Tests
                 new Bounds(Origin, new Vector3(50f, 10f, 50f)), Vector3.zero, Quaternion.identity);
             _navmesh = NavMesh.AddNavMeshData(data);
 
-            var fort = FortressAt(Origin, 3f, null); // без двери проход открыт
+            var fort = FortressAt(Origin, 3f, null); // no door — passage open
             var player = Make("player", Origin + new Vector3(2.5f, 0f, 0f));
 
             var body = Make("creature", Origin + new Vector3(4f, 0f, 0f));
@@ -131,8 +131,8 @@ namespace Gorge.Tests
             float until = Time.time + 6f;
             while (Time.time < until && victim.fromInside == 0) yield return null;
 
-            Assert.AreEqual(0, victim.fromOutside, "тварь снаружи ударила игрока сквозь стену");
-            Assert.Greater(victim.fromInside, 0, "тварь не зашла внутрь и не ударила");
+            Assert.AreEqual(0, victim.fromOutside, "creature hit the player through the wall from outside");
+            Assert.Greater(victim.fromInside, 0, "creature did not enter and hit");
         }
 
         class Heart : IDamageable
@@ -155,9 +155,9 @@ namespace Gorge.Tests
                 transform = Matrix4x4.TRS(Origin + centre, Quaternion.Euler(0f, 0f, tilt), Vector3.one)
             };
 
-        // Сердце в начале координат. Над ним на высоте 8 м площадка, которая
-        // кончается за edge метров до оси; с другой её стороны спуск на пол.
-        // Тварь ставится на площадку с целью «сердце».
+        // Heart at the origin. Above it at 8 m a platform that ends edge metres
+        // short of the axis; on its other side a descent to the floor.
+        // The creature is placed on the platform with the goal 'heart'.
         IEnumerator HeartFromUpstairs(float edge, Heart heart)
         {
             var sources = new List<NavMeshBuildSource>
@@ -192,7 +192,7 @@ namespace Gorge.Tests
             heart.AttackerHeight = () => body.transform.position.y - Origin.y;
             Physics.SyncTransforms();
             yield return null;
-            Assert.Greater(body.transform.position.y - Origin.y, 7f, "тварь должна стартовать наверху");
+            Assert.Greater(body.transform.position.y - Origin.y, 7f, "creature must start upstairs");
             creature.Init(new WaveDirector(new WaveEntry[0], 999f), fort.transform,
                 null, heart, null, CreatureRole.Heart);
 
@@ -200,28 +200,28 @@ namespace Gorge.Tests
             while (Time.time < until && heart.fromFloor == 0) yield return null;
         }
 
-        // Площадка не доходит до сердца на удар: тварь не должна замереть
-        // на краю, а спуститься и бить с пола.
+        // The platform stops short of the heart by a strike's width: the creature
+        // must not freeze at the edge but descend and hit from the floor.
         [UnityTest]
         public IEnumerator UpstairsCreature_GoesDownToTheHeart()
         {
             var heart = new Heart();
             yield return HeartFromUpstairs(3f, heart);
-            Assert.Greater(heart.fromFloor, 0, "тварь осталась наверху и до сердца не дошла");
+            Assert.Greater(heart.fromFloor, 0, "creature stayed upstairs and never reached the heart");
         }
 
-        // Площадка нависает над сердцем: сквозь пол бить нельзя.
+        // The platform overhangs the heart: no hitting through the floor.
         [UnityTest]
         public IEnumerator UpstairsCreature_DoesNotHitTheHeartThroughTheFloor()
         {
             var heart = new Heart();
             yield return HeartFromUpstairs(1.5f, heart);
-            Assert.AreEqual(0, heart.fromAbove, "тварь ударила сердце с верхнего этажа");
-            Assert.Greater(heart.fromFloor, 0, "тварь не спустилась к сердцу");
+            Assert.AreEqual(0, heart.fromAbove, "creature hit the heart from the upper floor");
+            Assert.Greater(heart.fromFloor, 0, "creature did not descend to the heart");
         }
 
-        // Охотник внутри, игрок далеко снаружи, сердце ближе игрока. Выйдя
-        // из проёма, охотник не должен передумывать и возвращаться.
+        // Hunter inside, player far outside, heart closer than the player. Once
+        // out of the doorway the hunter must not reconsider and turn back.
         [UnityTest]
         public IEnumerator Hunter_FollowsThePlayerOutOfTheDoorway()
         {
@@ -230,7 +230,7 @@ namespace Gorge.Tests
                 new Bounds(Origin, new Vector3(70f, 10f, 70f)), Vector3.zero, Quaternion.identity);
             _navmesh = NavMesh.AddNavMeshData(data);
 
-            var fort = FortressAt(Origin, 5f, null); // без двери проход открыт
+            var fort = FortressAt(Origin, 5f, null); // no door — passage open
             Set(fort, "heart", Make("heart", Origin).transform);
             var player = Make("player", Origin + new Vector3(20f, 0f, 0f));
 
@@ -248,15 +248,15 @@ namespace Gorge.Tests
             float until = Time.time + 8f;
             while (Time.time < until && victim.fromOutside == 0) yield return null;
 
-            Assert.Greater(victim.fromOutside, 0, "охотник не догнал игрока за стенами: "
-                + $"остался в {Vector3.Distance(body.transform.position, Origin):0.0} м от оси");
+            Assert.Greater(victim.fromOutside, 0, "hunter did not chase the player beyond the walls: "
+                + $"stayed at {Vector3.Distance(body.transform.position, Origin):0.0} m from the axis");
         }
 
-        // Коридор и два тупиковых прохода над ним: в нижнем игрок, в верхнем
-        // сердце. По прямой оба близко, но вход к игроку в правом конце
-        // коридора (x = right), а к сердцу — в левом (x = -left).
-        // lift — на сколько игрока приподнимает над полом после того, как
-        // тварь его уже видела: так его выталкивает толпа.
+        // A corridor and two dead-end passages above it: the player in the lower,
+        // the heart in the upper. Straight-line both are close, but the entrance to
+        // the player is at the corridor's right end (x = right), to the heart — at
+        // the left (x = -left). lift — how high the player is lifted off the floor
+        // after the creature has already seen him: this is how the crowd shoves him.
         IEnumerator TwoWaysInside(float right, float left, Victim player, Victim heart, float lift = 0f)
         {
             var sources = new List<NavMeshBuildSource>
@@ -297,47 +297,47 @@ namespace Gorge.Tests
             while (Time.time < until && player.fromInside + heart.fromInside == 0) yield return null;
 
             var at = body.transform.position - Origin;
-            TestContext.WriteLine($"тварь в x={at.x:0.0} z={at.z:0.0}");
+            TestContext.WriteLine($"creature at x={at.x:0.0} z={at.z:0.0}");
             Assert.Greater(player.fromInside + heart.fromInside, 0,
-                $"тварь мечется и никого не бьёт: застряла у x={at.x:0.0} z={at.z:0.0}");
+                $"creature dithers and hits nobody: stuck at x={at.x:0.0} z={at.z:0.0}");
         }
 
-        // До игрока идти ближе, чем до сердца: тварь должна дойти до игрока,
-        // а не менять решение на каждом шаге.
+        // The walk to the player is shorter than to the heart: the creature must
+        // reach the player instead of changing its mind every step.
         [UnityTest]
         public IEnumerator InsideCreature_WalksToThePlayer_WithoutDithering()
         {
             var player = new Victim();
             var heart = new Victim();
             yield return TwoWaysInside(8f, 8f, player, heart);
-            Assert.Greater(player.fromInside, 0, "тварь не дошла до игрока");
+            Assert.Greater(player.fromInside, 0, "creature did not reach the player");
             Assert.AreEqual(0, heart.fromInside);
         }
 
-        // Игрока приподняло над полом, и он уже не на навмеше: тварь идёт
-        // туда, где видела его на полу, а не начинает снова метаться.
+        // The player got lifted off the floor and is off the navmesh: the creature
+        // walks to where it saw him on the floor instead of dithering anew.
         [UnityTest]
         public IEnumerator InsideCreature_DoesNotDither_WhenThePlayerLeavesTheFloor()
         {
             var player = new Victim();
             var heart = new Victim();
             yield return TwoWaysInside(8f, 8f, player, heart, 1.5f);
-            Assert.Greater(player.fromInside, 0, "тварь не дошла до игрока");
+            Assert.Greater(player.fromInside, 0, "creature did not reach the player");
             Assert.AreEqual(0, heart.fromInside);
         }
 
-        // По прямой игрок ближе, а идти до него вдвое дальше: цель — сердце.
+        // Straight-line the player is closer, but the walk to him is twice as long: target is the heart.
         [UnityTest]
         public IEnumerator InsideCreature_TakesTheShorterWalk_NotTheShorterLine()
         {
             var player = new Victim();
             var heart = new Victim();
             yield return TwoWaysInside(14f, 5f, player, heart);
-            Assert.Greater(heart.fromInside, 0, "тварь не пошла к сердцу, хотя идти до него ближе");
+            Assert.Greater(heart.fromInside, 0, "creature did not go for the heart though the walk is shorter");
             Assert.AreEqual(0, player.fromInside);
         }
 
-        // Замах: дверь — сама преграда и цель, а игрок за стеной не цель.
+        // Swing test: the door is both barrier and target, a player behind a wall is not a target.
         [UnityTest]
         public IEnumerator Swing_SeesTheDoor_ButNotThePlayerBehindTheWall()
         {
@@ -358,18 +358,18 @@ namespace Gorge.Tests
             yield return null;
             Physics.SyncTransforms();
 
-            Assert.IsTrue((bool)scan.Invoke(animator, null), "у закрытой двери тварь не замахивается");
+            Assert.IsTrue((bool)scan.Invoke(animator, null), "at the closed door the creature does not swing");
 
-            // дверь выломана и больше не цель; игрок внутри, тварь снаружи
+            // door broken and no longer a target; player inside, creature outside
             door.Health.Damage(100000f);
             var player = Make("player", Origin + new Vector3(8.2f, 0f, 0f));
             player.AddComponent<HealthBehaviour>();
             yield return null;
             Assert.IsTrue(fort.Passable);
-            Assert.IsFalse((bool)scan.Invoke(animator, null), "замах по игроку сквозь стену");
+            Assert.IsFalse((bool)scan.Invoke(animator, null), "swing at the player through the wall");
         }
-        // Сердце у самой стены: снаружи бить нельзя, даже вплотную. Полоса
-        // непроходима для навмеша (но не физически), проход — за z = 3.
+        // Heart right at the wall: no hitting from outside, even point blank. The
+        // strip is impassable for navmesh (but not physically), the passage beyond z = 3.
         [UnityTest]
         public IEnumerator HeartByTheWall_IsHitOnlyFromInside()
         {
@@ -384,14 +384,14 @@ namespace Gorge.Tests
                 shape = NavMeshBuildSourceShape.ModifierBox,
                 size = new Vector3(0.3f, 4f, 13f),
                 transform = Matrix4x4.TRS(Origin + new Vector3(3.85f, 2f, -3.5f), Quaternion.identity, Vector3.one),
-                area = 1 // непроходимо
+                area = 1 // impassable
             };
             var data = NavMeshBuilder.BuildNavMeshData(NavMesh.GetSettingsByID(0),
                 new List<NavMeshBuildSource> { floor, strip },
                 new Bounds(Origin, new Vector3(30f, 10f, 30f)), Vector3.zero, Quaternion.identity);
             _navmesh = NavMesh.AddNavMeshData(data);
 
-            var fort = FortressAt(Origin, 3.85f, null); // без двери проход открыт
+            var fort = FortressAt(Origin, 3.85f, null); // no door — passage open
             var core = Make("heart", Origin + new Vector3(3.4f, 0f, 0f));
             core.AddComponent<HitZones>();
             var zone = new GameObject("zone");
@@ -419,8 +419,8 @@ namespace Gorge.Tests
             float until = Time.time + 10f;
             while (Time.time < until && victim.fromInside == 0) yield return null;
 
-            Assert.AreEqual(0, victim.fromOutside, "тварь ударила сердце снаружи, сквозь стену");
-            Assert.Greater(victim.fromInside, 0, "тварь не зашла внутрь и не ударила сердце");
+            Assert.AreEqual(0, victim.fromOutside, "creature hit the heart from outside, through the wall");
+            Assert.Greater(victim.fromInside, 0, "creature did not enter and hit the heart");
         }
     }
 }

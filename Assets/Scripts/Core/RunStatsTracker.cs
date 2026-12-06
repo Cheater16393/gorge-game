@@ -1,8 +1,8 @@
 namespace Gorge.Core
 {
-    // Текущая статистика забега: статический держатель — уровень приложения,
-    // живёт через смену сцен нет (DontDestroy не нужен — чистый объект).
-    // Reset зовётся при старте сетевой сессии из Assembly-CSharp.
+    // Current run stats: static holder — application level,
+    // does not live across scene changes (no DontDestroy needed — a pure object).
+    // Reset is called at network session start from Assembly-CSharp.
     public static class RunStatsTracker
     {
         public static RunStats Current { get; } = new RunStats();

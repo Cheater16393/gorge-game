@@ -9,8 +9,8 @@ namespace Gorge.Tests {
         public void TestDayStartRestock_AmmoGrant()
         {
             var pile = new SupplyPile(ammoPerDay: 30);
-            pile.Take(30); // опустошили вчера
-            pile.Restock(); // утро нового дня
+            pile.Take(30); // emptied yesterday
+            pile.Restock(); // morning of a new day
             Assert.That(pile.Take(1), Is.GreaterThan(0));
         }
 
@@ -25,7 +25,7 @@ namespace Gorge.Tests {
         [Test]
         public void TestAmmoPerDay_NeverZero()
         {
-            var pile = new SupplyPile(ammoPerDay: 0); // конфиг не должен дать soft-lock
+            var pile = new SupplyPile(ammoPerDay: 0); // config must not soft-lock
             Assert.That(pile.Take(1), Is.EqualTo(1));
         }
     }

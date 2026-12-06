@@ -7,11 +7,11 @@ using TMPro;
 using Gorge.UI.Menu;
 using Gorge.Core;
 
-// Строит UI-префабы для вставки в игровую сцену Slice (вставляет Claude):
+// Builds UI prefabs for insertion into the Slice game scene (Claude inserts):
 //   Assets/Prefabs/UI/PauseMenuCanvas.prefab
 //   Assets/Prefabs/UI/GameOverCanvas.prefab
 //   Assets/Prefabs/UI/BootAutoStarter.prefab
-// Префабы самодостаточны: ищут зависимости сами, ручного связывания нет.
+// The prefabs are self-sufficient: they find their dependencies themselves, no manual binding.
 public static class UiPrefabsBuilder
 {
     public static string Build()
@@ -36,28 +36,28 @@ public static class UiPrefabsBuilder
         var root = CanvasRoot("PauseMenuCanvas");
         var pause = root.AddComponent<PauseScreen>();
         var panel = Panel(root.transform, "PausePanel", new Color(0, 0, 0, 0.75f));
-        Txt(panel.transform, "Title", "ПАУЗА", 44, new Vector2(0, 140));
-        Btn(panel.transform, "BtnResume", "ПРОДОЛЖИТЬ", new Vector2(0, 40), pause.OnResume);
-        Btn(panel.transform, "BtnSettings", "НАСТРОЙКИ", new Vector2(0, -30), pause.OnSettings);
-        Btn(panel.transform, "BtnQuit", "ВЫЙТИ В МЕНЮ", new Vector2(0, -100), pause.OnQuitToMenu);
-        // подпанель настроек: те же четыре контрола, что в главном меню;
-        // SettingsScreen без ScreenManager прячет панель сам (screens == null)
+        Txt(panel.transform, "Title", "PAUSE", 44, new Vector2(0, 140));
+        Btn(panel.transform, "BtnResume", "RESUME", new Vector2(0, 40), pause.OnResume);
+        Btn(panel.transform, "BtnSettings", "SETTINGS", new Vector2(0, -30), pause.OnSettings);
+        Btn(panel.transform, "BtnQuit", "QUIT TO MENU", new Vector2(0, -100), pause.OnQuitToMenu);
+        // settings sub-panel: the same four controls as in the main menu;
+        // SettingsScreen without a ScreenManager hides the panel itself (screens == null)
         var sp = Panel(root.transform, "SettingsPanel", new Color(0, 0, 0, 0.92f));
         var stScreen = sp.AddComponent<SettingsScreen>();
-        Txt(sp.transform, "StTitle", "НАСТРОЙКИ", 40, new Vector2(0, 220));
-        var vol = SliderRow(sp.transform, "Volume", "ГРОМКОСТЬ", new Vector2(0, 110), 0f, 1f);
+        Txt(sp.transform, "StTitle", "SETTINGS", 40, new Vector2(0, 220));
+        var vol = SliderRow(sp.transform, "Volume", "VOLUME", new Vector2(0, 110), 0f, 1f);
         UnityEventTools.AddPersistentListener(vol.onValueChanged, stScreen.OnVolumeChanged);
         SetF(stScreen, "volumeSlider", vol);
-        var sens = SliderRow(sp.transform, "Sensitivity", "ЧУВСТВИТЕЛЬНОСТЬ МЫШИ", new Vector2(0, 10), 0.2f, 3f);
+        var sens = SliderRow(sp.transform, "Sensitivity", "MOUSE SENSITIVITY", new Vector2(0, 10), 0.2f, 3f);
         UnityEventTools.AddPersistentListener(sens.onValueChanged, stScreen.OnSensitivityChanged);
         SetF(stScreen, "sensitivitySlider", sens);
-        var fs = ToggleRow(sp.transform, "Fullscreen", "ПОЛНЫЙ ЭКРАН", new Vector2(0, -70));
+        var fs = ToggleRow(sp.transform, "Fullscreen", "FULLSCREEN", new Vector2(0, -70));
         UnityEventTools.AddPersistentListener(fs.onValueChanged, stScreen.OnFullscreenChanged);
         SetF(stScreen, "fullscreenToggle", fs);
-        var sh = ToggleRow(sp.transform, "Shadows", "ТЕНИ", new Vector2(0, -130));
+        var sh = ToggleRow(sp.transform, "Shadows", "SHADOWS", new Vector2(0, -130));
         UnityEventTools.AddPersistentListener(sh.onValueChanged, stScreen.OnShadowsChanged);
         SetF(stScreen, "shadowsToggle", sh);
-        Btn(sp.transform, "BtnStBack", "НАЗАД", new Vector2(0, -230), stScreen.OnBack);
+        Btn(sp.transform, "BtnStBack", "BACK", new Vector2(0, -230), stScreen.OnBack);
         sp.SetActive(false);
         panel.SetActive(false);
         SetF(pause, "panel", panel);
@@ -68,14 +68,14 @@ public static class UiPrefabsBuilder
     static void BuildGameOver()
     {
         var root = CanvasRoot("GameOverCanvas");
-        root.GetComponent<Canvas>().sortingOrder = 60; // поверх паузы
+        root.GetComponent<Canvas>().sortingOrder = 60; // above pause
         var over = root.AddComponent<GameOverScreen>();
         var hook = root.AddComponent<GameOverHook>();
         var panel = Panel(root.transform, "GameOverPanel", new Color(0, 0, 0, 0.85f));
-        var outcome = Txt(panel.transform, "Outcome", "ИГРА ОКОНЧЕНА", 52, new Vector2(0, 180));
+        var outcome = Txt(panel.transform, "Outcome", "GAME OVER", 52, new Vector2(0, 180));
         var stats = Txt(panel.transform, "Stats", "", 26, new Vector2(0, 60));
-        Btn(panel.transform, "BtnRestart", "ЗАНОВО", new Vector2(0, -80), over.OnRestart);
-        Btn(panel.transform, "BtnQuit", "В МЕНЮ", new Vector2(0, -150), over.OnQuitToMenu);
+        Btn(panel.transform, "BtnRestart", "RESTART", new Vector2(0, -80), over.OnRestart);
+        Btn(panel.transform, "BtnQuit", "TO MENU", new Vector2(0, -150), over.OnQuitToMenu);
         panel.SetActive(false);
         SetF(over, "panel", panel);
         SetF(over, "outcomeText", outcome);
@@ -137,7 +137,7 @@ public static class UiPrefabsBuilder
         colors.pressedColor = new Color(1f, 0.85f, 0.6f);
         colors.fadeDuration = 0.08f;
         btn.colors = colors;
-        // AddListener из редактора в файл не сохраняется — только persistent.
+        // AddListener from the editor does not persist to file — persistent only.
         if (onClick != null) UnityEventTools.AddPersistentListener(btn.onClick, onClick);
         return btn;
     }
@@ -189,7 +189,7 @@ public static class UiPrefabsBuilder
         return slider;
     }
 
-    // pos — центр группы «бокс + подпись»; бокс слева, подпись по центру
+    // pos — centre of the 'box + label' group; box on the left, label centred
     static Toggle ToggleRow(Transform parent, string name, string label, Vector2 pos)
     {
         var row = Centered(name, parent, pos + new Vector2(-120, 0), new Vector2(32, 32));

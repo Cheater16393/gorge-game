@@ -1,122 +1,122 @@
-# Окружение и интерфейс — дизайн-документ
+# Environment and UI — design document
 
-Дата: 2026-11-28. Статус: на утверждении.
+Date: 2026-11-28. Status: awaiting approval.
 
-## Зачем
+## Why
 
-Срез играется, но мир — серый бокс, а интерфейс — черновик. Фаза:
-превратить сцену в место, которое ощущается как ущелье — пропасть
-с холодным туманом, две башни через пропасть, мрачный реализм с
-сильными читаемыми силуэтами — и дать интерфейсу законченный вид
-игры, а не отладочной раскладки.
+The slice plays, but the world is a gray box and the interface a draft. The phase:
+turn the scene into a place that feels like a gorge — a chasm
+with cold fog, two towers across the void, grim realism with
+strong readable silhouettes — and give the interface the finished look
+of a game rather than a debug layout.
 
-## Цели
+## Goals
 
-- Визуальная цель: холодная серая гамма, низкая насыщенность,
-  силуэт читается раньше деталей. Туман в пропасти — плотный и
-  живой. Ночью тварь должна читаться на фоне скалы за 0.2с.
-- Мир остаётся играбельным без переделки логики: коллайдеры,
-  навмеш, точки спавна, посты — не трогаем. Одеваем геометрию
-  вокруг существующих поверхностей, не перестраиваем их.
-- Интерфейс: таймер — самый крупный элемент; кириллица везде;
-  один шрифт; один акцентный цвет (янтарь).
+- Visual target: cold gray palette, low saturation,
+  silhouette reads before details. The fog in the chasm — dense and
+  alive. At night a creature must read against the rock within 0.2 s.
+- The world stays playable without reworking logic: colliders,
+  navmesh, spawn points, posts — untouched. We dress geometry
+  around existing surfaces, not rebuild them.
+- Interface: the timer is the largest element; one font;
+  one accent colour (amber).
 
-## Не-цели
+## Non-goals
 
-- Анимации существ, VFX, погода, смена времён суток — позже.
-- Покупные ассеты. Только самодельное (Blender) + CC0.
-- Финальная полировка кампании — это уровень качества «вертикальный
-  срез плюс», не релизный арт.
+- Creature animations, VFX, weather, time-of-day changes — later.
+- Store-bought assets. Only self-made (Blender) + CC0.
+- Final campaign polish — this is "vertical slice plus"
+  quality, not release art.
 
-## Анти-цели
+## Anti-goals
 
-- Перестройка геймплейной геометрии → перебитие навмеша и правки
-  кода. Запрещено: навмеш уже запечён и зелёный.
-- Полупрозрачные текстуры под текстом HUD, скевоморфные рамки,
-  вечно анимированные элементы.
+- Rebuilding gameplay geometry -> re-baking navmesh and code
+  edits. Forbidden: the navmesh is already baked and green.
+- Semi-transparent textures under HUD text, skeuomorphic frames,
+  eternally animated elements.
 
-## Ограничения
+## Constraints
 
-- Unity 6000.3.10f1, URP. NavMesh-Slice/SideB в LFS — не перепекаем.
-- Все сетевые/геймплейные объекты по координатам: сторона
-  x∈[−30.5, 30.5], край пропасти у z≈+15 (сторона A) / z≈−30 (B),
-  пропасть ~45 м шириной, дно y=−42.
-- Разделение труда: Devin — Blender-ассеты, UI-графика, код;
-  Claude — сборка в редакторе (материалы, свет, Canvas).
+- Unity 6000.3.10f1, URP. NavMesh-Slice/SideB in LFS — not re-baked.
+- All network/gameplay objects by coordinates: side
+  x in [-30.5, 30.5], chasm edge at z ~ +15 (side A) / z ~ -30 (B),
+  chasm ~45 m wide, bottom y = -42.
+- Division of labour: Devin — Blender assets, UI graphics, code;
+  Claude — assembly in the editor (materials, light, Canvas).
 
-## Подходы
+## Approaches
 
-| Часть | Варианты | Выбрали | Почему |
+| Part | Options | Chosen | Why |
 |---|---|---|---|
-| Производство мира | магазин / чисто CC0-сборка / **самодельные hero-ассеты + CC0-наполнение** | гибрид | башня, пропасть, скалы — уникальные, магазин и CC0 их не дадут согласованно; деревья/камни/пропсы — CC0 быстрее и бесплатно |
-| Скалы пропасти | один огромный меш / **модульные сегменты утеса** | модульные | переиспользуются на обеих сторонах, легче вариация |
-| UI-графика | рисовать в редакторе Claude / **Devin рендерит в Blender** | Devin | фон меню — ренер самого ущелья: мир и меню из одного материала |
-| Виньетка урона | сплошной красный квадрат / **краевой градиент-спрайт** | краевой | центр = прицел, лезть туда нельзя |
-| Шрифт | Liberation Sans / **Inter (OFL, кириллица)** | Inter | чистый гротеск, кириллица, бесплатный |
+| World production | store / pure CC0 assembly / **self-made hero assets + CC0 filler** | hybrid | tower, chasm, cliffs are unique, store and CC0 cannot provide them consistently; trees/rocks/props — CC0 is faster and free |
+| Chasm cliffs | one huge mesh / **modular cliff segments** | modular | reused on both sides, easier variation |
+| UI graphics | drawn in the editor by Claude / **Devin renders in Blender** | Devin | the menu background is a render of the gorge itself: world and menu from one material |
+| Damage vignette | solid red square / **edge gradient sprite** | edge | centre = crosshair, must not be invaded |
+| Font | Liberation Sans / **Inter (OFL)** | Inter | clean grotesque, free |
 
-## Решённые части «как»
+## Resolved parts of the "how"
 
-### Мир (Devin в Blender → FBX в Assets/Models/)
+### World (Devin in Blender -> FBX into Assets/Models/)
 
-1. **Утёсы пропасти** — 3–4 модульных сегмента скальной стены
-   (ширина ~15 м, высота ~45 м), поворот/зеркало дают вариацию.
-   Текстура: серый камень Poly Haven (CC0), снег/лишайник слабо.
-2. **Башня-пост** — бетонная вышка: опора + площадка с ограждением,
-   ~8 м. Одна модель, ставится на оба поста вместо заглушки.
-   Силуэт должен читаться через пропасть — это точка отсчёта
-   «где напарник».
-3. **Пропсы участка:** ящик припасов (вместо куба), мина
-   (диск с читаемым красным глазом — геймплейный сигнал), мешки/
-   барьер вдоль края, столб ограждения, фонарь поста.
-4. **Камни-наполнение и деревья** — Poly Pizza/Poly Haven CC0,
-   импорт через Blender-переэкспорт для единого масштаба.
-5. Экспорт: FBX — только геометрия (материалы Blender в URP не
-   переносятся). Текстуры кладутся отдельно в `Assets/Textures/`;
-   URP-материалы и их назначение — часть сборки Claude.
-   Метрика 1 ед. = 1 м, pivot у основания объекта.
+1. **Chasm cliffs** — 3-4 modular rock wall segments
+   (~15 m wide, ~45 m tall), rotation/mirroring gives variation.
+   Texture: gray Poly Haven stone (CC0), snow/lichen subtle.
+2. **Post tower** — concrete watchtower: support + railed platform,
+   ~8 m. One model placed on both posts instead of the placeholder.
+   The silhouette must read across the chasm — it is the reference
+   point of "where the partner is".
+3. **Plot props:** supply crate (instead of the cube), mine
+   (disc with a readable red eye — a gameplay signal), sandbags/
+   barrier along the edge, fence post, post lantern.
+4. **Filler rocks and trees** — Poly Pizza/Poly Haven CC0,
+   imported through Blender re-export for a unified scale.
+5. Export: FBX — geometry only (Blender materials do not
+   transfer to URP). Textures are placed separately in `Assets/Textures/`;
+   URP materials and their assignment — part of Claude's assembly.
+   Metric 1 unit = 1 m, pivot at the object base.
 
-### Сборка мира (Claude в редакторе)
+### World assembly (Claude in the editor)
 
-- Одевает геометрию: утёсы под/вокруг краёв, пропасть получает
-  дно и стены, башни на посты, пропсы по точкам.
-- **Не меняет** walkable-поверхности и коллайдеры стен — навмеш
-  остаётся валидным, тесты зелёные.
-- Свет: холодный направленный (низкое солнце), плотный туман в
-  пропасти уже есть (RenderSettings fog), пост-процесс: лёгкий
-  bloom + холодная грейдинг-кривая. Ночь: темно, но силуэты тварей
-  читаются — фонари постов как ориентиры.
+- Dresses the geometry: cliffs under/around edges, the chasm gets
+  a bottom and walls, towers onto posts, props at points.
+- **Does not change** walkable surfaces and wall colliders — the navmesh
+  stays valid, tests green.
+- Light: cold directional (low sun), dense fog in the
+  chasm already present (RenderSettings fog), post-processing: light
+  bloom + cold grading curve. Night: dark, but creature silhouettes
+  readable — post lanterns as landmarks.
 
-### Интерфейс (Devin: спека + графика; Claude: сборка Canvas)
+### Interface (Devin: spec + graphics; Claude: Canvas assembly)
 
-Раскладка HUD (1920×1080 референс, отступы ≥48px):
+HUD layout (1920x1080 reference, margins >= 48px):
 
 ```
-            [ Подготовка · Ночь через 47с ]        ← 56pt, янтарь
-                                              ┌──────────┐
-                                              │ Напарник │        ← 20pt, приглуш.
-                                              │ HP 80    │           (только кооп)
-                                              └──────────┘
+            [ Preparation · Night in 47s ]         <- 56pt, amber
+                                              +----------+
+                                              | Partner  |        <- 20pt, dimmed
+                                              | HP 80    |           (co-op only)
+                                              +----------+
 
- [ HP 100 ]  [ Пост 300 ]                      [ 12/40 ] [ Мины 2 ]
-   24pt серый                                    36pt белый  20pt
+ [ HP 100 ]  [ Post 300 ]                      [ 12/40 ] [ Mines 2 ]
+   24pt gray                                    36pt white  20pt
 ```
 
-- **Таймер** — верх-центр, крупнейший текст, янтарь #E8A33D.
-  Фаза над ним меньшим кеглем.
-- **HP/пост** — левый низ, серо-белый, без рамок.
-- **Патроны/мины** — правый низ, белый; «пусто» = янтарь.
-- **Панель напарника** — правый верх, приглушённая; нужен код:
-  `HudBinder` будет искать НЕ-owned риг и брать его HP
-  (нетвар HP уже реплицируется) — задача Devin.
-- **Виньетка урона** — PNG-спрайт краевого красного градиента,
-  рендерится процедурно (Devin), `flashObject` уже готов.
-- **Меню:** фон — рендер ущелья из Blender (вид вдоль пропасти,
-  туман, башня вдали); по центру три кнопки равной ширины
-  «Соло / Хост / Войти», код крупным кеглем, статус под кнопками.
-- Шрифт **Inter** (OFL) — файл в репо, TMP-ассет создаёт Claude.
+- **Timer** — top-centre, the largest text, amber #E8A33D.
+  Phase above it in a smaller size.
+- **HP/post** — bottom-left, gray-white, no frames.
+- **Ammo/mines** — bottom-right, white; "empty" = amber.
+- **Partner panel** — top-right, dimmed; needs code:
+  `HudBinder` will look for the NON-owned rig and take its HP
+  (the HP netvar already replicates) — Devin's task.
+- **Damage vignette** — PNG sprite of a red edge gradient,
+  rendered procedurally (Devin), `flashObject` already ready.
+- **Menu:** background — a gorge render from Blender (view along the chasm,
+  fog, tower in the distance); centred three equal-width buttons
+  "Solo / Host / Join", code in large type, status under the buttons.
+- Font **Inter** (OFL) — file in the repo, TMP asset created by Claude.
 
-## Что оставлено строителям
+## What is left to the builders
 
-- Точные цифры света/тумана — по живой проверке в Play.
-- Расстановка камней/деревьев — Claude по вкусу в рамках гаммы.
-- Плотность тумана соло/кооп уже в сцене (0.022/0.008) — не трогаем.
+- Exact light/fog numbers — by live verification in Play.
+- Rock/tree placement — Claude to taste within the palette.
+- Solo/co-op fog density already in the scene (0.022/0.008) — untouched.

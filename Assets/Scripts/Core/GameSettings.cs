@@ -4,15 +4,15 @@ using UnityEngine;
 
 namespace Gorge.Core
 {
-    // Настройки игры: чистый класс, персистентность JSON. Без MonoBehaviour —
-    // применение к Unity делает SettingsApplier в Assembly-CSharp.
+    // Game settings: pure class, JSON persistence. No MonoBehaviour —
+    // application to Unity is done by SettingsApplier in Assembly-CSharp.
     [Serializable]
     public class GameSettings
     {
         public float volume = 0.8f;
         public float mouseSensitivity = 1f;
         public bool fullscreen = true;
-        public int shadowQuality = 1; // 0 выкл/низко, 1 высоко
+        public int shadowQuality = 1; // 0 off/low, 1 high
 
         public static string PathOf(string dir) => Path.Combine(dir, "settings.json");
 
@@ -32,7 +32,7 @@ namespace Gorge.Core
                     if (s != null) return s;
                 }
             }
-            catch (Exception) { /* битый файл — играем на дефолтах */ }
+            catch (Exception) { /* corrupt file — play on defaults */ }
             return new GameSettings();
         }
     }

@@ -5,8 +5,8 @@ using UnityEngine.UI;
 
 namespace Gorge.UI.Menu
 {
-    // Переход между сценами через затемнение. Живёт в MenuScene на полноэкранном
-    // Image, при старте прозрачный. Load вызывает затемнение и грузит сцену.
+    // Scene transition through a fade. Lives in MenuScene on a fullscreen
+    // Image, transparent at start. Load runs the fade and loads the scene.
     public class MenuLoader : MonoBehaviour
     {
         [SerializeField] Image fadeImage = null;

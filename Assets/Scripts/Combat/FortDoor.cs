@@ -5,9 +5,9 @@ using Gorge.Core;
 
 namespace Gorge.Combat
 {
-    // Дверь крепости: дочерний объект поста, без своего NetworkObject.
-    // Состояние решает хост; клиент просит через RPC. Вид: створка скрыта
-    // при взломе, в позе open при открытой; препятствие навмеша = непроходима.
+    // Fortress door: a child object of the post, without its own NetworkObject.
+    // The host decides state; the client asks via RPC. Visuals: leaf hidden
+    // when broken, in open pose when open; navmesh obstacle = impassable.
     [RequireComponent(typeof(HealthBehaviour))]
     public sealed class FortDoor : NetworkBehaviour
     {
@@ -36,8 +36,8 @@ namespace Gorge.Combat
         void Awake()
         {
             _health = GetComponent<HealthBehaviour>();
-            // Взлом меняет вид и навмеш сразу, на хосте тоже: Update ниже
-            // обслуживает только клиента.
+            // Breaking changes visuals and navmesh at once, on the host too: the Update
+            // below serves only the client.
             _health.Died += ApplyVisual;
             if (leaf != null)
             {
@@ -46,8 +46,8 @@ namespace Gorge.Combat
             }
         }
 
-        // Новый день = целая закрытая дверь. Подписка в Start: Events
-        // создаётся в GameLoopRunner.Awake, порядок Awake не гарантирован.
+        // New day = an intact closed door. Subscribed in Start: Events
+        // is created in GameLoopRunner.Awake and Awake order is not guaranteed.
         void Start()
         {
             var runner = FindAnyObjectByType<GameLoopRunner>();
@@ -76,7 +76,7 @@ namespace Gorge.Combat
             ApplyVisual();
         }
 
-        // Сломанную нельзя; открытую с занятым проёмом закрыть нельзя.
+        // A broken door cannot be toggled; an open one cannot close while the doorway is occupied.
         public static bool CanToggle(bool broken, bool open, bool occupied)
         {
             if (broken) return false;
@@ -101,7 +101,7 @@ namespace Gorge.Combat
             ApplyVisual();
         }
 
-        // Проём занят живым: игроком (CharacterController) или тварью (NavMeshAgent).
+        // Doorway occupied by the living: a player (CharacterController) or a creature (NavMeshAgent).
         bool DoorwayOccupied()
         {
             Vector3 center = transform.TransformPoint(doorwayCenter);
@@ -115,7 +115,7 @@ namespace Gorge.Combat
             return false;
         }
 
-        // Новый день: дверь цела, закрыта — если только проём не занят.
+        // New day: door intact and closed — unless the doorway is occupied.
         public void ResetForNewDay()
         {
             if (!NetGuard.HostLike) return;
@@ -127,7 +127,7 @@ namespace Gorge.Combat
 
         void Update()
         {
-            // Визуал клиента следует за репликацией; на хосте — мгновенно.
+            // The client visual follows replication; on the host — instant.
             if (!NetGuard.HostLike) ApplyVisual();
         }
 
@@ -146,9 +146,9 @@ namespace Gorge.Combat
 
         public static string Label(bool broken, bool open, float current, float max)
         {
-            if (broken) return "Дверь выломана";
-            if (open) return $"Дверь открыта {current:0}/{max:0}";
-            return $"Дверь {current:0}/{max:0}";
+            if (broken) return "Door broken";
+            if (open) return $"Door open {current:0}/{max:0}";
+            return $"Door {current:0}/{max:0}";
         }
     }
 }

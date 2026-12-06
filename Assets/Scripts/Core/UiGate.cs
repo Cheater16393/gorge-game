@@ -1,8 +1,8 @@
 namespace Gorge.Core
 {
-    // Открыт ли блокирующий ввод UI-оверлей (пауза, конец игры).
-    // Static — читается контроллером игрока из своей сборки,
-    // пишется экранами из Assembly-CSharp.
+    // Whether an input-blocking UI overlay is open (pause, game over).
+    // Static — read by the player controller from its own assembly,
+    // written by screens from Assembly-CSharp.
     public static class UiGate
     {
         public static bool InputBlocked { get; set; }

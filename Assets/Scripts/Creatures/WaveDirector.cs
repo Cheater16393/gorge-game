@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 namespace Gorge.Creatures {
 
-    // Чистое расписание волны: когда спавнить, сколько осталось живых,
-    // cleared-состояние с failsafe-таймаутом (застрявшая тварь не вечит ночь).
+    // Pure wave schedule: when to spawn, how many remain alive,
+    // cleared state with a failsafe timeout (a stuck creature must not freeze the night).
     public class WaveDirector
     {
         readonly List<float> _spawnTimes = new();
@@ -19,8 +19,8 @@ namespace Gorge.Creatures {
             foreach (var e in entries)
                 for (int i = 0; i < e.Count; i++)
                 {
-                    if (first) first = false;      // самая первая тварь — сразу
-                    else t += e.Interval;          // интервал записи идёт перед каждым её членом
+                    if (first) first = false;      // the very first creature — at once
+                    else t += e.Interval;          // the entry interval precedes each member
                     _spawnTimes.Add(t);
                 }
         }
@@ -30,7 +30,7 @@ namespace Gorge.Creatures {
         public bool Cleared { get; private set; }
         public bool FailsafeTriggered { get; private set; }
 
-        // now — секунды от начала ночи (GameLoop.SetPhase обнуляет _phaseStart).
+        // now — seconds since nightfall (GameLoop.SetPhase resets _phaseStart).
         public bool SpawnDue(float now)
             => !Cleared && _next < _spawnTimes.Count && now >= _spawnTimes[_next];
 

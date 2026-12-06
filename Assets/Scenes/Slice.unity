@@ -3100,7 +3100,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0414\u0435\u043D\u044C 1"
+  m_text: "Day 1"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -4923,7 +4923,7 @@ GameObject:
   - component: {fileID: 78511019}
   - component: {fileID: 78511018}
   m_Layer: 0
-  m_Name: "\u0417"
+  m_Name: "W"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4968,7 +4968,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0417"
+  m_text: "W"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -5954,7 +5954,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041F\u043E\u0441\u0442 300/300"
+  m_text: "Post 300/300"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -11012,7 +11012,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0418\u0433\u0440\u0430 \u043E\u043A\u043E\u043D\u0447\u0435\u043D\u0430"
+  m_text: "Game over"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -12318,7 +12318,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u044B\u0431\u043E\u0440 \u0440\u0435\u0436\u0438\u043C\u0430"
+  m_text: "Choose mode"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -29476,7 +29476,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0414\u0432\u0435\u0440\u044C 200/200"
+  m_text: "Door 200/200"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -43695,7 +43695,7 @@ GameObject:
   - component: {fileID: 737030903}
   - component: {fileID: 737030902}
   m_Layer: 0
-  m_Name: "\u042E\u0417"
+  m_Name: "SW"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43740,7 +43740,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u042E\u0417"
+  m_text: "SW"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -48235,7 +48235,7 @@ GameObject:
   - component: {fileID: 803679194}
   - component: {fileID: 803679193}
   m_Layer: 0
-  m_Name: "\u0421"
+  m_Name: "N"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48280,7 +48280,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421"
+  m_text: "N"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -50257,7 +50257,7 @@ GameObject:
   - component: {fileID: 834903589}
   - component: {fileID: 834903588}
   m_Layer: 0
-  m_Name: "\u0421\u0417"
+  m_Name: "NW"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50302,7 +50302,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u0417"
+  m_text: "NW"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -51527,7 +51527,7 @@ GameObject:
   - component: {fileID: 851684994}
   - component: {fileID: 851684993}
   m_Layer: 0
-  m_Name: "\u0421"
+  m_Name: "N"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51572,7 +51572,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421"
+  m_text: "N"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -55428,7 +55428,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041A\u043E\u0434 \u0434\u0440\u0443\u0433\u0430"
+  m_text: "Friend code"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -55610,7 +55610,7 @@ GameObject:
   - component: {fileID: 898932641}
   - component: {fileID: 898932640}
   m_Layer: 0
-  m_Name: "\u0421\u0412"
+  m_Name: "NE"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55655,7 +55655,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u0412"
+  m_text: "NE"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -60120,7 +60120,7 @@ GameObject:
   - component: {fileID: 979214984}
   - component: {fileID: 979214983}
   m_Layer: 0
-  m_Name: "\u0421\u0417"
+  m_Name: "NW"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60165,7 +60165,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u0417"
+  m_text: "NW"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -65426,7 +65426,7 @@ GameObject:
   - component: {fileID: 1059688675}
   - component: {fileID: 1059688674}
   m_Layer: 0
-  m_Name: "\u042E\u0412"
+  m_Name: "SE"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65471,7 +65471,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u042E\u0412"
+  m_text: "SE"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -74680,10 +74680,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0425\u043E\u0441\u0442 \u2014 \u0441\u043E\u0437\u0434\u0430\u0442\u044C
-    \u043A\u043E\u043C\u043D\u0430\u0442\u0443 \u0438 \u043F\u0435\u0440\u0435\u0434\u0430\u0442\u044C
-    \u043A\u043E\u0434 \u0434\u0440\u0443\u0433\u0443.  \u0412\u043E\u0439\u0442\u0438
-    \u2014 \u0432\u0432\u0435\u0441\u0442\u0438 \u043A\u043E\u0434 \u0434\u0440\u0443\u0433\u0430."
+  m_text: "Host \u2014 create
+    a room and share
+    the code.  Join
+    \u2014 enter the code."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -75199,7 +75199,7 @@ GameObject:
   - component: {fileID: 1212995908}
   - component: {fileID: 1212995907}
   m_Layer: 0
-  m_Name: "\u0412"
+  m_Name: "E"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75244,7 +75244,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412"
+  m_text: "E"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -75680,7 +75680,7 @@ GameObject:
   - component: {fileID: 1220140523}
   - component: {fileID: 1220140522}
   m_Layer: 0
-  m_Name: "\u0421\u0412"
+  m_Name: "NE"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75725,7 +75725,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u0412"
+  m_text: "NE"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -82913,7 +82913,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0425\u043E\u0441\u0442"
+  m_text: "Host"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -86949,7 +86949,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u043E\u0439\u0442\u0438"
+  m_text: "Join"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -87822,7 +87822,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041C\u0438\u043D\u044B 2"
+  m_text: "Mines 2"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -98710,7 +98710,7 @@ GameObject:
   - component: {fileID: 1612305678}
   - component: {fileID: 1612305677}
   m_Layer: 0
-  m_Name: "\u042E"
+  m_Name: "S"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98755,7 +98755,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u042E"
+  m_text: "S"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -101313,9 +101313,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "WASD \u2014 \u0445\u043E\u0434\u044C\u0431\u0430   \u041B\u041A\u041C
-    \u2014 \u043E\u0433\u043E\u043D\u044C   E \u2014 \u0434\u0432\u0435\u0440\u044C
-    / \u044F\u0449\u0438\u043A   Q \u2014 \u043C\u0438\u043D\u0430"
+  m_text: "WASD \u2014 move   LMB
+    \u2014 fire   E \u2014 door
+    / crate   Q \u2014 mine"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -121651,7 +121651,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u200B"
+  m_text: "\u200b"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -122472,7 +122472,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0417\u0430\u043D\u043E\u0432\u043E"
+  m_text: "Restart"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -122564,7 +122564,7 @@ GameObject:
   - component: {fileID: 2016260008}
   - component: {fileID: 2016260007}
   m_Layer: 0
-  m_Name: "\u0417"
+  m_Name: "W"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -122609,7 +122609,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0417"
+  m_text: "W"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -126448,7 +126448,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041F\u0430\u0442\u0440\u043E\u043D\u044B 30"
+  m_text: "Ammo 30"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -129406,7 +129406,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u043E\u043B\u043E"
+  m_text: "Solo"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 5604592204941402170, guid: ecb9967d529c69d439688250620c8774, type: 2}
@@ -130990,7 +130990,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041D\u043E\u0447\u044C \u0447\u0435\u0440\u0435\u0437 60\u0441"
+  m_text: "Night in 60s"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}
@@ -131607,7 +131607,7 @@ GameObject:
   - component: {fileID: 2147091744}
   - component: {fileID: 2147091743}
   m_Layer: 0
-  m_Name: "\u0412"
+  m_Name: "E"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -131652,7 +131652,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412"
+  m_text: "E"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ecb9967d529c69d439688250620c8774, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e21b8e798b57fc1499ee12e0917ff5d8, type: 2}

@@ -33,10 +33,10 @@ namespace Gorge.Tests {
         public void Arm_ThenTrigger_DamagesOnce()
         {
             var trap = new TrapCore();
-            Assert.That(trap.TryTrigger(), Is.False); // не взведена — не бьёт
+            Assert.That(trap.TryTrigger(), Is.False); // not armed — does not hit
             trap.Arm();
-            Assert.That(trap.TryTrigger(), Is.True);  // сработала
-            Assert.That(trap.TryTrigger(), Is.False); // второй раз — нет
+            Assert.That(trap.TryTrigger(), Is.True);  // triggered
+            Assert.That(trap.TryTrigger(), Is.False); // second time — no
         }
     }
 

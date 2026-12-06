@@ -8,8 +8,8 @@ using UnityEngine.TestTools;
 
 namespace Gorge.Tests
 {
-    // Удар твари должен читаться: камеру заметно качает и сдвигает,
-    // а потом она сама возвращается туда, куда смотрит игрок.
+    // The creature hit must read clearly: the camera visibly rocks and shifts,
+    // then returns by itself to where the player looks.
     public class CameraHitPlayTests
     {
         GameObject _rig;
@@ -44,7 +44,7 @@ namespace Gorge.Tests
         static FieldInfo Field(string name) =>
             typeof(FirstPersonController).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance);
 
-        // Насколько камера сейчас отклонена от взгляда самого игрока.
+        // How far the camera currently deviates from the player's own view.
         float Punch() => Quaternion.Angle(_cam.localRotation,
             Quaternion.Euler((float)Field("_pitch").GetValue(_fpc), 0f, 0f));
 
@@ -62,12 +62,12 @@ namespace Gorge.Tests
                 angle = Mathf.Max(angle, Punch());
                 shift = Mathf.Max(shift, Vector3.Distance(_cam.localPosition, _camBase));
             }
-            Assert.Greater(angle, 5f, "камера почти не качнулась");
-            Assert.Greater(shift, 0.07f, "камера почти не сдвинулась");
+            Assert.Greater(angle, 5f, "camera barely rocked");
+            Assert.Greater(shift, 0.07f, "camera barely shifted");
 
             yield return new WaitForSeconds(0.5f);
-            Assert.Less(Punch(), 0.1f, "наклон от удара не вернулся");
-            Assert.Less(Vector3.Distance(_cam.localPosition, _camBase), 0.001f, "камера не вернулась на место");
+            Assert.Less(Punch(), 0.1f, "hit pitch did not return");
+            Assert.Less(Vector3.Distance(_cam.localPosition, _camBase), 0.001f, "camera did not return to place");
         }
 
         [UnityTest]
@@ -76,18 +76,18 @@ namespace Gorge.Tests
             yield return null;
             _health.Damage(12f);
             yield return null;
-            Time.timeScale = 0f; // пауза и экран гибели
+            Time.timeScale = 0f; // pause and death screen
             yield return null;
             var position = _cam.localPosition;
-            // Сравниваем только наклон от удара: сам взгляд крутит настоящая
-            // мышь, если во время прогона за компьютером кто-то есть.
+            // Comparing only the hit pitch: the view itself is turned by the real
+            // mouse if someone is at the computer during the run.
             var punch = Punch();
 
             for (var i = 0; i < 5; i++)
             {
                 yield return null;
-                Assert.Less(Vector3.Distance(_cam.localPosition, position), 0.001f, "камера дрожит на паузе");
-                Assert.Less(Mathf.Abs(Punch() - punch), 0.1f, "камера крутится на паузе");
+                Assert.Less(Vector3.Distance(_cam.localPosition, position), 0.001f, "camera jitters on pause");
+                Assert.Less(Mathf.Abs(Punch() - punch), 0.1f, "camera turns on pause");
             }
         }
     }

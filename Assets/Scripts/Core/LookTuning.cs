@@ -1,7 +1,7 @@
 namespace Gorge.Core
 {
-    // Множитель чувствительности из настроек игрока. Static, как UiGate:
-    // пишет SettingsApplier (Assembly-CSharp), читает контроллер игрока.
+    // Sensitivity multiplier from player settings. Static, like UiGate:
+    // written by SettingsApplier (Assembly-CSharp), read by the player controller.
     public static class LookTuning
     {
         public static float Sensitivity { get; set; } = 1f;

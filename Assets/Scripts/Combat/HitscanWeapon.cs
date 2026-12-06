@@ -15,8 +15,8 @@ namespace Gorge.Combat {
         public int Ammo { get; private set; }
         public int FreeSpace => _magazine - Ammo;
 
-        // Рейкаст и нанесение Damage — на стороне Unity (WeaponShooter).
-        // Здесь только расход: true = выстрел состоялся, патрон списан.
+        // Raycast and Damage application — on the Unity side (WeaponShooter).
+        // Here only the spend: true = the shot happened, round spent.
         public bool TryFire()
         {
             if (Ammo <= 0) return false;
@@ -24,7 +24,7 @@ namespace Gorge.Combat {
             return true;
         }
 
-        // Возвращает, сколько патронов реально вошло (для списания со склада).
+        // Returns how many rounds actually fit (for deducting from the stockpile).
         public int Reload(int amount)
         {
             int taken = Math.Min(amount, _magazine - Ammo);

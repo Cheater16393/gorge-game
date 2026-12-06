@@ -7,11 +7,11 @@ using Gorge.Traps;
 
 namespace Gorge.Player
 {
-    // E — подобрать припасы; Q — поставить мину.
-    // Правила установки — чистый TrapPlacer (тесты покрывают);
-    // здесь только raycast земли и расстояние до поста.
-    // Сеть: установка мины и подбор ящика — ServerRpc к хосту;
-    // остаток мин — NetworkVariable.
+    // E — pick up supplies; Q — place a mine.
+    // Placement rules are the pure TrapPlacer (covered by tests);
+    // here only the ground raycast and distance to the post.
+    // Net: mine placement and crate pickup are ServerRpc to the host;
+    // mines left — a NetworkVariable.
     public class PlayerInteractor : NetworkBehaviour
     {
         [SerializeField] Camera cam = null;
@@ -40,7 +40,7 @@ namespace Gorge.Player
 
         public override void OnNetworkSpawn()
         {
-            // Клиент видит minesNet — без инициализации у него 0 мин.
+            // The client sees minesNet — without initialization it has 0 mines.
             if (IsServer) _minesNet.Value = _mines;
         }
 
@@ -66,8 +66,8 @@ namespace Gorge.Player
             if (kb.qKey.wasPressedThisFrame) TryPlaceTrap();
         }
 
-        // E: сначала дверь (она важнее ящика и работает при полном магазине),
-        // иначе подбор ящика.
+        // E: the door first (it outranks the crate and works with a full magazine),
+        // otherwise crate pickup.
         void TryPickup()
         {
             if (cam == null) return;
@@ -82,7 +82,7 @@ namespace Gorge.Player
             }
 
             int want = weapon.FreeSpace;
-            if (want <= 0) return; // магазин полон — ящик не трогаем
+            if (want <= 0) return; // magazine full — leave the crate alone
             if (hit.collider.TryGetComponent<SupplyPickup>(out var supply))
             {
                 if (NetGuard.HostLike) DoPickup(supply);
@@ -114,7 +114,7 @@ namespace Gorge.Player
         void TryPlaceTrap()
         {
             if (cam == null || trapPrefab == null || MinesLeft <= 0) return;
-            ResolvePost(); // префаб общий — пост своей стороны ищем по SideMarker
+            ResolvePost(); // the prefab is shared — find own side's post by SideMarker
             if (post == null) return;
             if (!Physics.Raycast(cam.transform.position, cam.transform.forward,
                     out RaycastHit hit, placeRange)) return;
@@ -130,8 +130,8 @@ namespace Gorge.Player
             if (post != null) TryPlaceAt(point);
         }
 
-        // Пост своей стороны: оффлайн — сериализованная ссылка; в сети —
-        // SideMarker с role=Post и side=OwnerClientId.
+        // Own side's post: offline — the serialized reference; in network —
+        // the SideMarker with role=Post and side=OwnerClientId.
         void ResolvePost()
         {
             if (post != null) return;

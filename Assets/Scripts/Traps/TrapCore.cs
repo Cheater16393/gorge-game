@@ -1,7 +1,7 @@
 namespace Gorge.Traps {
 
-    // Состояние мины: ставится → Arm → срабатывает один раз.
-    // Коллайдер-триггер и урон по области — на стороне Unity (Trap).
+    // Mine state: placed -> Arm -> triggers once.
+    // Trigger collider and area damage — on the Unity side (Trap).
     public class TrapCore
     {
         public bool Armed { get; private set; }

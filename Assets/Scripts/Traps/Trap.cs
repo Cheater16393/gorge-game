@@ -5,14 +5,14 @@ using Gorge.Core;
 
 namespace Gorge.Traps
 {
-    // Мина: взводится после установки, срабатывает один раз по триггеру,
-    // бьёт всех IDamageable в радиусе. Одноразовость — в чистом TrapCore.
+    // Mine: arms after placement, triggers once per trigger event,
+    // hits all IDamageable in radius. One-shotness lives in the pure TrapCore.
     public class Trap : MonoBehaviour
     {
         [SerializeField] float damage = 80f;
         [SerializeField] float radius = 3f;
         [SerializeField] float armDelay = 1f;
-        // Кого мина бьёт: слой тварей в префабе (по умолчанию — всё).
+        // Whom the mine hits: the creature layer in the prefab (default — everything).
         [SerializeField] LayerMask hitMask = ~0;
         [SerializeField] SphereCollider triggerZone = null;
 
@@ -29,8 +29,8 @@ namespace Gorge.Traps
         {
             if (!NetGuard.HostLike) return;
             _core.Arm();
-            // Тварь могла уже стоять в триггере до взвода — OnTriggerEnter не повторится.
-            // Радиус проверки — из триггер-коллайдера (0.8 м), не из радиуса взрыва.
+            // A creature may already stand inside the trigger before arming — OnTriggerEnter will not repeat.
+            // The check radius comes from the trigger collider (0.8 m), not the blast radius.
             float r = triggerZone != null ? triggerZone.radius : radius;
             foreach (var col in Physics.OverlapSphere(transform.position, r, hitMask))
                 if (col.TryGetComponent<IDamageable>(out _)) { Detonate(); return; }
@@ -52,7 +52,7 @@ namespace Gorge.Traps
                 if (col.TryGetComponent<IDamageable>(out var d))
                     d.Damage(damage);
 
-            // Спавненная мина — Despawn, чтобы не оставить сироту у клиента.
+            // A spawned mine — Despawn, so the client is not left an orphan.
             var netObj = GetComponent<NetworkObject>();
             if (netObj != null && netObj.IsSpawned) netObj.Despawn();
             else Destroy(gameObject);

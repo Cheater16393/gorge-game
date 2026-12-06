@@ -3,8 +3,8 @@ using Gorge.Core;
 
 namespace Gorge.UI.Menu
 {
-    // Самодостаточный крюк: следит за фазой цикла и показывает экран конца.
-    // Без ручного связывания — runner ищет сам.
+    // Self-sufficient hook: watches the loop phase and shows the end screen.
+    // No manual binding — finds the runner itself.
     public class GameOverHook : MonoBehaviour
     {
         [SerializeField] GameOverScreen screen = null;
@@ -17,11 +17,11 @@ namespace Gorge.UI.Menu
             if (runner == null || runner.Phase != GamePhase.GameOver) return;
             _shown = true;
             UiGate.InputBlocked = true;
-            screen.Show("ИГРА ОКОНЧЕНА");
+            screen.Show("GAME OVER");
         }
 
-        // UiGate статический: без сброса управление осталось бы выключенным
-        // в следующей сцене.
+        // UiGate is static: without a reset control would stay disabled
+        // in the next scene.
         void OnDestroy()
         {
             if (_shown) UiGate.InputBlocked = false;

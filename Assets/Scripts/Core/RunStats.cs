@@ -1,7 +1,7 @@
 namespace Gorge.Core
 {
-    // Статистика забега для экрана конца игры. Чистый класс — кто считает,
-    // тот и зовёт Notify; подключение к событиям в Assembly-CSharp.
+    // Run stats for the game over screen. Pure class — whoever counts
+    // calls Notify; event wiring in Assembly-CSharp.
     public class RunStats
     {
         public int CreaturesKilled { get; private set; }

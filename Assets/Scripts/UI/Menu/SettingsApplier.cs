@@ -3,14 +3,14 @@ using Gorge.Core;
 
 namespace Gorge.UI.Menu
 {
-    // Применяет GameSettings к Unity. Синглтон уровня приложения —
-    // живёт через DontDestroyOnLoad, читает настройки с диска при старте.
+    // Applies GameSettings to Unity. Application-level singleton —
+    // lives through DontDestroyOnLoad, reads settings from disk at startup.
     public class SettingsApplier : MonoBehaviour
     {
         public static SettingsApplier Instance { get; private set; }
         public GameSettings Settings { get; private set; }
 
-        // Slice можно запустить без главного меню — тогда создаём сами.
+        // Slice can launch without the main menu — then we create it ourselves.
         public static SettingsApplier Ensure()
             => Instance != null ? Instance : new GameObject("SettingsApplier").AddComponent<SettingsApplier>();
 
@@ -30,8 +30,8 @@ namespace Gorge.UI.Menu
             AudioListener.volume = Settings.volume;
             LookTuning.Sensitivity = Settings.mouseSensitivity;
             Screen.fullScreen = Settings.fullscreen;
-            // В URP QualitySettings.shadows мёртв — тенями управляет ассет
-            // пайплайна. Дистанция 0 гасит тени; исходную запоминаем один раз.
+            // In URP QualitySettings.shadows is dead — the pipeline asset controls
+            // shadows. Distance 0 disables them; the original is remembered once.
             var urp = UnityEngine.Rendering.Universal.UniversalRenderPipeline.asset;
             if (urp != null)
             {

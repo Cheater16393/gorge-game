@@ -3,25 +3,25 @@ using UnityEngine.Rendering;
 
 namespace Gorge.Core
 {
-    // Плавно гасит солнце/амбиент/туман при переходе день↔ночь.
-    // Днём (_blend == 0) ничего не пишет — только запоминает текущие значения:
-    // туман выставляет SessionObjectsGate уже после старта сцены (соло/кооп),
-    // и затирать его своим снимком из Start нельзя. Ночные значения — доли
-    // от дневных, поэтому кооп остаётся прозрачнее соло и ночью.
+    // Smoothly fades sun/ambient/fog on the day<->night transition.
+    // By day (_blend == 0) it writes nothing — only remembers current values:
+    // the fog is set by SessionObjectsGate after scene start (solo/co-op),
+    // and must not be overwritten by a snapshot from Start. Night values are
+    // fractions of the day ones, so co-op stays clearer than solo at night too.
     public class DayNightLighting : MonoBehaviour
     {
         [SerializeField] Light sun = null;
         [SerializeField] float nightSunIntensity = 0.05f;
-        // Множитель цвета Flat-амбиента ночью (ambientIntensity во Flat не работает).
+        // Flat ambient colour multiplier at night (ambientIntensity does not work in Flat).
         [SerializeField] float nightAmbientMultiplier = 0.35f;
         [SerializeField] float nightFogMultiplier = 1.4f;
-        // Цвет тумана и фона камер (они совпадают): ночью небо темнеет вместе с землёй.
+        // Fog colour and camera background colour (they match): at night the sky darkens with the ground.
         [SerializeField] float nightSkyMultiplier = 0.3f;
         [SerializeField] float fadeSeconds = 6f;
 
         float _daySun, _dayFog;
         Color _dayAmbient, _daySky;
-        float _blend; // 0 = день, 1 = ночь
+        float _blend; // 0 = day, 1 = night
         GameLoopRunner _runner;
 
         void Start()
@@ -46,7 +46,7 @@ namespace Gorge.Core
 
             if (_blend <= 0f && target <= 0f)
             {
-                RememberDay(); // день: значения сцены и SessionObjectsGate — главные
+                RememberDay(); // daytime: scene and SessionObjectsGate values rule
                 return;
             }
 

@@ -6,10 +6,10 @@ using Gorge.Core;
 
 namespace Gorge.UI.Menu
 {
-    // Чистый уход из игровой сцены («Заново» и «В меню»).
-    // NetworkManager живёт в DontDestroyOnLoad: одного Shutdown мало — он
-    // отрабатывает не сразу и объект не удаляет, новая сцена получала бы
-    // второй менеджер и не могла поднять хост.
+    // Clean exit from the game scene (Restart and To-menu).
+    // NetworkManager lives in DontDestroyOnLoad: Shutdown alone is not enough —
+    // it completes asynchronously and does not remove the object; the new scene
+    // would get a second manager and could not start a host.
     public static class SessionExit
     {
         public static IEnumerator Load(string scene)
@@ -21,8 +21,8 @@ namespace Gorge.UI.Menu
                 Object.Destroy(nm.gameObject);
                 yield return null;
             }
-            // После ожидания: остановка сети успевает объявить конец игры,
-            // а он замораживает время.
+            // After the wait: the network stop manages to declare game over,
+            // and that freezes time.
             Time.timeScale = 1f;
             UiGate.InputBlocked = false;
             Cursor.lockState = CursorLockMode.None;

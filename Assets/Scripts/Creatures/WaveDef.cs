@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Gorge.Creatures
 {
-    // ScriptableObject-контейнер расписания волны; в логику уходит Entries.
+    // ScriptableObject container of the wave schedule; Entries go into the logic.
     [CreateAssetMenu(menuName = "Gorge/WaveDef")]
     public class WaveDef : ScriptableObject
     {

@@ -4,8 +4,8 @@ using TMPro;
 
 namespace Gorge.UI.Menu
 {
-    // Дуо: создать игру или подключиться по коду. Сама сеть стартует
-    // в игровой сцене автостартером — здесь только выбор и переход.
+    // Duo: create a game or join by code. The network itself starts
+    // in the game scene via the auto-starter — here only the choice and transition.
     public class MultiplayerScreen : MonoBehaviour
     {
         [SerializeField] ScreenManager screens = null;
@@ -25,7 +25,7 @@ namespace Gorge.UI.Menu
             string code = joinCodeInput != null ? joinCodeInput.text.Trim() : "";
             if (code.Length == 0)
             {
-                if (statusText != null) statusText.text = "Введи код комнаты";
+                if (statusText != null) statusText.text = "Enter the room code";
                 return;
             }
             BootMode.Next = BootMode.Mode.Join;
