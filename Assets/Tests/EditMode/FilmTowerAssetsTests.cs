@@ -71,6 +71,93 @@ namespace Gorge.Tests
             Assert.IsEmpty(shared, "разные материалы модели делят один файл");
         }
 
+        // Замкнутый кусок сетки с вывернутыми гранями игра рисует изнанкой:
+        // дверь без глазка, рама пустая, перила как жестянки.
+        [Test]
+        public void Tower_HasNoInsideOutPieces()
+        {
+            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var outwardSign = Mathf.Sign(SignedVolumes(cube.GetComponent<MeshFilter>().sharedMesh, Matrix4x4.identity).Single());
+            Object.DestroyImmediate(cube);
+
+            var bad = new System.Collections.Generic.List<string>();
+            foreach (var filter in AssetDatabase.LoadAssetAtPath<GameObject>(Fbx).GetComponentsInChildren<MeshFilter>(true))
+                foreach (var volume in SignedVolumes(filter.sharedMesh, filter.transform.localToWorldMatrix))
+                    if (Mathf.Sign(volume) != outwardSign) bad.Add(filter.name);
+            Assert.IsEmpty(bad, "вывернутых кусков: " + bad.Count + ", в мешах " + string.Join(", ", bad.Distinct()));
+        }
+
+        // Объёмы замкнутых кусков сетки (вершины склеены по положению).
+        static System.Collections.Generic.List<float> SignedVolumes(Mesh mesh, Matrix4x4 toWorld)
+        {
+            var vertices = mesh.vertices;
+            var triangles = mesh.triangles;
+            var ids = new System.Collections.Generic.Dictionary<Vector3Int, int>();
+            var welded = new int[vertices.Length];
+            for (var i = 0; i < vertices.Length; i++)
+            {
+                var p = toWorld.MultiplyPoint3x4(vertices[i]);
+                var key = Vector3Int.RoundToInt(p * 2000f);
+                if (!ids.TryGetValue(key, out var id)) ids[key] = id = ids.Count;
+                welded[i] = id;
+            }
+            // куски связаны только общими рёбрами, на которых сходятся ровно две грани:
+            // коробки, соприкасающиеся углами или плоскостью, остаются отдельными
+            var count = triangles.Length / 3;
+            var parent = Enumerable.Range(0, count).ToArray();
+            int Find(int a) { while (parent[a] != a) a = parent[a] = parent[parent[a]]; return a; }
+            var edges = new System.Collections.Generic.Dictionary<(int, int), System.Collections.Generic.List<int>>();
+            for (var t = 0; t < count; t++)
+                for (var k = 0; k < 3; k++)
+                {
+                    int a = welded[triangles[t * 3 + k]], b = welded[triangles[t * 3 + (k + 1) % 3]];
+                    var edge = a < b ? (a, b) : (b, a);
+                    if (!edges.TryGetValue(edge, out var list)) edges[edge] = list = new System.Collections.Generic.List<int>();
+                    list.Add(t);
+                }
+            foreach (var list in edges.Values)
+                if (list.Count == 2) parent[Find(list[0])] = Find(list[1]);
+            var open = new System.Collections.Generic.HashSet<int>();
+            foreach (var list in edges.Values)
+                if (list.Count != 2) foreach (var t in list) open.Add(Find(t));
+            var volume = new System.Collections.Generic.Dictionary<int, float>();
+            for (var tri = 0; tri < count; tri++)
+            {
+                var t = tri * 3;
+                var root = Find(tri);
+                if (open.Contains(root)) continue;
+                var a = toWorld.MultiplyPoint3x4(vertices[triangles[t]]);
+                var b = toWorld.MultiplyPoint3x4(vertices[triangles[t + 1]]);
+                var c = toWorld.MultiplyPoint3x4(vertices[triangles[t + 2]]);
+                volume[root] = (volume.TryGetValue(root, out var v) ? v : 0f) + Vector3.Dot(a, Vector3.Cross(b, c)) / 6f;
+            }
+            // болты, линзы и заклёпки объёмом меньше 500 см³ не считаем: их не видно
+            return volume.Values.Where(v => Mathf.Abs(v) > 5e-4f).ToList();
+        }
+
+        // Тарелка и антенна стоят на крыше, а не лежат на полу ствола.
+        [Test]
+        public void RoofKit_IsOnTheRoof()
+        {
+            var points = AssetDatabase.LoadAssetAtPath<GameObject>(Fbx).GetComponentsInChildren<MeshFilter>(true)
+                .Where(f => f.name.StartsWith("WT_"))
+                .SelectMany(f => f.sharedMesh.vertices.Select(v => f.transform.TransformPoint(v)))
+                .ToArray();
+            Assert.IsTrue(points.Any(p => Vector3.Distance(p, new Vector3(4.6f, 28.21f, -4.9f)) < 0.3f), "тарелки нет на крыше");
+            Assert.IsTrue(points.Any(p => Vector3.Distance(p, new Vector3(-3.78f, 31.79f, -5.4f)) < 0.3f), "антенны нет на крыше");
+            var onFloor = points.Count(p => new Vector2(p.x, p.z).magnitude < 0.7f && p.y < 0.25f);
+            // у пола в центре есть один законный узел сетки; тарелка давала сотни точек
+            Assert.Less(onFloor, 5, "в центре пола лежит что-то лишнее");
+        }
+
+        [Test]
+        public void Shadows_AreSoftAndCascaded()
+        {
+            var asset = new SerializedObject(AssetDatabase.LoadAssetAtPath<Object>("Assets/Settings/PC_RPAsset.asset"));
+            Assert.GreaterOrEqual(asset.FindProperty("m_ShadowCascadeCount").intValue, 2, "тени в один каскад: ступенчатые края");
+            Assert.IsTrue(asset.FindProperty("m_SoftShadowsSupported").boolValue, "мягкие тени выключены");
+        }
+
         [Test]
         public void Glass_IsTransparent()
         {

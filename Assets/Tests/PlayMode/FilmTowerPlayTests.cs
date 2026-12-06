@@ -372,6 +372,48 @@ namespace Gorge.Tests
             Assert.IsEmpty(leaks, $"сквозь стену у двери видно улицу, лучей {leaks.Count}: {string.Join(" ", leaks.Take(12))}");
         }
 
+        // Где игрок может встать наверху лестницы, там должен быть виден пол:
+        // иначе он стоит над провалом.
+        [UnityTest]
+        public IEnumerator StairTop_PlayerStandsOnSomethingVisible()
+        {
+            yield return Load();
+            const int Visible = 31;
+            var post = Post("A");
+            var tower = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+                .Where(t => t.name == "FilmTower")
+                .OrderBy(t => Vector3.Distance(t.position, post.position)).First();
+            foreach (var mesh in tower.GetComponentsInChildren<MeshFilter>())
+            {
+                var copy = new GameObject("seen") { layer = Visible };
+                copy.transform.SetParent(mesh.transform, false);
+                copy.AddComponent<MeshCollider>().sharedMesh = mesh.sharedMesh;
+            }
+            Physics.SyncTransforms();
+
+            var floating = new List<string>();
+            var standing = 0;
+            var backfaces = Physics.queriesHitBackfaces;
+            Physics.queriesHitBackfaces = false;
+            for (var x = -1.4f; x <= 0.45f; x += 0.1f)
+                for (var z = -1.2f; z >= -2.85f; z -= 0.1f)
+                {
+                    var from = post.TransformPoint(x, 18.5f, z);
+                    if (!Physics.Raycast(from, Vector3.down, out var support, 1f, ~((1 << Visible) | (1 << 2)),
+                            QueryTriggerInteraction.Ignore)) continue; // опоры нет: тут не встать
+                    // у самого внешнего края ската опора выступает за ступени на пару сантиметров
+                    var onAxis = post.InverseTransformPoint(support.point);
+                    if (support.collider.name == "StairRamp" && new Vector2(onAxis.x, onAxis.z + 1.1f).magnitude > 1.55f) continue;
+                    standing++;
+                    var seen = Physics.Raycast(from, Vector3.down, out var surface, 2f, 1 << Visible);
+                    if (!seen || support.point.y - surface.point.y > 0.3f)
+                        floating.Add($"({x:0.0};{z:0.0})");
+                }
+            Physics.queriesHitBackfaces = backfaces;
+            Assert.Greater(standing, 40, "наверху лестницы почти нет мест, где можно встать");
+            Assert.IsEmpty(floating, $"игрок стоит над пустотой, мест {floating.Count} из {standing}: {string.Join(" ", floating.Take(10))}");
+        }
+
         // ---------- негде отсидеться ----------
 
         [UnityTest]
